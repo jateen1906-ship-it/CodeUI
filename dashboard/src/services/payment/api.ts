@@ -1,5 +1,6 @@
 import { http } from '../../lib/http';
 import { ApiError } from '../../lib/errors';
+import { openRazorpayCheckout } from './razorpay';
 import { PaymentsSummary, ProjectPayment } from './types';
 import { adaptPaymentsSummary, adaptProjectPayment } from './adapters';
 import { latestDecidedReview, listProjectSubmissions } from '../review/backend';
@@ -84,11 +85,25 @@ export const paymentApi = {
       };
     }
     if (escrow.status === 'created' && escrow.escrowId) {
-      const funded = await http.post<any>(
-        `/api/v1/payment/escrows/${escrow.escrowId}/fund`,
-        { hold_if_assigned: true },
-        { headers: { 'Idempotency-Key': newIdempotencyKey(`fund-${escrow.escrowId}`) } }
-      );
+      // Razorpay Checkout when the backend has live/test keys; simulated funding otherwise.
+      const checkout = await http.post<any>(`/api/v1/payment/escrows/${escrow.escrowId}/checkout`, {});
+      let funded: any;
+      if (checkout?.mode === 'razorpay') {
+        const paid = await openRazorpayCheckout({
+          keyId: String(checkout.key_id),
+          orderId: String(checkout.order_id),
+          amountPaise: Number(checkout.amount_paise),
+          currency: String(checkout.currency || currency),
+          description: 'Project escrow',
+        });
+        funded = await http.post<any>(`/api/v1/payment/escrows/${escrow.escrowId}/checkout/verify`, paid);
+      } else {
+        funded = await http.post<any>(
+          `/api/v1/payment/escrows/${escrow.escrowId}/fund`,
+          { hold_if_assigned: true },
+          { headers: { 'Idempotency-Key': newIdempotencyKey(`fund-${escrow.escrowId}`) } }
+        );
+      }
       escrow = { ...escrow, status: String(funded?.status || 'funded').toLowerCase() };
     }
     if (escrow.status === 'funded' && escrow.escrowId) {

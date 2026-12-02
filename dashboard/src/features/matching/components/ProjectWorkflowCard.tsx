@@ -294,7 +294,7 @@ export const ProjectWorkflowCard: React.FC<ProjectWorkflowCardProps> = ({
           ) : (
             <div className="space-y-1.5">
               <p className="text-xs text-text-muted">
-                Simulated escrow: no real money moves. Funds are held until you approve the submission.
+                Pay securely with Razorpay (UPI, cards, netbanking). Funds stay in escrow until you approve the submission.
               </p>
               <Button
                 variant="primary"
@@ -305,7 +305,7 @@ export const ProjectWorkflowCard: React.FC<ProjectWorkflowCardProps> = ({
                 }
               >
                 {busy === 'authorize' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
-                Authorize {formatInr(project.budget)}
+                Pay {formatInr(project.budget)} with Razorpay
               </Button>
             </div>
           )}
