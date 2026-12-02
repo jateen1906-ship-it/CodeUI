@@ -32,12 +32,12 @@ export const OwnerWorkPanels: React.FC<OwnerWorkPanelsProps> = ({ projects, isLo
   const committed = projects.reduce((sum, p) => sum + (p.budget || 0), 0);
   const counts = STATUS.map((s) => ({ ...s, count: projects.filter((p) => p.status === s.status).length }));
   return (
-    <section className="grid grid-cols-1 gap-4 xl:grid-cols-2" aria-label="Project activity">
+    <section className="grid grid-cols-1 gap-3 xl:grid-cols-2 xl:items-start" aria-label="Project activity">
       {/* Left column */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         <div className="cb-fill-1 rounded-3xl px-5 py-4">
           <div className="flex items-center justify-between">
-            <h3 className="cb-display text-3xl">Active Work</h3>
+            <h3 className="cb-display text-2xl">Active Work</h3>
             <a href="#projects" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">
               All projects <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -71,8 +71,8 @@ export const OwnerWorkPanels: React.FC<OwnerWorkPanelsProps> = ({ projects, isLo
           )}
         </div>
 
-        <div className="cb-fill-2 flex-1 rounded-3xl px-5 py-4">
-          <h3 className="cb-display text-3xl">Pipeline</h3>
+        <div className="cb-fill-2 rounded-3xl px-5 py-4">
+          <h3 className="cb-display text-2xl">Pipeline</h3>
           <p className="mt-1 text-sm">
             {total} project{total === 1 ? '' : 's'} · {formatMoney(committed)} committed
           </p>

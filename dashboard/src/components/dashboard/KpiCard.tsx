@@ -85,7 +85,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
           </div>
         ) : (
           <CardTitle
-            className={`pt-1 cb-display text-4xl tabular-nums ${
+            className={`pt-1 cb-display text-3xl tabular-nums ${
               'text-foreground'
             }`}
           >

@@ -14,7 +14,7 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({ eyebrow, title, de
   <section className="cb-enter flex flex-col gap-5 pt-2 lg:flex-row lg:items-end lg:justify-between">
     <div className="max-w-2xl">
       {eyebrow && <p className="sr-only">{eyebrow}</p>}
-      <h2 className="cb-display text-4xl text-foreground sm:text-5xl">{title}</h2>
+      <h2 className="cb-display text-3xl text-foreground sm:text-4xl">{title}</h2>
       {description && <p className="mt-2 text-sm text-muted-foreground sm:text-base">{description}</p>}
       {highlights && highlights.length > 0 && (
         <div className="mt-5 flex flex-wrap gap-10 text-sm">
