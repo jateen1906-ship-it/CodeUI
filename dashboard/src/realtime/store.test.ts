@@ -87,5 +87,24 @@ describe('Realtime eventStore', () => {
     // Most recent is ev-40
     expect(snapshot.events[0].id).toBe('ev-40');
   });
+  it('keeps server-unread notifications unread until marked, and local reads survive stale polls', () => {
+    const unread: CbEvent = {
+      id: '0f8fad5b-d9cb-469f-a165-70867728950e',
+      type: 'review.decided',
+      occurredAt: '2026-01-01T10:00:00Z',
+      source: 'review',
+      correlationId: 'c1',
+      data: { isRead: false },
+    };
+    eventStore.initNotifications([unread]);
+    expect(eventStore.getSnapshot().unreadCount).toBe(1);
+
+    eventStore.markRead(unread.id);
+    expect(eventStore.getSnapshot().unreadCount).toBe(0);
+
+    // A poll that still reports it unread must not resurrect the badge.
+    eventStore.initNotifications([unread]);
+    expect(eventStore.getSnapshot().unreadCount).toBe(0);
+  });
 });
 

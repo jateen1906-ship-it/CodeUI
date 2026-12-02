@@ -34,13 +34,13 @@ describe('Admin Sidebar and Routing without separate Analytics item', () => {
     vi.restoreAllMocks();
   });
 
-  it('admin sidebar contains Overview, Users, Service health, Settings without Activity or Analytics', () => {
+  it('admin sidebar links to the moderation sections without Activity or Analytics', () => {
     renderShell('/admin', 'admin');
 
-    expect(screen.getByRole('link', { name: /^overview$/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^users$/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^service health$/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^settings$/i })).toBeInTheDocument();
+    for (const name of [/^users$/i, /^reports$/i, /^projects$/i, /^audit log$/i, /^admin actions$/i]) {
+      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    }
+    expect(screen.queryAllByRole('link', { name: /^service health$/i })).toHaveLength(0);
     expect(screen.queryAllByRole('link', { name: /^activity$/i })).toHaveLength(0);
   });
 

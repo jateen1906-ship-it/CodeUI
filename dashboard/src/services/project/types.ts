@@ -24,6 +24,11 @@ export interface ProjectDetail extends Project {
   verificationMode: string;
   createdAt: string;
   matchingStatus: 'pending' | 'computing' | 'ready' | 'failed';
+  /** Exact Project Service status (DRAFT, OPEN, ASSIGNED, IN_PROGRESS, CHANGES_REQUESTED, COMPLETED, CANCELLED). */
+  rawStatus?: string;
+  currency?: string;
+  ownerId?: string | null;
+  assignedFreelancerId?: string | null;
 }
 
 export interface CreateProjectPayload {

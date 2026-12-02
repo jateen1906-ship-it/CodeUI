@@ -13,6 +13,26 @@ import {
 import { adaptConfirmedBrief } from '../../features/ai-brief/adapters';
 import type { ConfirmedBrief } from '../../types/aiVerification';
 
+const SHORTLIST_KEY = (projectId: string) => `cb:shortlist:${projectId}`;
+
+function readShortlist(projectId: string): string[] {
+  try {
+    const raw = window.localStorage.getItem(SHORTLIST_KEY(projectId));
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeShortlist(projectId: string, ids: string[]): void {
+  try {
+    window.localStorage.setItem(SHORTLIST_KEY(projectId), JSON.stringify(ids));
+  } catch {
+    // Storage unavailable (private mode); shortlist simply is not persisted.
+  }
+}
+
 export const projectApi = {
   getProjects: async (): Promise<ProjectsResponse> => {
     const res = await http.get<any>('/api/v1/projects');
@@ -72,13 +92,29 @@ export const projectApi = {
     return adaptConfirmedBrief(res);
   },
 
+  /** Assigns a verified freelancer (user id) to an OPEN project. */
+  selectFreelancer: async (projectId: string, freelancerId: string): Promise<void> => {
+    // Returns the created assignment; callers refetch the project for the new status.
+    await http.post<any>(`/api/v1/projects/${projectId}/select-freelancer`, {
+      freelancer_id: freelancerId,
+    });
+  },
+
+  /** Shortlists are kept in this browser only (Project Service has no shortlist resource). */
   addShortlist: async (projectId: string, freelancerId: string): Promise<void> => {
-    await http.put(`/api/v1/projects/${projectId}/shortlist/${freelancerId}`);
+    const ids = new Set(readShortlist(projectId));
+    ids.add(freelancerId);
+    writeShortlist(projectId, [...ids]);
   },
 
   removeShortlist: async (projectId: string, freelancerId: string): Promise<void> => {
-    await http.delete(`/api/v1/projects/${projectId}/shortlist/${freelancerId}`);
+    writeShortlist(
+      projectId,
+      readShortlist(projectId).filter((id) => id !== freelancerId)
+    );
   },
+
+  getShortlist: (projectId: string): string[] => readShortlist(projectId),
 
   deleteProject: async (id: string): Promise<void> => {
     try {
@@ -102,5 +138,7 @@ export const updateProject = projectApi.updateProject;
 export const publishProject = projectApi.publishProject;
 export const saveBrief = projectApi.saveBrief;
 export const getBrief = projectApi.getBrief;
+export const selectFreelancer = projectApi.selectFreelancer;
+export const getShortlist = projectApi.getShortlist;
 export const addShortlist = projectApi.addShortlist;
 export const removeShortlist = projectApi.removeShortlist;

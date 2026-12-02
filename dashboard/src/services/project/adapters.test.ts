@@ -110,7 +110,7 @@ describe('Project Service Adapters', () => {
     expect(adaptProjectStatus('OPEN')).toBe('open');
     expect(adaptProjectStatus('ASSIGNED')).toBe('in_progress');
     expect(adaptProjectStatus('IN_PROGRESS')).toBe('in_progress');
-    expect(adaptProjectStatus('CHANGES_REQUESTED')).toBe('in_review');
+    expect(adaptProjectStatus('CHANGES_REQUESTED')).toBe('in_progress');
     expect(adaptProjectStatus('COMPLETED')).toBe('completed');
   });
 });

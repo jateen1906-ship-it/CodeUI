@@ -4,6 +4,7 @@ import { useEventStore, eventStore } from '../../realtime/store';
 import { formatEventSentence } from '../../realtime/formatEvent';
 import { formatRelativeTime } from '../../lib/format';
 import { Button } from '../ui/button';
+import { notificationApi } from '../../services/notification/api';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,6 +14,18 @@ import {
 export const NotificationBell: React.FC = () => {
   const { events, unreadCount } = useEventStore();
   const latestEvents = events.slice(0, 10);
+
+  const markAllRead = () => {
+    eventStore.markAllRead();
+    // Persist so the unread badge stays cleared after a reload; the next poll reconciles on failure.
+    notificationApi.markAllRead().catch(() => undefined);
+  };
+
+  const markRead = (id: string) => {
+    if (eventStore.isRead(id)) return;
+    eventStore.markRead(id);
+    notificationApi.markRead(id).catch(() => undefined);
+  };
 
   return (
     <DropdownMenu>
@@ -42,7 +55,7 @@ export const NotificationBell: React.FC = () => {
           {unreadCount > 0 && (
             <button
               type="button"
-              onClick={() => eventStore.markAllRead()}
+              onClick={markAllRead}
               className="text-xs font-medium text-accent hover:underline flex items-center gap-1 cursor-pointer"
             >
               <CheckCheck className="w-3.5 h-3.5" />
@@ -58,12 +71,17 @@ export const NotificationBell: React.FC = () => {
             </div>
           ) : (
             latestEvents.map((event) => (
-              <div
+              <button
+                type="button"
                 key={event.id}
-                className="p-2.5 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors text-xs"
+                onClick={() => markRead(event.id)}
+                className="w-full text-left p-2.5 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors text-xs cursor-pointer"
               >
-                <p className="font-medium text-foreground leading-snug">
-                  {formatEventSentence(event)}
+                <p className="font-medium text-foreground leading-snug flex items-start gap-1.5">
+                  {!eventStore.isRead(event.id) && (
+                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-label="Unread" />
+                  )}
+                  <span>{formatEventSentence(event)}</span>
                 </p>
                 <div className="mt-1.5 flex items-center justify-between text-[11px] text-muted-foreground">
                   <span className="font-mono">{event.source}</span>
@@ -71,7 +89,7 @@ export const NotificationBell: React.FC = () => {
                     {formatRelativeTime(event.occurredAt)}
                   </span>
                 </div>
-              </div>
+              </button>
             ))
           )}
         </div>

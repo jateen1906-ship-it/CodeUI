@@ -3,9 +3,11 @@ import { useLocation, useNavigate } from "react-router-dom"
 import {
   Code2,
   CreditCard,
+  Flag,
   FolderKanban,
-  HeartPulse,
+  History,
   LayoutDashboard,
+  ScrollText,
   Settings,
   Users,
 } from "lucide-react"
@@ -33,10 +35,11 @@ const OWNER_NAV_ITEMS: NavMainItem[] = [
 ]
 
 const ADMIN_NAV_ITEMS: NavMainItem[] = [
-  { title: "Overview", href: "#overview", icon: LayoutDashboard },
   { title: "Users", href: "#users", icon: Users },
-  { title: "Service health", href: "#health", icon: HeartPulse },
-  { title: "Settings", href: "#settings", icon: Settings },
+  { title: "Reports", href: "#reports", icon: Flag },
+  { title: "Projects", href: "#projects", icon: FolderKanban },
+  { title: "Audit log", href: "#audit", icon: ScrollText },
+  { title: "Admin actions", href: "#actions", icon: History },
 ]
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -66,7 +69,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const handleNavClick = (e: React.MouseEvent, href: string) => {
     setOpenMobile(false)
     const basePath = isAdmin ? "/admin" : "/owner"
-    if (location.pathname !== basePath && location.pathname !== "/") {
+    if (location.pathname !== basePath && (isAdmin || location.pathname !== "/")) {
       e.preventDefault()
       navigate(`${basePath}${href}`)
     } else {

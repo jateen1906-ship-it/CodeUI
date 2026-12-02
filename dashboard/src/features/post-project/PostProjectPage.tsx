@@ -41,6 +41,16 @@ import { BriefComparison } from '../ai-brief/components/BriefComparison';
 import { nextPollDelay } from '../matching/polling';
 import type { ProjectSnapshot } from '../ai-brief/types';
 
+
+/** Lets the project page pre-fill and finish the repository connection after GitHub authorization. */
+function rememberPendingRepo(projectId: string, repoUrl: string): void {
+  try {
+    window.sessionStorage.setItem(`cb:pending-repo:${projectId}`, repoUrl);
+  } catch {
+    // sessionStorage unavailable; the owner can re-enter the URL on the project page.
+  }
+}
+
 export const PostProjectPage: React.FC = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -282,7 +292,8 @@ export const PostProjectPage: React.FC = () => {
 
       if (res.status === 'connected' && res.repo) {
         dispatch({ type: 'REPO_STATUS_RECEIVED', payload: { repo: res.repo } });
-      } else if (res.status === 'pending') {
+      } else if (res.status === 'pending' || res.status === 'not_connected') {
+        rememberPendingRepo(pid, formValues.repoUrl);
         setAuthorizeUrl(res.authorizeUrl || null);
         startPollingRepoStatus(pid);
       } else if (res.status === 'error' && res.error) {
@@ -490,7 +501,7 @@ export const PostProjectPage: React.FC = () => {
         targetProjectId = created.id;
 
         if (trimmedRepo) {
-          connectRepo(targetProjectId, trimmedRepo).catch(() => {});
+          rememberPendingRepo(targetProjectId, trimmedRepo);
         }
 
         const confirmedAt = new Date().toISOString();
@@ -583,7 +594,8 @@ export const PostProjectPage: React.FC = () => {
       );
 
       if (trimmedRepo) {
-        connectRepo(created.id, trimmedRepo).catch(() => {});
+        // Connecting needs the owner's GitHub authorization; the project page finishes it.
+        rememberPendingRepo(created.id, trimmedRepo);
       }
 
       // Clear draft on successful creation

@@ -43,7 +43,7 @@ export function computeDecisionGuard(params: DecisionGuardParams): DecisionGuard
     return { canApprove: false, canRequestChanges: false, needsAcknowledgment: false, reasons };
   }
 
-  if (submissionStatus === 'approved') {
+  if (submissionStatus === 'approved' || submissionStatus === 'rejected') {
     reasons.push('This submission was already decided.');
     return { canApprove: false, canRequestChanges: false, needsAcknowledgment: false, reasons };
   }

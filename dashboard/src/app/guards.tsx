@@ -127,5 +127,5 @@ export const RootRedirect: React.FC = () => {
     return <FullScreenSkeleton />;
   }
 
-  return <Navigate to="/owner" replace />;
+  return <Navigate to={user.role === 'admin' ? '/admin' : '/owner'} replace />;
 };

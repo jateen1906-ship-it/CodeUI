@@ -1,4 +1,4 @@
-export type SubmissionStatus = 'none' | 'in_review' | 'changes_requested' | 'approved';
+export type SubmissionStatus = 'none' | 'in_review' | 'changes_requested' | 'approved' | 'rejected';
 
 export type PaymentState =
   | 'unrequested'

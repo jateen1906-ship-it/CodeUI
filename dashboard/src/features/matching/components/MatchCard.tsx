@@ -9,6 +9,8 @@ import {
   Clock,
   Eye,
   CheckCircle2,
+  UserCheck,
+  Loader2,
 } from 'lucide-react';
 import type { Match } from '../../../services/talent/types';
 import { Button } from '../../../components/ui/button';
@@ -17,6 +19,11 @@ interface MatchCardProps {
   match: Match;
   onViewProfile: (freelancerId: string) => void;
   onToggleShortlist: (freelancerId: string) => void;
+  /** Shows the "Assign" action (project is OPEN and owned by the viewer). */
+  canAssign?: boolean;
+  assigning?: boolean;
+  assignDisabled?: boolean;
+  onAssign?: (freelancerId: string) => void;
 }
 
 const LABEL_STYLES = {
@@ -37,6 +44,10 @@ export const MatchCard: React.FC<MatchCardProps> = ({
   match,
   onViewProfile,
   onToggleShortlist,
+  canAssign = false,
+  assigning = false,
+  assignDisabled = false,
+  onAssign,
 }) => {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const { freelancer, score, label, breakdown, reasons, warnings, shortlisted } = match;
@@ -133,12 +144,14 @@ export const MatchCard: React.FC<MatchCardProps> = ({
             </div>
           </div>
 
-          <div className="text-right pt-1">
-            <span className="text-[10px] text-text-muted block">Min. rate</span>
-            <span className="text-xs font-bold font-mono text-on-money bg-money px-2 py-0.5 rounded inline-block">
-              ₹{freelancer.minBudget.toLocaleString('en-IN')}
-            </span>
-          </div>
+          {freelancer.minBudget > 0 && (
+            <div className="text-right pt-1">
+              <span className="text-[10px] text-text-muted block">Min. rate</span>
+              <span className="text-xs font-bold font-mono text-on-money bg-money px-2 py-0.5 rounded inline-block">
+                ₹{freelancer.minBudget.toLocaleString('en-IN')}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -210,13 +223,21 @@ export const MatchCard: React.FC<MatchCardProps> = ({
         {detailsOpen && (
           <div className="mt-3 p-3.5 rounded-lg bg-surface-raised/40 border border-border space-y-2.5 text-xs animate-in fade-in duration-150">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
-              <BreakdownMeter label="Stack Match" points={breakdown.stack.points} max={breakdown.stack.max} />
-              <BreakdownMeter label="Specialty Match" points={breakdown.specialty.points} max={breakdown.specialty.max} />
-              <BreakdownMeter label="Specific Skills" points={breakdown.skills.points} max={breakdown.skills.max} />
-              <BreakdownMeter label="Budget Match" points={breakdown.budget.points} max={breakdown.budget.max} />
-              <BreakdownMeter label="Availability" points={breakdown.availability.points} max={breakdown.availability.max} />
-              <BreakdownMeter label="Experience Scope" points={breakdown.experience.points} max={breakdown.experience.max} />
-              <BreakdownMeter label="Trust & Verification" points={breakdown.trust.points} max={breakdown.trust.max} />
+              {(
+                [
+                  ['Stack Match', breakdown.stack],
+                  ['Specialty Match', breakdown.specialty],
+                  ['Required Skills', breakdown.skills],
+                  ['Budget Match', breakdown.budget],
+                  ['Available Now', breakdown.availability],
+                  ['Experience Scope', breakdown.experience],
+                  ['Trust & Verification', breakdown.trust],
+                ] as const
+              )
+                .filter(([, item]) => item.max > 0)
+                .map(([label, item]) => (
+                  <BreakdownMeter key={label} label={label} points={item.points} max={item.max} />
+                ))}
             </div>
           </div>
         )}
@@ -245,6 +266,23 @@ export const MatchCard: React.FC<MatchCardProps> = ({
           <Eye className="w-3.5 h-3.5 mr-1.5" />
           View full profile
         </Button>
+        {canAssign && onAssign && (
+          <Button
+            type="button"
+            variant="primary"
+            size="sm"
+            onClick={() => onAssign(freelancer.id)}
+            disabled={assignDisabled}
+            className="text-xs"
+          >
+            {assigning ? (
+              <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+            ) : (
+              <UserCheck className="w-3.5 h-3.5 mr-1.5" />
+            )}
+            Assign
+          </Button>
+        )}
       </div>
     </div>
   );

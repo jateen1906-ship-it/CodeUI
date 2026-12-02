@@ -4,11 +4,21 @@ import { AppShell } from './AppShell';
 import { AuthGuard, RoleGuard, FreelancerRedirect, FullScreenSkeleton } from './guards';
 import { ErrorBoundary } from './ErrorBoundary';
 import { NotFound } from './NotFound';
+import { useSession } from '../features/session/session';
 
 import OwnerDashboard from '../features/dashboard/OwnerDashboard';
 const PostProjectPage = lazy(() => import('../features/post-project/PostProjectPage'));
 const ProjectMatchesPage = lazy(() => import('../features/matching/ProjectMatchesPage'));
 const ReviewPage = lazy(() => import('../features/review/ReviewPage'));
+const GithubCallbackPage = lazy(() => import('../features/matching/GithubCallbackPage'));
+const AdminModerationPage = lazy(() => import('../features/admin/AdminModerationPage'));
+
+/** `/` is the owner overview; admins have their own home at `/admin`. */
+const HomeRoute: React.FC = () => {
+  const { user } = useSession();
+  if (user?.role === 'admin') return <Navigate to="/admin" replace />;
+  return <OwnerDashboard />;
+};
 
 export const AppRoutes: React.FC = () => {
   return (
@@ -20,7 +30,7 @@ export const AppRoutes: React.FC = () => {
               path="/"
               element={
                 <ErrorBoundary fallbackTitle="Owner Dashboard Error">
-                  <OwnerDashboard />
+                  <HomeRoute />
                 </ErrorBoundary>
               }
             />
@@ -56,6 +66,14 @@ export const AppRoutes: React.FC = () => {
                 </ErrorBoundary>
               }
             />
+            <Route
+              path="/github/connected"
+              element={
+                <ErrorBoundary fallbackTitle="GitHub Connection Error">
+                  <GithubCallbackPage />
+                </ErrorBoundary>
+              }
+            />
             {/* Admin Analytics: redirects to Admin Overview #analytics */}
             <Route
               path="/admin/analytics"
@@ -66,8 +84,8 @@ export const AppRoutes: React.FC = () => {
               path="/admin"
               element={
                 <RoleGuard requiredRole="admin">
-                  <ErrorBoundary fallbackTitle="Admin Overview Error">
-                    <OwnerDashboard />
+                  <ErrorBoundary fallbackTitle="Admin Moderation Error">
+                    <AdminModerationPage />
                   </ErrorBoundary>
                 </RoleGuard>
               }

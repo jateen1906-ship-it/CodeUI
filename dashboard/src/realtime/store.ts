@@ -53,12 +53,27 @@ class EventStore {
     this.emit();
   }
 
-  // Initial events from GET /notifications (count as already read)
+  // Events from GET /notifications. They count as read unless Notification Service reports them
+  // unread (data.isRead === false). A notification marked read locally stays read even if a poll
+  // returns before the server has recorded it.
   initNotifications(initialEvents: CbEvent[]) {
     for (const e of initialEvents) {
-      this.readIds.add(e.id);
+      const serverUnread = (e.data as { isRead?: unknown } | undefined)?.isRead === false;
+      if (!serverUnread) {
+        this.readIds.add(e.id);
+      }
     }
     this.mergeEvents(initialEvents);
+  }
+
+  isRead(id: string): boolean {
+    return this.readIds.has(id);
+  }
+
+  markRead(id: string) {
+    if (this.readIds.has(id)) return;
+    this.readIds.add(id);
+    this.emit();
   }
 
   // Add live event (counts towards unread)

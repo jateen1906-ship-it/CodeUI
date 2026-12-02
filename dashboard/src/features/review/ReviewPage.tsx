@@ -73,8 +73,8 @@ export const ReviewPage: React.FC = () => {
     refetch: refetchSubmission,
   } = useQuery<CurrentSubmission>({
     queryKey: ['review-submission', projectId],
-    queryFn: () => reviewApi.getCurrentSubmission(projectId),
-    enabled: !!projectId,
+    queryFn: () => reviewApi.getCurrentSubmission(projectId, project?.freelancerName || ''),
+    enabled: !!projectId && !isProjectLoading,
     staleTime: 10_000,
   });
 
@@ -230,6 +230,8 @@ export const ReviewPage: React.FC = () => {
                     ? 'success'
                     : submissionStatus === 'changes_requested'
                     ? 'warning'
+                    : submissionStatus === 'rejected'
+                    ? 'danger'
                     : 'neutral'
                 }
                 label={
@@ -239,6 +241,8 @@ export const ReviewPage: React.FC = () => {
                     ? 'Approved'
                     : submissionStatus === 'changes_requested'
                     ? 'Changes requested'
+                    : submissionStatus === 'rejected'
+                    ? 'Rejected'
                     : 'Waiting for submission'
                 }
               />
@@ -303,6 +307,20 @@ export const ReviewPage: React.FC = () => {
           <p className="text-xs text-text-muted">
             Waiting for the developer to resubmit with required adjustments.
           </p>
+        </div>
+      )}
+
+      {submissionStatus === 'rejected' && (
+        <div className="p-6 rounded-xl border border-danger/40 bg-danger/5 space-y-3">
+          <div className="flex items-center gap-2 text-danger font-semibold text-sm">
+            <AlertTriangle className="w-4 h-4" />
+            <span>Submission rejected</span>
+          </div>
+          {submission.feedback && (
+            <p className="text-sm text-text bg-surface p-3.5 rounded-lg border border-border whitespace-pre-wrap font-sans">
+              {submission.feedback}
+            </p>
+          )}
         </div>
       )}
 

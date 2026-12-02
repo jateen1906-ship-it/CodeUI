@@ -7,6 +7,7 @@ export function adaptSubmissionStatus(raw: any): SubmissionStatus {
   if (s === 'in_review' || s === 'under_review' || s === 'submitted') return 'in_review';
   if (s === 'changes_requested') return 'changes_requested';
   if (s === 'approved') return 'approved';
+  if (s === 'rejected') return 'rejected';
   return 'none';
 }
 

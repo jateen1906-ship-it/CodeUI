@@ -18,6 +18,7 @@ export interface ProjectPayment {
   amount: number;
   currency: 'INR';
   developerName: string;
+  escrowId?: string | null;
 }
 
 export interface PaymentsSummary {

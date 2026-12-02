@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { useParams, useLocation, useNavigate, Link } from 'react-router-dom';
+import { useParams, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   RefreshCw,
@@ -10,7 +10,13 @@ import {
   Loader2,
   Users,
 } from 'lucide-react';
-import { getProject, addShortlist, removeShortlist } from '../../services/project/api';
+import {
+  getProject,
+  addShortlist,
+  removeShortlist,
+  getShortlist,
+  selectFreelancer,
+} from '../../services/project/api';
 import { getMatches } from '../../services/talent/api';
 import type { ProjectDetail } from '../../services/project/types';
 import type { Match } from '../../services/talent/types';
@@ -21,6 +27,8 @@ import { MatchCard } from './components/MatchCard';
 import { ProfileDrawer } from './components/ProfileDrawer';
 import { HowWeRankPopover } from './components/HowWeRankPopover';
 import { ProjectBriefCard } from '../ai-brief/components/ProjectBriefCard';
+import { ProjectWorkflowCard } from './components/ProjectWorkflowCard';
+import { FEATURES } from '../../lib/features';
 import { Button } from '../../components/ui/button';
 import { Select, type SelectOption } from '../../components/ui/Select/index';
 
@@ -34,6 +42,11 @@ export const ProjectMatchesPage: React.FC = () => {
   const { projectId } = useParams<{ projectId: string }>();
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const githubJustAuthorized = searchParams.get('github') === 'connected';
+  const githubError = searchParams.get('github') === 'error' ? searchParams.get('code') || 'GITHUB_ERROR' : null;
+  const [assigningId, setAssigningId] = useState<string | null>(null);
+  const [assignError, setAssignError] = useState<string | null>(null);
 
   const [project, setProject] = useState<ProjectDetail | null>(null);
   const [projectLoading, setProjectLoading] = useState(true);
@@ -61,9 +74,9 @@ export const ProjectMatchesPage: React.FC = () => {
   const justPosted = !!(location.state as any)?.justPosted;
 
   // 1. Fetch Project Details
-  const fetchProjectData = useCallback(async () => {
+  const fetchProjectData = useCallback(async (quiet = false) => {
     if (!projectId) return;
-    setProjectLoading(true);
+    if (!quiet) setProjectLoading(true);
     setProjectError(null);
     try {
       const data = await getProject(projectId);
@@ -83,6 +96,8 @@ export const ProjectMatchesPage: React.FC = () => {
   }, [fetchProjectData]);
 
   // 2. Fetch Talent Matches (Independently, with polling support)
+  const requiredSkills = (project?.skills || []).join('|');
+
   const pollMatches = useCallback(
     async (manualReset = false) => {
       if (!projectId) return;
@@ -93,11 +108,12 @@ export const ProjectMatchesPage: React.FC = () => {
       setMatchesError(null);
 
       try {
-        const res = await getMatches(projectId);
+        const res = await getMatches(projectId, requiredSkills ? requiredSkills.split('|') : []);
         setMatchesStatus(res.status);
 
         if (res.status === 'ready') {
-          setMatches(res.items);
+          const shortlisted = new Set(getShortlist(projectId));
+          setMatches(res.items.map((m) => ({ ...m, shortlisted: shortlisted.has(m.freelancer.id) })));
           setMatchesLoading(false);
         } else if (res.status === 'computing') {
           pollCountRef.current += 1;
@@ -123,17 +139,35 @@ export const ProjectMatchesPage: React.FC = () => {
         setMatchesLoading(false);
       }
     },
-    [projectId]
+    [projectId, requiredSkills]
   );
 
+  const matchingEnabled = !!project && ['OPEN', 'DRAFT'].includes((project.rawStatus || '').toUpperCase());
+
   useEffect(() => {
+    if (!matchingEnabled) return;
     void pollMatches(true);
     return () => {
       if (pollTimerRef.current !== null) {
         window.clearTimeout(pollTimerRef.current);
       }
     };
-  }, [pollMatches]);
+  }, [pollMatches, matchingEnabled]);
+
+  // 3b. Assign a developer (OPEN projects only)
+  const handleAssign = async (freelancerId: string) => {
+    if (!projectId) return;
+    setAssigningId(freelancerId);
+    setAssignError(null);
+    try {
+      await selectFreelancer(projectId, freelancerId);
+      await fetchProjectData(true);
+    } catch (err: any) {
+      setAssignError(err?.detail || err?.message || 'Could not assign this developer.');
+    } finally {
+      setAssigningId(null);
+    }
+  };
 
   // 3. Shortlist Toggle
   const handleToggleShortlist = async (freelancerId: string) => {
@@ -258,29 +292,22 @@ export const ProjectMatchesPage: React.FC = () => {
       ) : project ? (
         <>
           <ProjectSummaryCard project={project} />
-          {project.status === 'in_review' && (
-            <div className="p-6 rounded-xl border border-primary/30 bg-primary/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
-                  <h3 className="text-base font-bold text-text">Submission ready for review</h3>
-                </div>
-                <p className="text-xs text-text-muted max-w-xl">
-                  The developer has submitted their work and automated tests are complete. Review code changes, test logs, and advisory AI scorecard to approve or request changes.
-                </p>
-              </div>
-              <Link to={`/owner/projects/${project.id}/review`} className="shrink-0">
-                <Button variant="primary" size="md">
-                  Review submission
-                </Button>
-              </Link>
+          {githubError && (
+            <div role="alert" className="p-4 rounded-xl border border-danger/40 bg-danger/10 text-xs text-text">
+              GitHub authorization did not complete ({githubError}). Try connecting the repository again.
             </div>
           )}
-          <ProjectBriefCard projectId={project.id} />
+          <ProjectWorkflowCard
+            project={project}
+            onChanged={() => void fetchProjectData(true)}
+            githubJustAuthorized={githubJustAuthorized}
+          />
+          {FEATURES.AI_BRIEF && <ProjectBriefCard projectId={project.id} />}
         </>
       ) : null}
 
-      {/* Section 2: Matches Section */}
+      {/* Section 2: Matches Section (only while choosing a developer) */}
+      {matchingEnabled && (
       <section className="space-y-4 pt-2">
         {/* Matches Toolbar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-3 border-b border-border">
@@ -435,11 +462,21 @@ export const ProjectMatchesPage: React.FC = () => {
                 match={m}
                 onViewProfile={(id) => setDrawerId(id)}
                 onToggleShortlist={handleToggleShortlist}
+                canAssign={(project?.rawStatus || '').toUpperCase() === 'OPEN'}
+                assigning={assigningId === m.freelancer.id}
+                assignDisabled={assigningId !== null}
+                onAssign={handleAssign}
               />
             ))}
           </div>
         )}
+        {assignError && (
+          <p role="alert" className="text-xs text-danger">
+            {assignError}
+          </p>
+        )}
       </section>
+      )}
 
       {/* Slide-over Profile Drawer */}
       <ProfileDrawer

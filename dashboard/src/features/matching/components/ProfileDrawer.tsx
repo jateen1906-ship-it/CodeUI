@@ -203,9 +203,13 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                   <div className="text-[11px] text-text-muted mt-0.5">Verified Fixes</div>
                 </div>
                 <div>
-                  <div className="text-base font-bold text-on-money bg-money rounded px-1.5 py-0.5 inline-block">
-                    ₹{profile.minBudget.toLocaleString('en-IN')}
-                  </div>
+                  {profile.minBudget > 0 ? (
+                    <div className="text-base font-bold text-on-money bg-money rounded px-1.5 py-0.5 inline-block">
+                      ₹{profile.minBudget.toLocaleString('en-IN')}
+                    </div>
+                  ) : (
+                    <div className="text-base font-bold text-text-muted">Not set</div>
+                  )}
                   <div className="text-[11px] text-text-muted mt-0.5">Min. Budget</div>
                 </div>
               </div>

@@ -40,3 +40,36 @@ describe('Talent Service Adapters', () => {
     expect(res.totalCandidates).toBe(1);
   });
 });
+
+describe('Talent matches from the live backend shape', () => {
+  it('turns the candidate array into ranked matches without inventing data', () => {
+    const res = adaptMatchesResponse(
+      [
+        {
+          id: 'u1',
+          user_id: 'u1',
+          full_name: 'Asha',
+          skills: ['Python', 'FastAPI'],
+          matchedSkills: ['FastAPI', 'Python'],
+          experience_years: 2,
+          availability: 'available',
+          matchScore: 100,
+          rating: null,
+          minBudget: null,
+          githubVerified: false,
+        },
+      ],
+      ['python', 'fastapi']
+    );
+    expect(res.status).toBe('ready');
+    expect(res.items).toHaveLength(1);
+    const match = res.items[0];
+    expect(match.freelancer.id).toBe('u1');
+    expect(match.score).toBe(100);
+    expect(match.label).toBe('excellent');
+    expect(match.freelancer.rating).toBeNull();
+    expect(match.freelancer.minBudget).toBe(0);
+    expect(match.freelancer.githubVerified).toBe(false);
+    expect(match.breakdown.skills).toEqual({ points: 2, max: 2 });
+  });
+});

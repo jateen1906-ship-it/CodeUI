@@ -10,8 +10,9 @@ export function adaptProjectStatus(rawStatus?: string): ProjectStatus {
   const s = (rawStatus || '').toUpperCase();
   if (s === 'OPEN') return 'open';
   if (s === 'DRAFT') return 'draft';
-  if (s === 'ASSIGNED' || s === 'IN_PROGRESS') return 'in_progress';
-  if (s === 'CHANGES_REQUESTED' || s === 'IN_REVIEW' || s === 'SUBMITTED') return 'in_review';
+  // CHANGES_REQUESTED means the developer is working again, so it is "in progress" for the owner.
+  if (s === 'ASSIGNED' || s === 'IN_PROGRESS' || s === 'CHANGES_REQUESTED') return 'in_progress';
+  if (s === 'IN_REVIEW' || s === 'SUBMITTED') return 'in_review';
   if (s === 'COMPLETED' || s === 'CLOSED' || s === 'CANCELLED') return 'completed';
   return 'in_progress';
 }
@@ -94,6 +95,11 @@ export function adaptProjectDetail(raw: any): ProjectDetail {
       raw?.verification_mode || raw?.verificationMode || 'AUTO_TESTS_AND_REVIEW',
     createdAt: raw?.created_at || raw?.createdAt || base.updatedAt,
     matchingStatus: raw?.matching_status || raw?.matchingStatus || 'ready',
+    rawStatus: String(raw?.status || '').toUpperCase(),
+    currency: String(raw?.currency || 'INR'),
+    ownerId: raw?.owner_id ? String(raw.owner_id) : null,
+    assignedFreelancerId:
+      raw?.active_assignment?.freelancer_id != null ? String(raw.active_assignment.freelancer_id) : null,
   };
 }
 

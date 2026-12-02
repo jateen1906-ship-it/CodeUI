@@ -41,6 +41,11 @@ describe('Payment Service Adapters', () => {
     expect(adaptPaymentState('held')).toBe('held');
     expect(adaptPaymentState('pending_release')).toBe('release_pending');
     expect(adaptPaymentState('released')).toBe('released');
-    expect(adaptPaymentState('other')).toBe('authorized');
+    expect(adaptPaymentState('created')).toBe('authorized');
+    expect(adaptPaymentState('funded')).toBe('authorized');
+    expect(adaptPaymentState('refund_requested')).toBe('refunded');
+    // Absent or unknown escrows must never look secured.
+    expect(adaptPaymentState('none')).toBe('unrequested');
+    expect(adaptPaymentState('other')).toBe('unrequested');
   });
 });
