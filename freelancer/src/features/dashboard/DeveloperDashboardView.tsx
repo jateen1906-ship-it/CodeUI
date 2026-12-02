@@ -84,26 +84,26 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
   const totalOpenEscrow = openProjects.reduce((sum, p) => sum + (p.budget || 0), 0);
 
   return (
-    <div className="flex-1 bg-background px-4 py-6 sm:px-8 lg:px-10 text-foreground">
-      <div className="w-full space-y-8">
+    <div className="flex-1 bg-background px-4 py-4 sm:px-8 lg:px-10 text-foreground">
+      <div className="w-full space-y-5">
         {/* Page banner */}
-        <section className="cb-forest cb-enter relative overflow-hidden rounded-[2rem] px-7 py-9 sm:px-10 sm:py-11">
+        <section className="cb-forest cb-enter relative overflow-hidden rounded-[1.75rem] px-6 py-6 sm:px-9 sm:py-7">
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-16 -right-10 h-72 w-72 opacity-25 sm:h-96 sm:w-96 cb-arch-sage"
+            className="pointer-events-none absolute -bottom-12 -right-6 h-52 w-52 opacity-25 sm:h-64 sm:w-64 cb-arch-sage"
           >
             <path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" />
           </svg>
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <span className="cb-sage inline-flex items-center rounded-full px-3 py-1 text-xs font-medium">
+              <span className="cb-lime-chip inline-flex items-center rounded-full px-3 py-1 text-xs font-medium">
                 Developer
               </span>
-              <h1 className="cb-display mt-5 text-5xl sm:text-6xl">
+              <h1 className="cb-display mt-3 text-4xl sm:text-5xl">
                 Hello, {(user.displayName || "there").split(" ")[0]}
               </h1>
-              <p className="cb-muted-on-dark mt-4 max-w-xl text-base leading-relaxed">
+              <p className="cb-muted-on-dark mt-2 max-w-xl text-sm leading-relaxed sm:text-base">
                 Payouts, deliveries and open work in one place.
               </p>
             </div>
@@ -121,12 +121,12 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
         </section>
 
         {/* Performance & Escrow Metrics Section */}
-        <section id="performance-metrics" className="cb-reveal space-y-4">
+        <section id="performance-metrics" className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="cb-display text-4xl text-foreground">Summary</h2>
+            <h2 className="cb-display text-2xl text-foreground">Summary</h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 cb-stagger">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 cb-stagger">
             {/* Card 1: Released Escrow Payouts (Clickable) */}
             <Card
               role="button"
@@ -139,9 +139,9 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 }
               }}
               aria-label="Open payment and escrow details"
-              className="cb-sage rounded-3xl border-transparent flex flex-col justify-between cursor-pointer transition-transform duration-300 hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="cb-tint-1 rounded-3xl flex flex-col justify-between cursor-pointer transition-transform duration-300 hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Total payment released
                 </span>
@@ -150,15 +150,15 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   <span>Cleared</span>
                 </span>
               </CardHeader>
-              <CardContent className="space-y-1.5 pb-4">
-                <div className="cb-display text-5xl tabular-nums text-foreground">
+              <CardContent className="space-y-1 px-5 pb-3">
+                <div className="cb-display text-4xl tabular-nums text-foreground">
                   {formatCurrencyINR(releasedEarnings)}
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
                   Paid out after the owner approves your work.
                 </p>
               </CardContent>
-              <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5 text-success">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Escrow-backed</span>
@@ -171,8 +171,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 2: Projects Solved */}
-            <Card className="rounded-3xl border-border bg-card cb-soft-shadow flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <Card className="cb-tint-2 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Projects solved
                 </span>
@@ -181,8 +181,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   <span>Verified</span>
                 </span>
               </CardHeader>
-              <CardContent className="space-y-1.5 pb-4">
-                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
+              <CardContent className="space-y-1 px-5 pb-3">
+                <div className="cb-display text-4xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{verifiedProjectsCount}</span>
                   <CheckCircle2 className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
@@ -190,7 +190,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Projects approved and recorded as verified work.
                 </p>
               </CardContent>
-              <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5">
                   <FileCheck className="h-3.5 w-3.5 text-primary dark:text-accent" aria-hidden="true" />
                   <span>Verification records</span>
@@ -200,8 +200,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 3: Test-Gate Pass Rate */}
-            <Card className="rounded-3xl border-border bg-card cb-soft-shadow flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <Card className="cb-tint-3 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Test-gate pass rate
                 </span>
@@ -212,8 +212,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   </span>
                 )}
               </CardHeader>
-              <CardContent className="space-y-1.5 pb-4">
-                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
+              <CardContent className="space-y-1 px-5 pb-3">
+                <div className="cb-display text-4xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{testPassRate === null ? "—" : `${testPassRate}%`}</span>
                   <Award className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
@@ -221,7 +221,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Share of submitted test runs that passed.
                 </p>
               </CardContent>
-              <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5 text-success">
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>From submissions</span>
@@ -231,8 +231,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 4: Skills Proven */}
-            <Card className="rounded-3xl border-border bg-card cb-soft-shadow flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <Card className="cb-tint-4 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Skills proven
                 </span>
@@ -241,8 +241,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   <span>Profile</span>
                 </span>
               </CardHeader>
-              <CardContent className="space-y-1.5 pb-4">
-                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
+              <CardContent className="space-y-1 px-5 pb-3">
+                <div className="cb-display text-4xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{skillsProvenCount}</span>
                   <Layers className="h-5 w-5 text-warning" aria-hidden="true" />
                 </div>
@@ -250,15 +250,15 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Skills listed on your profile.
                 </p>
               </CardContent>
-              <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
                 <span className="truncate">{userSkills.slice(0, 3).join(", ") || "No skills listed"}</span>
                 
               </CardFooter>
             </Card>
 
             {/* Card 5: Active In-Progress Tasks */}
-            <Card className="rounded-3xl border-border bg-card cb-soft-shadow flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <Card className="cb-tint-5 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Active in-progress tasks
                 </span>
@@ -267,8 +267,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   <span>Workspace</span>
                 </span>
               </CardHeader>
-              <CardContent className="space-y-1.5 pb-4">
-                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
+              <CardContent className="space-y-1 px-5 pb-3">
+                <div className="cb-display text-4xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{inProgressProjects.length}</span>
                   <Server className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
@@ -285,7 +285,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   )}
                 </p>
               </CardContent>
-              <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
                 <span>{inProgressProjects.length > 0 ? "Ready to launch" : "Available"}</span>
                 {inProgressProjects[0] && (
                   <button
@@ -301,8 +301,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 6: Tasks in Radar */}
-            <Card className="rounded-3xl border-border bg-card cb-soft-shadow flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <Card className="cb-tint-6 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Tasks in radar
                 </span>
@@ -311,8 +311,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   <span>Available</span>
                 </span>
               </CardHeader>
-              <CardContent className="space-y-1.5 pb-4">
-                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
+              <CardContent className="space-y-1 px-5 pb-3">
+                <div className="cb-display text-4xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{openProjects.length}</span>
                   <Radio className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
@@ -320,7 +320,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Open projects with funded escrow.
                 </p>
               </CardContent>
-              <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
                 <span>Escrow funded</span>
                 <button
                   type="button"
