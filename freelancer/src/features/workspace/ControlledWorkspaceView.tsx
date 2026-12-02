@@ -237,6 +237,8 @@ export const ControlledWorkspaceView: React.FC<ControlledWorkspaceViewProps> = (
           </div>
         </div>
 
+        <SubmitWorkCard projectId={activeProject.id} projectTitle={activeProject.title} />
+
         {/* Project Specification Card */}
         <Card className="rounded-2xl border-border bg-card shadow-sm overflow-hidden min-w-0">
           <CardHeader className="pb-3">
@@ -337,7 +339,6 @@ export const ControlledWorkspaceView: React.FC<ControlledWorkspaceViewProps> = (
           </CardContent>
         </Card>
 
-        <SubmitWorkCard projectId={activeProject.id} projectTitle={activeProject.title} />
       </div>
       {repoStatus && (
         <ReadOnlyRepoViewer

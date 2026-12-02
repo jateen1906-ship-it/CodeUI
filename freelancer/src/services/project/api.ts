@@ -1,5 +1,14 @@
 import { request } from "../../lib/http";
 
+export interface AiReview {
+  engine: "gemini" | "static";
+  score: number;
+  recommendation: "APPROVED_FOR_RELEASE" | "REVISION_REQUIRED" | "SECURITY_ALERT";
+  summary: string;
+  findings: string[];
+  security_issues: string[];
+}
+
 export type ApplicationStatus = "PENDING" | "ACCEPTED" | "REJECTED" | "WITHDRAWN";
 import { env } from "../../lib/env";
 import { claimTaskId, hasClaimedTask } from "../../lib/claimedTasks";
@@ -325,6 +334,33 @@ export const projectApi = {
         },
         projectId
       );
+    }
+  },
+
+  /** Upload the delivery as a .zip; the backend creates the submission and runs the AI review. */
+  async uploadSubmissionZip(
+    projectId: string,
+    input: { file: File; title: string; summary: string; commitMessage?: string }
+  ): Promise<{ submissionId: string; review: AiReview | null }> {
+    const form = new FormData();
+    form.append("file", input.file);
+    form.append("title", input.title);
+    form.append("summary", input.summary);
+    if (input.commitMessage) form.append("commit_message", input.commitMessage);
+    const res = await request<any>(`/api/v1/submissions/projects/${projectId}/upload`, {
+      method: "POST",
+      body: form,
+    });
+    return { submissionId: String(res?.submission?.id ?? ""), review: res?.artifact?.ai_review ?? null };
+  },
+
+  /** AI review + archive info for a submission (null when it was not a zip upload). */
+  async getSubmissionReview(submissionId: string): Promise<{ filename: string; fileCount: number; review: AiReview | null } | null> {
+    try {
+      const res = await request<any>(`/api/v1/submissions/${submissionId}/artifact`);
+      return { filename: String(res.filename), fileCount: Number(res.file_count), review: res.ai_review ?? null };
+    } catch {
+      return null;
     }
   },
 
