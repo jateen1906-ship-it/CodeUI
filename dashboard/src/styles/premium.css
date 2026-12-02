@@ -250,3 +250,15 @@ html {
 .cb-arch-sage {
   color: var(--cb-sage);
 }
+
+/* Hidden scrollbars (scrolling still works). */
+html,
+body,
+.cb-floating-nav {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.cb-floating-nav::-webkit-scrollbar {
+  display: none;
+}

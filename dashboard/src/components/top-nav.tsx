@@ -95,11 +95,8 @@ export function TopNav() {
   const name = user?.displayName || (isAdmin ? "Admin" : "Project owner")
 
   return (
-    <div className="sticky top-0 z-40 mx-auto w-full max-w-7xl px-3 pt-3 sm:px-6 sm:pt-4">
-      <nav
-        aria-label="Main"
-        className="cb-floating-nav flex h-16 items-center gap-2 pl-4 pr-2 sm:pl-5"
-      >
+    <>
+      <header className="flex items-center justify-between gap-4 px-4 pt-5 sm:px-8 lg:px-10">
         <a
           href={fallback}
           onClick={(e) => go(e, fallback)}
@@ -116,36 +113,6 @@ export function TopNav() {
             <span className="text-[11px] text-muted-foreground">{isAdmin ? "Admin" : "Owner"}</span>
           </span>
         </a>
-
-        <ul className="mx-auto flex min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-secondary p-1 [scrollbar-width:none]">
-          {items.map((item) => {
-            const isActive = item.href === active
-            const Icon = item.icon
-            return (
-              <li key={item.href} className="shrink-0">
-                <a
-                  href={item.href}
-                  aria-label={item.title}
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={(e) => go(e, item.href)}
-                  className={`relative flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors sm:px-4 ${
-                    isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="top-nav-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-primary"
-                    />
-                  )}
-                  <Icon className="relative z-10 h-4 w-4" aria-hidden="true" />
-                  <span className="relative z-10 hidden md:inline">{item.title}</span>
-                </a>
-              </li>
-            )
-          })}
-        </ul>
 
         <div className="flex shrink-0 items-center gap-1.5">
           <NotificationBell />
@@ -188,7 +155,43 @@ export function TopNav() {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+      </header>
+
+      <nav
+        aria-label="Main"
+        className="cb-floating-nav fixed bottom-5 left-1/2 z-40 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-x-auto p-1.5"
+      >
+        <ul className="flex items-center gap-1">
+          {items.map((item) => {
+            const isActive = item.href === active
+            const Icon = item.icon
+            return (
+              <li key={item.href} className="shrink-0">
+                <a
+                  href={item.href}
+                  aria-label={item.title}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={(e) => go(e, item.href)}
+                  className={`relative flex h-11 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors sm:px-4 ${
+                    isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="top-nav-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-primary"
+                    />
+                  )}
+                  <Icon className="relative z-10 h-4 w-4" aria-hidden="true" />
+                  <span className="relative z-10 hidden md:inline">{item.title}</span>
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+
       </nav>
-    </div>
+    </>
   )
 }

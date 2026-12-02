@@ -1,7 +1,7 @@
 :root,
 :root[data-theme="light"] {
   /* Eye-Friendly Warm Cream Light Mode */
-  --bg: #F2F5EE;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
   --surface-raised: #E9EFE3;
   --border: #DDE4D5;
@@ -18,7 +18,7 @@
 
   /* shadcn/ui semantic variables (Warm Cream Light Mode) */
   --radius: 0.75rem;
-  --background: 86 26% 95%; /* #F2F5EE */
+  --background: 0 0% 100%; /* #FFFFFF */
   --foreground: 100 16% 7%; /* #121610 */
   --card: 0 0% 100%; /* #FFFFFF */
   --card-foreground: 100 16% 7%; /* #121610 */
@@ -109,7 +109,7 @@
   --cb-panel: #1f3a26;
   --cb-sage: #b9c7ac;
   --cb-sage-soft: #dce6d1;
-  --cb-nav: rgba(255, 255, 255, 0.82);
+  --cb-nav: rgba(255, 255, 255, 0.9);
   --cb-panel-card: #dde6d3;
   --cb-panel-muted: #9fae94;
   --cb-selection: rgba(16, 18, 14, 0.16);

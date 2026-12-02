@@ -243,7 +243,7 @@ export const ProjectMatchesPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <div className="w-full py-2 space-y-8">
       {/* Top Bar Navigation */}
       <div>
         <button
