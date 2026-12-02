@@ -21,6 +21,69 @@ export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
+/** Background artwork: a branch merging into main, a code window and a fine grid. */
+function RepoArtwork() {
+  return (
+    <svg
+      viewBox="0 0 700 880"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+    >
+      <defs>
+        <pattern id="cb-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M44 0H0V44" fill="none" stroke="currentColor" strokeOpacity="0.06" />
+        </pattern>
+        <linearGradient id="cb-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#000" stopOpacity="0" />
+          <stop offset="0.75" stopColor="#000" stopOpacity="0.35" />
+        </linearGradient>
+      </defs>
+      <rect width="700" height="880" fill="url(#cb-grid)" />
+
+      {/* code window */}
+      <g transform="translate(372 120)">
+        <rect width="270" height="168" rx="18" fill="currentColor" fillOpacity="0.06" stroke="currentColor" strokeOpacity="0.16" />
+        <circle cx="22" cy="22" r="4" fill="currentColor" fillOpacity="0.35" />
+        <circle cx="36" cy="22" r="4" fill="currentColor" fillOpacity="0.25" />
+        <circle cx="50" cy="22" r="4" fill="currentColor" fillOpacity="0.15" />
+        <text x="250" y="26" textAnchor="end" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" fillOpacity="0.45">checkout.ts</text>
+        <rect x="22" y="48" width="120" height="7" rx="3.5" fill="#d6e8a4" fillOpacity="0.85" />
+        <rect x="150" y="48" width="70" height="7" rx="3.5" fill="currentColor" fillOpacity="0.25" />
+        <rect x="38" y="68" width="160" height="7" rx="3.5" fill="currentColor" fillOpacity="0.22" />
+        <rect x="38" y="88" width="96" height="7" rx="3.5" fill="currentColor" fillOpacity="0.22" />
+        <rect x="142" y="88" width="64" height="7" rx="3.5" fill="#d6e8a4" fillOpacity="0.55" />
+        <rect x="38" y="108" width="132" height="7" rx="3.5" fill="currentColor" fillOpacity="0.22" />
+        <rect x="22" y="128" width="54" height="7" rx="3.5" fill="currentColor" fillOpacity="0.3" />
+        <rect x="190" y="132" width="58" height="20" rx="10" fill="#d6e8a4" />
+        <text x="219" y="146" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600" fill="#10120e">passed</text>
+      </g>
+
+      {/* branch graph */}
+      <g fill="none" strokeLinecap="round">
+        <path d="M-20 380H720" stroke="currentColor" strokeOpacity="0.28" strokeWidth="2" />
+        <path d="M150 380C210 380 210 320 270 320H450C510 320 510 380 570 380" stroke="#d6e8a4" strokeOpacity="0.8" strokeWidth="2" strokeDasharray="1 0" />
+      </g>
+      <g fontFamily="JetBrains Mono, monospace" fontSize="10" fill="currentColor" fillOpacity="0.5">
+        <text x="60" y="404">main</text>
+        <text x="290" y="306">fix/checkout</text>
+        <text x="588" y="404">release</text>
+      </g>
+      {[60, 150, 330, 660].map((x) => (
+        <circle key={x} cx={x} cy="380" r="7" fill="var(--cb-panel)" stroke="currentColor" strokeOpacity="0.6" strokeWidth="2" />
+      ))}
+      {[270, 360, 450].map((x) => (
+        <circle key={x} cx={x} cy="320" r="6" fill="var(--cb-panel)" stroke="#d6e8a4" strokeWidth="2" />
+      ))}
+      <circle cx="570" cy="380" r="11" fill="#d6e8a4" />
+      <path d="M565 380l3.5 3.5 6.5-7" stroke="#10120e" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* soft fade so the headline stays readable */}
+      <rect width="700" height="880" fill="url(#cb-fade)" />
+    </svg>
+  );
+}
+
 function ShowcasePanel() {
   return (
     <div className="relative hidden lg:block">
@@ -30,7 +93,8 @@ function ShowcasePanel() {
         transition={{ duration: 0.8, ease: EASE }}
         className="cb-dark-panel absolute inset-y-4 right-4 left-0 overflow-hidden rounded-[2rem]"
       >
-        <div className="flex h-full flex-col justify-between p-14">
+        <RepoArtwork />
+        <div className="relative flex h-full flex-col justify-between p-14">
           <p className="max-w-xs text-sm leading-relaxed opacity-70">
             Projects, workspaces, reviews and payouts in one place.
           </p>
