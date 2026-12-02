@@ -83,6 +83,8 @@ export interface TestSuiteResult {
 }
 
 export interface SubmissionPayload {
+  title?: string;
+  commitSha?: string;
   summary: string;
   filesModified: string;
   testResultStatus: "PASSED";

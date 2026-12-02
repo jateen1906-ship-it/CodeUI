@@ -1,3 +1,4 @@
+import { SubmitWorkCard } from "./SubmitWorkCard";
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -335,6 +336,8 @@ export const ControlledWorkspaceView: React.FC<ControlledWorkspaceViewProps> = (
             )}
           </CardContent>
         </Card>
+
+        <SubmitWorkCard projectId={activeProject.id} projectTitle={activeProject.title} />
       </div>
       {repoStatus && (
         <ReadOnlyRepoViewer

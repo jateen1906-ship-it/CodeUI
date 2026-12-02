@@ -77,8 +77,13 @@ describe("project adapters", () => {
 
     const backendPayload = adaptSubmissionPayloadToBackend(payload);
     expect(backendPayload.summary).toBe("Fixed race condition");
-    expect(backendPayload.files).toEqual(["app/payments.py", "tests/test_payments.py"]);
-    expect(backendPayload.reviewer_notes).toBe("Ready for review");
+    expect(backendPayload.title).toBe("Fixed race condition");
+    expect(backendPayload.files).toEqual([
+      { file_path: "app/payments.py", change_type: "MODIFIED" },
+      { file_path: "tests/test_payments.py", change_type: "MODIFIED" },
+    ]);
+    expect(backendPayload.changes_summary).toContain("Ready for review");
+    expect(backendPayload).not.toHaveProperty("reviewer_notes");
   });
 
   it("adapts submission record from backend", () => {

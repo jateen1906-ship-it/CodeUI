@@ -267,10 +267,16 @@ export function adaptSubmissionPayloadToBackend(payload: SubmissionPayload): any
     ? payload.filesModified.split("\n").map((f) => f.trim()).filter(Boolean)
     : payload.filesModified;
 
+  // Matches review-service SubmissionCreateRequest (extra fields are rejected).
+  const changes = filesArray.length ? `Changed files:\n${filesArray.join("\n")}` : payload.summary;
   return {
+    title: (payload.title || payload.summary.split("\n")[0] || "Work submission").slice(0, 200),
     summary: payload.summary,
-    files: filesArray,
-    reviewer_notes: payload.reviewerNotes,
+    changes_summary: payload.reviewerNotes ? `${changes}\n\nNotes: ${payload.reviewerNotes}` : changes,
+    test_results_summary: payload.testResultStatus === "PASSED" ? "Tests passed locally" : null,
+    commit_sha: payload.commitSha || null,
+    submit_immediately: true,
+    files: filesArray.map((f: string) => ({ file_path: f, change_type: "MODIFIED" })),
   };
 }
 
@@ -288,7 +294,7 @@ export function adaptSubmissionRecord(raw: any, projectId: string): SubmissionRe
       : "in_review";
 
   const filesModified = Array.isArray(raw.files)
-    ? raw.files.map(String)
+    ? raw.files.map((f: any) => (typeof f === "string" ? f : String(f?.file_path ?? "")))
     : Array.isArray(raw.files_modified)
     ? raw.files_modified.map(String)
     : Array.isArray(raw.filesModified)
