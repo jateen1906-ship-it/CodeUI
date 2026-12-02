@@ -67,7 +67,7 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
     <>
       <aside
         aria-label="Main"
-        className="cb-sidebar fixed inset-y-0 left-0 z-40 flex w-[76px] flex-col items-center py-4 sm:w-[88px]"
+        className="cb-sidebar fixed inset-y-0 left-0 z-40 flex w-[68px] flex-col items-center py-3 sm:w-[76px]"
       >
         <button
           type="button"
