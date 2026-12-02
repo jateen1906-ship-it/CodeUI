@@ -1,20 +1,20 @@
 :root {
   /* Eye-Friendly Warm Cream Light Mode */
-  --bg: #FFFFFF;
+  --bg: #F3EEE2;
   --surface: #FFFFFF;
-  --surface-raised: #EEF0FB;
-  --border: #E3E6F3;
-  --text: #0F1530;
-  --text-muted: #5B6180;
-  --primary: #1E2A78;
+  --surface-raised: #ECE6D6;
+  --border: #E4DCCB;
+  --text: #161A14;
+  --text-muted: #5F5B4E;
+  --primary: #161A14;
   --on-primary: #FFFFFF;
-  --money: #047857;
+  --money: #2F5A33;
   --on-money: #FFFFFF;
   --cream: #B9C7AC;
   --success: #1E5A34;
   --warning: #7A4A0C;
   --danger: #8F1D1D;
-  --accent: #4F46E5;
+  --accent: #3D5A3A;
   --on-accent: #FFFFFF;
   --ok: #1E5A34;
   --radius: 0.75rem;

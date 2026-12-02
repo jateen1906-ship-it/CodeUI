@@ -44,10 +44,10 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
 
   return (
     <section className="grid grid-cols-1 gap-4 lg:grid-cols-3" aria-label="Your work">
-      <div className="cb-tint-1 rounded-3xl p-5 lg:col-span-2">
+      <div className="cb-fill-1 rounded-3xl p-6 lg:col-span-2">
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <h3 className="cb-display text-2xl text-foreground">Your work</h3>
+            <h3 className="cb-display text-4xl text-foreground">Your work</h3>
             <p className="text-xs text-muted">Tasks in progress first, then open tasks</p>
           </div>
           <button
@@ -60,7 +60,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
         </div>
 
         {work.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-raised px-6 py-10 text-center">
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl cb-track px-6 py-10 text-center">
             <Compass className="h-6 w-6 text-muted" aria-hidden="true" />
             <p className="text-sm text-muted">No tasks yet. Funded tasks appear in the radar.</p>
             <button type="button" onClick={onOpenRadar} className="cb-pill cb-pill-solid">
@@ -75,7 +75,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
                 <li key={p.id} className="flex items-center gap-4 px-2 py-3">
                   <span
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-                      inProgress ? "bg-primary text-primary-foreground" : "bg-raised text-foreground"
+                      inProgress ? "bg-primary text-primary-foreground" : "cb-track text-foreground"
                     }`}
                   >
                     {inProgress ? (
@@ -107,14 +107,14 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
         )}
       </div>
 
-      <div className="cb-tint-2 flex flex-col rounded-3xl p-5">
+      <div className="cb-fill-2 flex flex-col rounded-3xl p-6">
         <div className="flex items-center justify-between">
-          <h3 className="cb-display text-2xl text-foreground">Getting started</h3>
+          <h3 className="cb-display text-4xl text-foreground">Getting started</h3>
           <span className="text-xs tabular-nums text-muted">
             {doneCount}/{steps.length}
           </span>
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-raised">
+        <div className="mt-3 h-2 overflow-hidden rounded-full cb-track">
           <div
             className="cb-bar-3 h-full rounded-full transition-[width] duration-700"
             style={{ width: `${(doneCount / steps.length) * 100}%` }}
@@ -126,7 +126,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
               <button
                 type="button"
                 onClick={step.action}
-                className="flex w-full items-start gap-3 rounded-2xl px-2 py-2 text-left transition-colors hover:bg-raised"
+                className="flex w-full items-start gap-3 rounded-2xl px-2 py-2 text-left transition-colors hover:cb-track"
               >
                 <span
                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${

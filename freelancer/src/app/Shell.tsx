@@ -119,7 +119,7 @@ export const Shell: React.FC<ShellProps> = ({
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="relative flex min-h-screen flex-col bg-background text-foreground">
       {/* Skip to Content */}
       <a
         href="#main-content"
@@ -140,7 +140,7 @@ export const Shell: React.FC<ShellProps> = ({
       />
 
 
-        <main id="main-content" className="flex w-full flex-1 flex-col min-h-0 pb-28">
+        <main id="main-content" className="flex w-full flex-1 flex-col min-h-0 pb-10 pl-[88px] sm:pl-[104px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeView}

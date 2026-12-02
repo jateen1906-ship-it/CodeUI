@@ -85,39 +85,25 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
   const totalOpenEscrow = openProjects.reduce((sum, p) => sum + (p.budget || 0), 0);
 
   return (
-    <div className="flex-1 bg-background px-4 py-4 sm:px-8 lg:px-10 text-foreground">
+    <div className="flex-1 bg-background pl-4 pr-4 py-6 sm:pl-8 sm:pr-8 lg:pr-10 text-foreground">
       <div className="w-full space-y-5">
-        {/* Page banner */}
-        <section className="cb-forest cb-enter relative overflow-hidden rounded-[1.75rem] px-6 py-6 sm:px-9 sm:py-7">
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-12 -right-6 h-52 w-52 opacity-25 sm:h-64 sm:w-64 cb-arch-sage"
-          >
-            <path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" />
-          </svg>
-          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <span className="cb-lime-chip inline-flex items-center rounded-full px-3 py-1 text-xs font-medium">
-                Developer
-              </span>
-              <h1 className="cb-display mt-3 text-4xl sm:text-5xl">
-                Hello, {(user.displayName || "there").split(" ")[0]}
-              </h1>
-              <p className="cb-muted-on-dark mt-2 max-w-xl text-sm leading-relaxed sm:text-base">
-                Payouts, deliveries and open work in one place.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              <button type="button" onClick={onNavigateToProfile} className="cb-pill cb-pill-ghost-dark">
-                <span>View profile</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button type="button" onClick={onNavigateToRadar} className="cb-pill cb-pill-solid">
-                <Radio className="h-4 w-4" aria-hidden="true" />
-                <span>Browse tasks</span>
-              </button>
-            </div>
+        {/* Page header */}
+        <section className="cb-enter flex flex-col gap-5 pt-2 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h1 className="cb-display text-5xl text-foreground sm:text-6xl">
+              Hello, {(user.displayName || "there").split(" ")[0]}
+            </h1>
+            <p className="mt-3 text-base text-muted sm:text-lg">Payouts, deliveries and open work in one place.</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-3 lg:mt-16">
+            <button type="button" onClick={onNavigateToRadar} className="cb-pill cb-pill-solid h-12 px-6 text-base">
+              <Radio className="h-4 w-4" aria-hidden="true" />
+              <span>Browse tasks</span>
+            </button>
+            <button type="button" onClick={onNavigateToProfile} className="cb-pill cb-pill-outline h-12 px-6 text-base">
+              <span>View profile</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </section>
 
@@ -140,7 +126,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 }
               }}
               aria-label="Open payment and escrow details"
-              className="cb-tint-1 rounded-3xl flex flex-col justify-between cursor-pointer transition-transform duration-300 hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="bg-card border border-line cb-soft-shadow rounded-3xl flex flex-col justify-between cursor-pointer transition-transform duration-300 hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
@@ -172,7 +158,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 2: Projects Solved */}
-            <Card className="cb-tint-2 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+            <Card className="bg-card border border-line cb-soft-shadow rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Projects solved
@@ -201,7 +187,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 3: Test-Gate Pass Rate */}
-            <Card className="cb-tint-3 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+            <Card className="bg-card border border-line cb-soft-shadow rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Test-gate pass rate
@@ -232,7 +218,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 4: Skills Proven */}
-            <Card className="cb-tint-4 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+            <Card className="bg-card border border-line cb-soft-shadow rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Skills proven
@@ -258,7 +244,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 5: Active In-Progress Tasks */}
-            <Card className="cb-tint-5 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+            <Card className="bg-card border border-line cb-soft-shadow rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Active in-progress tasks
@@ -302,7 +288,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
 
             {/* Card 6: Tasks in Radar */}
-            <Card className="cb-tint-6 rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+            <Card className="bg-card border border-line cb-soft-shadow rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 px-5 pt-4 pb-1">
                 <span className="text-xs font-medium text-muted">
                   Tasks in radar

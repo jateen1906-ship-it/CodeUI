@@ -1,9 +1,9 @@
 :root {
   --primary-hover: color-mix(in srgb, var(--primary) 88%, black);
   --primary-active: color-mix(in srgb, var(--primary) 80%, black);
-  --control-border: #C9CEE6;
+  --control-border: #D3C9B4;
   --input-bg: #FFFFFF;
-  --money-text: #047857;
+  --money-text: #2F5A33;
   --success-bg: color-mix(in srgb, var(--success) 12%, var(--surface));
   --warning-bg: color-mix(in srgb, var(--warning) 12%, var(--surface));
   --danger-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
@@ -94,20 +94,20 @@
 /* ---- CodeBridge editorial palette (literal values live only here) ---- */
 :root {
   --cb-ink: #10120e;
-  --cb-paper: #f3f5ff;
-  --cb-panel: #0f1a4a;
-  --cb-sage: #c7cdf5;
-  --cb-nav-bg: #0f1530;
-  --cb-nav-text: rgba(255, 255, 255, 0.66);
-  --cb-nav-active: #c7d2fe;
-  --cb-nav-active-text: #0f1530;
-  --cb-tint-1: #ffffff;
-  --cb-tint-2: #ffffff;
-  --cb-tint-3: #ffffff;
-  --cb-tint-4: #ffffff;
-  --cb-tint-5: #ffffff;
-  --cb-tint-6: #ffffff;
-  --cb-sage-soft: #e4e7fb;
+  --cb-paper: #f6f0e1;
+  --cb-panel: #1e261d;
+  --cb-sage: #b5c8a5;
+  --cb-nav-bg: #1f2a1f;
+  --cb-nav-text: rgba(255, 255, 255, 0.72);
+  --cb-nav-active: #34402f;
+  --cb-nav-active-text: #ffffff;
+  --cb-tint-1: #b5c8a5;
+  --cb-tint-2: #8f9cd3;
+  --cb-tint-3: #d97c5d;
+  --cb-tint-4: #e7ae4a;
+  --cb-tint-5: #f6f0e1;
+  --cb-tint-6: #e8a14a;
+  --cb-sage-soft: #e6eddc;
   --cb-nav: rgba(255, 255, 255, 0.9);
   --cb-panel-card: #dde6d3;
   --cb-panel-muted: #9fae94;
