@@ -35,7 +35,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { AnalyticsSection } from "../analytics/AnalyticsSection";
+import { GrafanaPanels } from "./GrafanaPanels";
 import { DeveloperWorkPanels } from "./DeveloperWorkPanels";
 
 interface DeveloperDashboardViewProps {
@@ -90,17 +90,17 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
         {/* Page header */}
         <section className="cb-enter flex flex-col gap-5 pt-2 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h1 className="cb-display text-5xl text-foreground sm:text-6xl">
+            <h1 className="cb-display text-4xl text-foreground sm:text-5xl">
               Hello, {(user.displayName || "there").split(" ")[0]}
             </h1>
             <p className="mt-3 text-base text-muted sm:text-lg">Payouts, deliveries and open work in one place.</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3 lg:mt-16">
-            <button type="button" onClick={onNavigateToRadar} className="cb-pill cb-pill-solid h-12 px-6 text-base">
+            <button type="button" onClick={onNavigateToRadar} className="cb-pill cb-pill-solid">
               <Radio className="h-4 w-4" aria-hidden="true" />
               <span>Browse tasks</span>
             </button>
-            <button type="button" onClick={onNavigateToProfile} className="cb-pill cb-pill-outline h-12 px-6 text-base">
+            <button type="button" onClick={onNavigateToProfile} className="cb-pill cb-pill-outline">
               <span>View profile</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -322,6 +322,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
           </div>
         </section>
 
+        <section className="grid grid-cols-1 gap-4 xl:grid-cols-2" aria-label="Work and analytics">
         <DeveloperWorkPanels
           projects={projects}
           skillsCount={userSkills.length}
@@ -331,10 +332,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
           onOpenProfile={onNavigateToProfile}
         />
 
-        {/* Live Grafana Telemetry & Personal Analytics */}
-        <div className="pt-2">
-          <AnalyticsSection user={user} ownerId="All" />
-        </div>
+        <GrafanaPanels scope="All" />
+        </section>
       </div>
 
       {/* PAYMENTS & ESCROW DETAILS SHEET */}

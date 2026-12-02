@@ -67,7 +67,7 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
     <>
       <aside
         aria-label="Main"
-        className="cb-sidebar fixed inset-y-0 left-0 z-40 flex w-[88px] flex-col items-center py-5 sm:w-[104px]"
+        className="cb-sidebar fixed inset-y-0 left-0 z-40 flex w-[76px] flex-col items-center py-4 sm:w-[88px]"
       >
         <button
           type="button"
@@ -92,10 +92,10 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
                   aria-label={item.label}
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => onSelectNav(item.key)}
-                  className="cb-side-item flex w-full flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center"
+                  className="cb-side-item flex w-full flex-col items-center gap-1.5 rounded-2xl px-1 py-2.5 text-center"
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                  <span className="text-[11px] leading-tight sm:text-xs">{item.label}</span>
+                  <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <span className="text-[10px] leading-tight sm:text-[11px]">{item.label}</span>
                 </button>
               </li>
             );
@@ -107,7 +107,7 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
             <button
               type="button"
               aria-label="Account menu"
-              className="cb-sage flex h-11 w-11 items-center justify-center rounded-full text-xs font-semibold transition-opacity hover:opacity-85"
+              className="cb-sage flex h-10 w-10 items-center justify-center rounded-full text-xs font-semibold transition-opacity hover:opacity-85"
             >
               {initials}
             </button>
