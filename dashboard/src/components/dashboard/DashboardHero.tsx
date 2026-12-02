@@ -9,38 +9,24 @@ export interface DashboardHeroProps {
   highlights?: { label: string; value: React.ReactNode }[];
 }
 
-/** Page banner: forest-green panel, serif title, sage brand arch. */
+/** Page header: large serif title, short description, pill actions on the right. */
 export const DashboardHero: React.FC<DashboardHeroProps> = ({ eyebrow, title, description, actions, highlights }) => (
-  <section className="cb-forest cb-enter relative overflow-hidden rounded-[1.75rem] px-6 py-6 sm:px-9 sm:py-7">
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="pointer-events-none absolute -bottom-12 -right-6 h-52 w-52 text-[var(--cb-sage)] opacity-25 sm:h-64 sm:w-64"
-    >
-      <path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" />
-    </svg>
-
-    <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-      <div className="max-w-2xl">
-        {eyebrow && (
-          <span className="inline-flex items-center cb-lime-chip rounded-full px-3 py-1 text-xs font-medium">
-            {eyebrow}
-          </span>
-        )}
-        <h2 className="cb-display mt-3 text-4xl sm:text-5xl">{title}</h2>
-        {description && <p className="cb-muted-on-dark mt-2 text-sm leading-relaxed sm:text-base">{description}</p>}
-        {highlights && highlights.length > 0 && (
-          <div className="mt-7 flex flex-wrap gap-10 text-sm">
-            {highlights.map((item) => (
-              <div key={item.label}>
-                <p className="cb-display text-3xl tabular-nums">{item.value}</p>
-                <p className="cb-muted-on-dark mt-1">{item.label}</p>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-3">{actions}</div>}
+  <section className="cb-enter flex flex-col gap-5 pt-2 lg:flex-row lg:items-end lg:justify-between">
+    <div className="max-w-2xl">
+      {eyebrow && <p className="sr-only">{eyebrow}</p>}
+      <h2 className="cb-display text-5xl text-foreground sm:text-6xl">{title}</h2>
+      {description && <p className="mt-3 text-base text-muted-foreground sm:text-lg">{description}</p>}
+      {highlights && highlights.length > 0 && (
+        <div className="mt-5 flex flex-wrap gap-10 text-sm">
+          {highlights.map((item) => (
+            <div key={item.label}>
+              <p className="cb-display text-3xl tabular-nums">{item.value}</p>
+              <p className="mt-1 text-muted-foreground">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
+    {actions && <div className="flex shrink-0 flex-wrap items-center gap-3 lg:mt-16">{actions}</div>}
   </section>
 );

@@ -1,15 +1,15 @@
 :root,
 :root[data-theme="light"] {
   /* Eye-Friendly Warm Cream Light Mode */
-  --bg: #FFFFFF;
+  --bg: #F3EEE2;
   --surface: #FFFFFF;
-  --surface-raised: #EEF0FB;
-  --border: #E3E6F3;
-  --text: #0F1530;
-  --text-muted: #5B6180;
-  --primary: #1E2A78;
+  --surface-raised: #ECE6D6;
+  --border: #E4DCCB;
+  --text: #161A14;
+  --text-muted: #5F5B4E;
+  --primary: #161A14;
   --on-primary: #FFFFFF;
-  --money: #047857;
+  --money: #2F5A33;
   --on-money: #FFFFFF;
   --cream: #FFFFFF;
   --success: #1E5A34;
@@ -18,35 +18,35 @@
 
   /* shadcn/ui semantic variables (Warm Cream Light Mode) */
   --radius: 0.75rem;
-  --background: 0 0% 100%; /* #FFFFFF */
-  --foreground: 229 52% 12%; /* #0F1530 */
+  --background: 42 41% 92%; /* #F3EEE2 */
+  --foreground: 100 13% 9%; /* #161A14 */
   --card: 0 0% 100%; /* #FFFFFF */
-  --card-foreground: 229 52% 12%; /* #0F1530 */
+  --card-foreground: 100 13% 9%; /* #161A14 */
   --popover: 0 0% 100%; /* #FFFFFF */
-  --popover-foreground: 100 16% 7%; /* #121610 */
+  --popover-foreground: 100 13% 9%; /* #161A14 */
   --primary-foreground: 0 0% 100%; /* #FFFFFF */
-  --secondary: 231 62% 96%; /* #EEF0FB */
-  --secondary-foreground: 100 16% 7%; /* #121610 */
-  --muted: 231 62% 96%; /* #EEF0FB */
-  --muted-foreground: 230 17% 43%; /* #5B6180 */
-  --accent: 243 75% 59%; /* #4F46E5 */
+  --secondary: 44 37% 88%; /* #ECE6D6 */
+  --secondary-foreground: 100 13% 9%; /* #161A14 */
+  --muted: 44 37% 88%; /* #ECE6D6 */
+  --muted-foreground: 46 10% 34%; /* #5F5B4E */
+  --accent: 114 22% 29%; /* #3D5A3A */
   --accent-foreground: 0 0% 100%; /* #FFFFFF */
   --destructive: 0 66% 34%; /* #8F1D1D */
   --destructive-foreground: 84 28% 93%; /* #EEF2E8 */
-  --input: 230 37% 85%; /* #C9CEE6 */
-  --ring: 232 60% 29%; /* #1E2A78 */
-  --chart-1: 232 60% 29%; /* #1E2A78 */
-  --chart-2: 243 75% 59%; /* #4F46E5 */
-  --chart-3: 230 94% 82%; /* #A5B4FC */
-  --chart-4: 38 92% 50%; /* #F59E0B */
-  --chart-5: 163 94% 24%; /* #047857 */
+  --input: 41 26% 77%; /* #D3C9B4 */
+  --ring: 100 13% 9%; /* #161A14 */
+  --chart-1: 113 13% 13%; /* #1E261D */
+  --chart-2: 15 62% 61%; /* #D97C5D */
+  --chart-3: 229 44% 69%; /* #8F9CD3 */
+  --chart-4: 38 77% 60%; /* #E7AE4A */
+  --chart-5: 93 24% 72%; /* #B5C8A5 */
   --sidebar-background: 0 0% 100%; /* #FFFFFF */
   --sidebar-foreground: 100 16% 7%; /* #121610 */
-  --sidebar-primary: 232 60% 29%; /* #1E2A78 */
+  --sidebar-primary: 100 13% 9%; /* #161A14 */
   --sidebar-primary-foreground: 0 0% 100%; /* #FFFFFF */
-  --sidebar-accent: 231 62% 96%; /* #EEF0FB */
+  --sidebar-accent: 44 37% 88%; /* #ECE6D6 */
   --sidebar-accent-foreground: 100 16% 7%; /* #121610 */
-  --sidebar-border: 229 40% 92%; /* #E3E6F3 */
+  --sidebar-border: 41 32% 85%; /* #E4DCCB */
   --sidebar-ring: 136 30% 17%; /* #1F3A26 */
 }
 
@@ -105,20 +105,20 @@
 /* ---- CodeBridge editorial palette (literal values live only here) ---- */
 :root {
   --cb-ink: #10120e;
-  --cb-paper: #f3f5ff;
-  --cb-panel: #0f1a4a;
-  --cb-sage: #c7cdf5;
-  --cb-nav-bg: #0f1530;
-  --cb-nav-text: rgba(255, 255, 255, 0.66);
-  --cb-nav-active: #c7d2fe;
-  --cb-nav-active-text: #0f1530;
-  --cb-tint-1: #ffffff;
-  --cb-tint-2: #ffffff;
-  --cb-tint-3: #ffffff;
-  --cb-tint-4: #ffffff;
-  --cb-tint-5: #ffffff;
-  --cb-tint-6: #ffffff;
-  --cb-sage-soft: #e4e7fb;
+  --cb-paper: #f6f0e1;
+  --cb-panel: #1e261d;
+  --cb-sage: #b5c8a5;
+  --cb-nav-bg: #1f2a1f;
+  --cb-nav-text: rgba(255, 255, 255, 0.72);
+  --cb-nav-active: #34402f;
+  --cb-nav-active-text: #ffffff;
+  --cb-tint-1: #b5c8a5;
+  --cb-tint-2: #8f9cd3;
+  --cb-tint-3: #d97c5d;
+  --cb-tint-4: #e7ae4a;
+  --cb-tint-5: #f6f0e1;
+  --cb-tint-6: #e8a14a;
+  --cb-sage-soft: #e6eddc;
   --cb-nav: rgba(255, 255, 255, 0.9);
   --cb-panel-card: #dde6d3;
   --cb-panel-muted: #9fae94;

@@ -344,19 +344,19 @@ export const OwnerDashboard: React.FC = () => {
         }
         actions={
           <>
-          {activeTab !== 'projects' && (
-            <a href="#projects" className="cb-pill cb-pill-ghost-dark">
-              View projects
-            </a>
-          )}
           <button
             type="button"
             onClick={() => navigate('/owner/projects/new')}
-            className="cb-pill cb-pill-solid"
+            className="cb-pill cb-pill-solid h-12 px-6 text-base"
           >
             <Plus className="w-4 h-4" />
             Post a Project
           </button>
+          {activeTab !== 'projects' && (
+            <a href="#projects" className="cb-pill cb-pill-outline h-12 px-6 text-base">
+              View projects
+            </a>
+          )}
           </>
         }
       />
@@ -400,7 +400,7 @@ export const OwnerDashboard: React.FC = () => {
                 />
                 <KpiCard
                   label="Awaiting review"
-                  tint={4}
+                  tint={2}
                   value={awaitingReviewCount}
                   hint="Waiting for your decision"
                   icon={<Eye className="w-4 h-4" />}
@@ -410,7 +410,7 @@ export const OwnerDashboard: React.FC = () => {
                 />
                 <KpiCard
                   label="Released this month"
-                  tint={2}
+                  tint={4}
                   value={formatMoney(releasedThisMonth)}
                   hint="Paid to developers"
                   icon={<BadgeCheck className="w-4 h-4" />}

@@ -1,6 +1,5 @@
 import * as React from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { motion } from "framer-motion"
 import {
   CreditCard,
   ExternalLink,
@@ -8,6 +7,7 @@ import {
   FolderKanban,
   History,
   LayoutDashboard,
+  LineChart,
   LogOut,
   ScrollText,
   Settings,
@@ -38,6 +38,7 @@ const OWNER_NAV: NavItem[] = [
   { title: "Overview", href: "#overview", icon: LayoutDashboard },
   { title: "Projects", href: "#projects", icon: FolderKanban },
   { title: "Payments", href: "#payments", icon: CreditCard },
+  { title: "Analytics", href: "#analytics", icon: LineChart },
   { title: "Settings", href: "#settings", icon: Settings },
 ]
 
@@ -56,47 +57,7 @@ function initialsOf(name: string): string {
   return `${parts[0]![0]}${parts[parts.length - 1]![0]}`.toUpperCase()
 }
 
-/** Collapses the floating nav into a circle after the pointer has been away for `delay` ms. */
-function useAutoCollapse(delay = 2000) {
-  const [collapsed, setCollapsed] = React.useState(false)
-  const timer = React.useRef<number | undefined>(undefined)
-  const hovering = React.useRef(false)
-  const schedule = React.useCallback(() => {
-    window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setCollapsed(true), delay)
-  }, [delay])
-  React.useEffect(() => {
-    schedule()
-    return () => window.clearTimeout(timer.current)
-  }, [schedule])
-  const expand = () => {
-    window.clearTimeout(timer.current)
-    setCollapsed(false)
-  }
-  return {
-    collapsed,
-    expand: () => {
-      expand()
-      if (!hovering.current) schedule()
-    },
-    handlers: {
-      onMouseEnter: () => {
-        hovering.current = true
-        expand()
-      },
-      onMouseLeave: () => {
-        hovering.current = false
-        schedule()
-      },
-      onFocus: expand,
-      onBlur: (e: React.FocusEvent) => {
-        if (!hovering.current && !e.currentTarget.contains(e.relatedTarget as Node | null)) schedule()
-      },
-    },
-  }
-}
-
-/** Floating top navigation for the owner and admin dashboards. */
+/** Slim dark sidebar plus top-right utilities for the owner and admin dashboards. */
 export function TopNav() {
   const { user } = useSession()
   const location = useLocation()
@@ -134,126 +95,74 @@ export function TopNav() {
 
   const name = user?.displayName || (isAdmin ? "Admin" : "Project owner")
 
-  const nav = useAutoCollapse()
-  const ActiveIcon = (items.find((item) => item.href === active) ?? items[0]!).icon
-
   return (
     <>
-      <header className="flex items-center justify-between gap-4 px-4 pt-4 sm:px-8 lg:px-10">
-        <a
-          href={fallback}
-          onClick={(e) => go(e, fallback)}
-          className="flex shrink-0 items-center gap-2.5 pr-2"
-          aria-label="CodeBridge home"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-              <path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" />
-            </svg>
-          </span>
-          <span className="hidden flex-col leading-tight lg:flex">
-            <span className="text-sm font-semibold tracking-tight text-foreground">CodeBridge</span>
-            <span className="text-[11px] text-muted-foreground">{isAdmin ? "Admin" : "Owner"}</span>
-          </span>
+      <aside
+        aria-label="Main"
+        className="cb-sidebar fixed inset-y-0 left-0 z-40 flex w-[88px] flex-col items-center py-5 sm:w-[104px]"
+      >
+        <a href={fallback} onClick={(e) => go(e, fallback)} aria-label="CodeBridge home" className="flex flex-col items-center gap-1.5">
+          <svg viewBox="0 0 24 24" className="h-7 w-7 text-[var(--cb-paper)]" aria-hidden="true">
+            <path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" />
+          </svg>
+          <span className="text-[11px] font-semibold tracking-tight text-[var(--cb-paper)] sm:text-xs">CodeBridge</span>
         </a>
 
-        <div className="flex shrink-0 items-center gap-1.5">
-          <NotificationBell />
-          <ThemeToggle />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                aria-label="Account menu"
-                className="ml-1 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--cb-sage)] text-xs font-semibold text-foreground transition-opacity hover:opacity-85"
-              >
-                {initialsOf(name)}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" sideOffset={10} className="min-w-60 rounded-2xl border-border bg-popover p-1.5">
-              <DropdownMenuLabel className="px-2.5 py-2 font-normal">
-                <p className="truncate text-sm font-semibold text-foreground">{name}</p>
-                <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {!isAdmin && (
-                <DropdownMenuItem asChild className="cursor-pointer rounded-xl">
-                  <a href="#settings" onClick={(e) => go(e, "#settings")}>
-                    <Settings className="h-4 w-4" />
-                    <span>Settings</span>
-                  </a>
-                </DropdownMenuItem>
-              )}
-              <DropdownMenuItem asChild className="cursor-pointer rounded-xl">
-                <a href={env.VITE_ACCOUNT_URL}>
-                  <ExternalLink className="h-4 w-4" />
-                  <span>Account</span>
-                </a>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={logout} className="cursor-pointer rounded-xl text-danger">
-                <LogOut className="h-4 w-4" />
-                <span>Sign out</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </header>
-
-      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-3">
-        <motion.nav
-          layout
-          aria-label="Main"
-          {...nav.handlers}
-          transition={{ type: "spring", stiffness: 380, damping: 34 }}
-          style={{ borderRadius: 9999 }}
-          className="cb-floating-nav pointer-events-auto max-w-full overflow-hidden p-1.5"
-        >
-          {nav.collapsed ? (
-            <motion.button
-              key="nav-dot"
-              type="button"
-              aria-label="Show navigation"
-              onClick={nav.expand}
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.25 }}
-              className="cb-lime-chip flex h-11 w-11 items-center justify-center rounded-full"
-            >
-              <ActiveIcon className="h-4 w-4" aria-hidden="true" />
-            </motion.button>
-          ) : (
-        <motion.ul key="nav-list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, delay: 0.08 }} className="flex items-center gap-1">
+        <ul className="mt-8 flex w-full flex-1 flex-col items-center gap-1.5 px-2">
           {items.map((item) => {
-            const isActive = item.href === active
             const Icon = item.icon
+            const isActive = item.href === active
             return (
-              <li key={item.href} className="shrink-0">
+              <li key={item.href} className="w-full">
                 <a
                   href={item.href}
                   aria-label={item.title}
                   aria-current={isActive ? "page" : undefined}
                   onClick={(e) => go(e, item.href)}
-                  className={`relative flex h-11 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors sm:px-4 ${
-                    "cb-nav-item"
-                  }`}
+                  className="cb-side-item flex w-full flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center"
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="top-nav-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="cb-nav-active absolute inset-0 rounded-full"
-                    />
-                  )}
-                  <Icon className="relative z-10 h-4 w-4" aria-hidden="true" />
-                  <span className="relative z-10 hidden md:inline">{item.title}</span>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <span className="text-[11px] leading-tight sm:text-xs">{item.title}</span>
                 </a>
               </li>
             )
           })}
-        </motion.ul>
-          )}
-        </motion.nav>
+        </ul>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              aria-label="Account menu"
+              className="cb-sage flex h-11 w-11 items-center justify-center rounded-full text-xs font-semibold transition-opacity hover:opacity-85"
+            >
+              {initialsOf(name)}
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="right" align="end" sideOffset={12} className="min-w-60 rounded-2xl border-border bg-popover p-1.5">
+            <DropdownMenuLabel className="px-2.5 py-2 font-normal">
+              <p className="truncate text-sm font-semibold text-foreground">{name}</p>
+              <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild className="cursor-pointer rounded-xl">
+              <a href={env.VITE_ACCOUNT_URL}>
+                <ExternalLink className="h-4 w-4" />
+                <span>Account</span>
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={logout} className="cursor-pointer rounded-xl text-danger">
+              <LogOut className="h-4 w-4" />
+              <span>Sign out</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </aside>
+
+      <div className="absolute right-4 top-5 z-30 flex items-center gap-2 sm:right-8 lg:right-10">
+        <NotificationBell />
+        <ThemeToggle />
       </div>
     </>
   )

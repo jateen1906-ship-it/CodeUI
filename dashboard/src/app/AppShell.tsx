@@ -9,7 +9,7 @@ interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const { pathname } = useLocation()
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:font-semibold focus:rounded-xl focus:outline-none"
@@ -22,7 +22,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex w-full min-w-0 flex-col gap-6 px-4 pb-32 pt-4 sm:px-8 lg:px-10 focus:outline-none"
+        className="flex min-w-0 flex-col gap-6 pb-12 pl-[104px] pr-4 pt-6 sm:pl-[136px] sm:pr-8 lg:pr-10 focus:outline-none"
       >
         <div key={pathname} className="cb-enter flex flex-col gap-6">
           {children}
