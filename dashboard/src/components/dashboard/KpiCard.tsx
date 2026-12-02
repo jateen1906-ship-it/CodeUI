@@ -34,8 +34,9 @@ export const KpiCard: React.FC<KpiCardProps> = ({
 }) => {
   return (
     <Card
-      className={`rounded-2xl border-border bg-card shadow-sm flex flex-col justify-between transition-colors ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border-border bg-card cb-lift flex flex-col justify-between ${className}`}
     >
+      <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-[3px] ${tone === 'money' ? 'cb-money-bar' : 'cb-brand-bg'} opacity-70 transition-opacity group-hover:opacity-100`} />
       <CardHeader className="relative p-5 pb-2">
         <div className="flex items-center justify-between gap-2">
           <CardDescription className="text-xs font-medium text-muted-foreground">
@@ -46,7 +47,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
               className={`p-2 rounded-xl border ${
                 tone === 'money'
                   ? 'bg-money/10 text-money border-money/25'
-                  : 'bg-secondary text-foreground border-border'
+                  : 'cb-brand-bg cb-on-brand border-transparent cb-shadow-brand'
               }`}
             >
               {icon}

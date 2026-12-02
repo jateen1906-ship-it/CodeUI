@@ -9,7 +9,7 @@ export function SiteHeader() {
   const isAdmin = user?.role === "admin"
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card/95 backdrop-blur-sm transition-[width,height] ease-linear">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border cb-glass transition-[width,height] ease-linear">
       <div className="flex w-full items-center justify-between gap-2 px-4 lg:px-6">
         <div className="flex items-center gap-2 min-w-0">
           <SidebarTrigger className="-ml-1 h-9 w-9 rounded-xl border border-border bg-card hover:bg-secondary text-muted-foreground hover:text-foreground" />

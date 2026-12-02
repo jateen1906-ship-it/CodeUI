@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ShieldAlert, ShieldCheck, Flag, CheckCircle2, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Panel } from '../../components/dashboard/Panel';
+import { DashboardHero } from '../../components/dashboard/DashboardHero';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { useToast } from '../../components/ui/Toast';
@@ -685,14 +686,13 @@ export const AdminModerationPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 p-4 sm:p-6">
-      <div>
-        <h1 className="text-xl font-semibold text-foreground">Admin moderation</h1>
-        <p className="text-sm text-muted-foreground">
-          Suspend or restore accounts, handle reports and inspect platform activity. Every action is recorded in the audit log.
-        </p>
-      </div>
-      <div role="tablist" aria-label="Admin sections" className="flex flex-wrap gap-2">
+    <div className="space-y-6">
+      <DashboardHero
+        eyebrow="Platform admin"
+        title="Admin moderation"
+        description="Suspend or restore accounts, handle reports and inspect platform activity. Every action is recorded in the audit log."
+      />
+      <div role="tablist" aria-label="Admin sections" className="flex flex-wrap gap-2 rounded-2xl border border-border bg-card/70 p-1.5 cb-glass w-fit">
         {TABS.map((item) => (
           <Button
             key={item.id}

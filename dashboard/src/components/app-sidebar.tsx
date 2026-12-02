@@ -91,7 +91,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 href="#overview"
                 onClick={(e) => handleNavClick(e, "#overview")}
               >
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground shrink-0">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl cb-brand-bg cb-on-brand cb-shadow-brand shrink-0">
                   <Code2 className="h-4 w-4" />
                 </div>
                 <div className="flex flex-col leading-tight">

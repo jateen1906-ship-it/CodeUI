@@ -41,7 +41,7 @@ export function NavMain({
                 type="button"
                 tooltip={quickCreateLabel}
                 onClick={onQuickCreate}
-                className="rounded-xl bg-primary text-primary-foreground hover:bg-primary hover:opacity-90 hover:text-primary-foreground active:scale-[0.98] transition-all font-medium h-9 shadow-sm"
+                className="rounded-xl cb-brand-bg cb-shine cb-on-brand  hover:brightness-110 active:scale-[0.98] transition-all font-medium h-9 cb-shadow-brand"
               >
                 <PlusCircle className="h-4 w-4 shrink-0" />
                 <span>{quickCreateLabel}</span>
@@ -63,7 +63,7 @@ export function NavMain({
                   <motion.span
                     layoutId="sidebar-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-secondary border border-border pointer-events-none"
+                    className="absolute inset-0 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/15 via-primary/5 to-transparent pointer-events-none before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-full before:bg-primary"
                     aria-hidden="true"
                   />
                 )}

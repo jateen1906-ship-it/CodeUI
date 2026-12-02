@@ -22,6 +22,7 @@ import {
 import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '../../components/ui/Toast';
 import { deleteProject } from '../../services/project/api';
+import { DashboardHero } from '../../components/dashboard/DashboardHero';
 import { KpiCard } from '../../components/dashboard/KpiCard';
 import { Panel } from '../../components/dashboard/Panel';
 import { DataTable, Column } from '../../components/dashboard/DataTable';
@@ -318,15 +319,18 @@ export const OwnerDashboard: React.FC = () => {
   return (
     <div className="flex flex-col gap-6 pb-12">
       {/* Section Header & Primary Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-4">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
+      <DashboardHero
+        eyebrow="Project owner"
+        title={
+          <>
             {activeTab === 'overview' && 'Project Overview'}
             {activeTab === 'projects' && 'Projects'}
             {activeTab === 'payments' && 'Payments'}
             {activeTab === 'settings' && 'Settings & Preferences'}
-          </h2>
-          <p className="text-xs text-muted-foreground mt-0.5">
+          </>
+        }
+        description={
+          <>
             {activeTab === 'overview' &&
               'Monitor active work streams, escrow allocations, and milestone deliverables'}
             {activeTab === 'projects' &&
@@ -335,20 +339,19 @@ export const OwnerDashboard: React.FC = () => {
               'Monitor milestone escrow balances and transaction pipeline'}
             {activeTab === 'settings' &&
               'Escrow release policies and webhook delivery configuration'}
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Button
-            variant="primary"
-            size="md"
+          </>
+        }
+        actions={
+          <button
+            type="button"
             onClick={() => navigate('/owner/projects/new')}
-            className="font-semibold shadow-sm self-start sm:self-auto"
+            className="cb-shine inline-flex h-10 items-center gap-2 rounded-xl cb-lime-btn px-5 text-sm font-semibold"
           >
             <Plus className="w-4 h-4" />
             Post a Project
-          </Button>
-        </div>
-      </div>
+          </button>
+        }
+      />
 
       {/* Transition Container */}
       <motion.div
@@ -365,7 +368,7 @@ export const OwnerDashboard: React.FC = () => {
               <h3 id="overview-title" className="text-base font-bold text-foreground sr-only">
                 Owner metrics
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 cb-stagger">
                 <KpiCard
                   label="Active projects"
                   value={activeProjectsCount}
