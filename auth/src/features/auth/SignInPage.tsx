@@ -20,6 +20,7 @@ import { getSession, setSession } from "../../session/session";
 import { writeMockCookie } from "../../mocks/cookie";
 import { mapServerError, type ServerErrorState } from "./serverErrors";
 import { useCountdown } from "./useCountdown";
+import { VITE_USE_MOCKS } from "../../lib/env";
 
 export interface SignInPageProps {
   bootstrap?: BootstrapResult | { status: "loading" };
@@ -120,7 +121,9 @@ export function SignInPage({ bootstrap }: SignInPageProps) {
         err?.name === "AbortError" ||
         (err instanceof TypeError && err.message?.includes("fetch"));
 
-      if (isUnavailable) {
+      // Offline demo sessions only in mock mode; against the real backend a cold start must
+      // surface the "service unavailable" error instead of a fake account.
+      if (isUnavailable && VITE_USE_MOCKS) {
         const fallbackRole = trimmedEmail.toLowerCase().includes("freelancer")
           ? "freelancer"
           : trimmedEmail.toLowerCase().includes("admin")
