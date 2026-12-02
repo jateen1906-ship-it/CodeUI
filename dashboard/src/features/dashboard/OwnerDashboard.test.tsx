@@ -39,7 +39,6 @@ describe('Owner Dashboard Component Rendering', () => {
 
     // Step 3: Verify Analytics section is rendered on the overview page
     expect(screen.getByRole('heading', { level: 2, name: 'Analytics' })).toBeInTheDocument();
-    expect(screen.getByText('Checking Grafana…')).toBeInTheDocument();
   });
 
   it('renders Settings view when hash is #settings', async () => {

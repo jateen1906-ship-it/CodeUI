@@ -39,14 +39,14 @@ export const KpiCard: React.FC<KpiCardProps> = ({
     <Card
       className={`relative rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5 border-border bg-card cb-soft-shadow ${className}`}
     >
-      <CardHeader className="relative p-5 pb-1">
+      <CardHeader className="relative p-4 pb-1">
         <div className="flex items-center justify-between gap-2">
-          <CardDescription className="text-lg font-semibold text-foreground">
+          <CardDescription className="text-sm font-semibold text-foreground">
             {label}
           </CardDescription>
           {icon && (
             <div
-              className={`flex h-11 w-11 items-center justify-center rounded-full ${
+              className={`flex h-9 w-9 items-center justify-center rounded-full ${
                 tint
                   ? `cb-fill-${tint} text-foreground`
                   : tone === 'money'
@@ -85,7 +85,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
           </div>
         ) : (
           <CardTitle
-            className={`pt-1 cb-display text-5xl tabular-nums ${
+            className={`pt-1 cb-display text-4xl tabular-nums ${
               'text-foreground'
             }`}
           >
@@ -95,7 +95,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       </CardHeader>
 
       {hint && !error && (
-        <CardFooter className="px-5 pb-5 pt-0 text-sm text-muted-foreground">
+        <CardFooter className="px-4 pb-4 pt-0 text-xs text-muted-foreground">
           {isLoading ? (
             <Skeleton height={14} width="45%" className="rounded-md" />
           ) : (

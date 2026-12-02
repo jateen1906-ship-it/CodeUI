@@ -22,7 +22,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex min-w-0 flex-col gap-6 pb-12 pl-[104px] pr-4 pt-6 sm:pl-[136px] sm:pr-8 lg:pr-10 focus:outline-none"
+        className="flex min-w-0 flex-col gap-6 pb-12 pl-[92px] pr-4 pt-5 sm:pl-[116px] sm:pr-8 lg:pr-10 focus:outline-none"
       >
         <div key={pathname} className="cb-enter flex flex-col gap-6">
           {children}

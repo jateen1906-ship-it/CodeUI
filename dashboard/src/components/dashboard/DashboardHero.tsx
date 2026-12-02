@@ -14,8 +14,8 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({ eyebrow, title, de
   <section className="cb-enter flex flex-col gap-5 pt-2 lg:flex-row lg:items-end lg:justify-between">
     <div className="max-w-2xl">
       {eyebrow && <p className="sr-only">{eyebrow}</p>}
-      <h2 className="cb-display text-5xl text-foreground sm:text-6xl">{title}</h2>
-      {description && <p className="mt-3 text-base text-muted-foreground sm:text-lg">{description}</p>}
+      <h2 className="cb-display text-4xl text-foreground sm:text-5xl">{title}</h2>
+      {description && <p className="mt-2 text-sm text-muted-foreground sm:text-base">{description}</p>}
       {highlights && highlights.length > 0 && (
         <div className="mt-5 flex flex-wrap gap-10 text-sm">
           {highlights.map((item) => (
@@ -27,6 +27,6 @@ export const DashboardHero: React.FC<DashboardHeroProps> = ({ eyebrow, title, de
         </div>
       )}
     </div>
-    {actions && <div className="flex shrink-0 flex-wrap items-center gap-3 lg:mt-16">{actions}</div>}
+    {actions && <div className="flex shrink-0 flex-wrap items-center gap-3 lg:mt-12">{actions}</div>}
   </section>
 );

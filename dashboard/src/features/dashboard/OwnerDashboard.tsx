@@ -51,7 +51,7 @@ import { formatMoney, formatRelativeTime } from '../../lib/format';
 import { Project, Payment } from '../../mocks/data';
 import { PostProjectModal } from '../project/PostProjectModal';
 import { SettingsPanel } from './components/SettingsPanel';
-import { AnalyticsSection } from '../overview-analytics/AnalyticsSection';
+import { useSession } from '../session/session';
 
 type DashboardTab = 'overview' | 'projects' | 'payments' | 'settings';
 type ProjectFilter = 'all' | 'open' | 'in_progress' | 'in_review' | 'completed' | 'draft';
@@ -117,6 +117,8 @@ export const OwnerDashboard: React.FC = () => {
   }, [location.hash]);
 
   const projectsQuery = useProjectsQuery();
+  const { user: sessionUser } = useSession();
+  const ownerScope = sessionUser?.role === 'owner' && sessionUser.id ? sessionUser.id : 'All';
   const paymentsQuery = usePaymentsSummaryQuery();
   useNotificationsQuery();
 
@@ -347,13 +349,13 @@ export const OwnerDashboard: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/owner/projects/new')}
-            className="cb-pill cb-pill-solid h-12 px-6 text-base"
+            className="cb-pill cb-pill-solid"
           >
             <Plus className="w-4 h-4" />
             Post a Project
           </button>
           {activeTab !== 'projects' && (
-            <a href="#projects" className="cb-pill cb-pill-outline h-12 px-6 text-base">
+            <a href="#projects" className="cb-pill cb-pill-outline">
               View projects
             </a>
           )}
@@ -426,9 +428,8 @@ export const OwnerDashboard: React.FC = () => {
               projects={projects}
               isLoading={projectsQuery.isLoading}
               onPostProject={() => navigate('/owner/projects/new')}
+              scope={ownerScope}
             />
-
-            <AnalyticsSection />
           </>
         )}
 

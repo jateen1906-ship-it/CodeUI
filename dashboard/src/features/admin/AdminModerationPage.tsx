@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ShieldAlert, ShieldCheck, Flag, CheckCircle2, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Panel } from '../../components/dashboard/Panel';
 import { DashboardHero } from '../../components/dashboard/DashboardHero';
+import { GrafanaPanels } from '../../components/dashboard/GrafanaPanels';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { useToast } from '../../components/ui/Toast';
@@ -680,12 +681,13 @@ export const AdminModerationPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <DashboardHero
         eyebrow="Platform admin"
         title="Admin moderation"
         description="Suspend or restore accounts, handle reports and inspect platform activity. Every action is recorded in the audit log."
       />
+      <GrafanaPanels scope="All" />
       {tab === 'users' && <UsersTab />}
       {tab === 'reports' && <ReportsTab />}
       {tab === 'projects' && <ProjectsTab />}
