@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  Award,
+  CreditCard,
   Compass,
   FolderGit2,
   Keyboard,
@@ -40,7 +40,7 @@ const NAV_ITEMS: { key: NavKey; label: string; icon: React.ComponentType<{ class
   { key: "overview", label: "Overview", icon: LayoutDashboard },
   { key: "projects", label: "Tasks radar", icon: Compass },
   { key: "activity", label: "Workspace", icon: TerminalSquare },
-  { key: "portfolio", label: "Verified profile", icon: Award },
+  { key: "payments", label: "Payments", icon: CreditCard },
   { key: "settings", label: "Settings", icon: Settings },
 ];
 

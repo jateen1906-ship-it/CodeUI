@@ -44,6 +44,7 @@ export type NavKey =
   | "projects"
   | "activity"
   | "portfolio"
+  | "payments"
   | "settings";
 
 interface FreelancerSidebarProps {

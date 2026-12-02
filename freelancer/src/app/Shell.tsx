@@ -8,6 +8,7 @@ import type { ProjectScope } from "../services/project/types";
 import { DeveloperDashboardView } from "../features/dashboard/DeveloperDashboardView";
 import { TaskRadarView } from "../features/radar/TaskRadarView";
 import { ControlledWorkspaceView } from "../features/workspace/ControlledWorkspaceView";
+import { PaymentsView } from "../features/payments/PaymentsView";
 import { VerifiedPortfolioView } from "../features/portfolio/VerifiedPortfolioView";
 import type { NavKey } from "../components/layout/FreelancerSidebar";
 import { FreelancerTopNav } from "../components/layout/FreelancerTopNav";
@@ -20,7 +21,7 @@ const DevDrawer = React.lazy(() =>
   import("../components/dev/DevDrawer").then((m) => ({ default: m.DevDrawer }))
 );
 
-type ActiveView = "dashboard" | "radar" | "workspace" | "portfolio" | "settings";
+type ActiveView = "dashboard" | "radar" | "workspace" | "portfolio" | "payments" | "settings";
 
 interface ShellProps {
   user: User;
@@ -101,6 +102,8 @@ export const Shell: React.FC<ShellProps> = ({
       setActiveView("workspace");
     } else if (key === "portfolio") {
       setActiveView("portfolio");
+    } else if (key === "payments") {
+      setActiveView("payments");
     } else if (key === "settings") {
       setActiveView("settings");
     }
@@ -188,6 +191,15 @@ export const Shell: React.FC<ShellProps> = ({
                     user={user}
                     initialTab="profile"
                     onNavigateToRadar={() => navigateTo("radar", "projects")}
+                  />
+                </ErrorBoundary>
+              )}
+
+              {activeView === "payments" && (
+                <ErrorBoundary fallbackTitle="Payments Error">
+                  <PaymentsView
+                    onOpenWorkspace={handleOpenWorkspace}
+                    onOpenRadar={() => navigateTo("radar", "projects")}
                   />
                 </ErrorBoundary>
               )}
