@@ -1,4 +1,5 @@
 import { request } from "../../lib/http";
+import { env } from "../../lib/env";
 import type {
   AiCapabilities,
   AiContext,
@@ -59,7 +60,8 @@ export const aiApi = {
       const raw = await request<unknown>(`/api/v1/ai/context/${taskId}`);
       return adaptAiContext(raw);
     } catch (err) {
-      // If error is 404 or in mock mode fallback
+      // Demo context is only used in explicit mock mode; real errors surface otherwise.
+      if (!env.useMocks) throw err;
       const key = taskId === "task-1" ? "t1" : taskId;
       const fallback = MOCK_AI_CONTEXTS[key] || MOCK_AI_CONTEXTS.t1;
       if (fallback) {
@@ -87,7 +89,7 @@ export const aiApi = {
       });
       return adaptAskAnswer(raw);
     } catch (err) {
-      if (import.meta.env.VITE_USE_MOCKS === "true") {
+      if (env.useMocks) {
         const fallback = answerQuestion(taskId, req.question);
         return adaptAskAnswer(fallback);
       }

@@ -11,6 +11,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 import { Button } from "@/components/ui/Button";
 import {
   Tooltip,
@@ -92,6 +93,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
           <TooltipContent>Keyboard shortcuts</TooltipContent>
         </Tooltip>
 
+        <NotificationBell />
         <ThemeToggle />
       </div>
     </header>

@@ -23,9 +23,24 @@ export interface SubmissionResponse {
   status: "in_review";
 }
 
+export type CurrentSubmissionStatus =
+  | "none"
+  | "in_review"
+  | "approved"
+  | "changes_requested"
+  | "rejected";
+
 export interface CurrentSubmissionResponse {
-  status: "none" | "in_review" | "approved" | "changes_requested";
+  status: CurrentSubmissionStatus;
+  submissionId?: string;
+  versionNumber?: number;
+  /** Notes the freelancer submitted. */
   note?: string;
+  /** Latest reviewer feedback (changes requested / rejected / approved). */
+  feedback?: string;
+  testResultsSummary?: string;
+  submittedAt?: string;
+  reviewedAt?: string;
   lastRun?: Run;
 }
 

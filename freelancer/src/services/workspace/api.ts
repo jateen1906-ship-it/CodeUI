@@ -28,85 +28,46 @@ import {
 } from "../../mocks/simulator";
 import { getClaimedTaskIds } from "../../lib/claimedTasks";
 
+const LEGACY_MOCK_IDS: Record<string, string> = { "task-1": "t1", "task-2": "t2", "task-3": "t3" };
+
 export const workspaceApi = {
   async getMyTasks(): Promise<{ items: TaskSummary[] }> {
     try {
-      // Contract line 371 & 697: GET /api/v1/tasks/mine
+      // GET /api/v1/tasks/mine
       const res = await request<{ items?: any[] }>("/api/v1/tasks/mine");
-      if (res && Array.isArray(res.items) && res.items.length > 0) {
-        return { items: res.items.map(adaptTaskSummary) };
-      }
-    } catch {
-      // Backend /tasks/mine endpoint unavailable or returns 404
+      return { items: Array.isArray(res?.items) ? res.items.map(adaptTaskSummary) : [] };
+    } catch (err) {
+      if (!env.useMocks) throw err;
     }
 
-    // Check if user has claimed any starter tasks locally
     const claimedIds = getClaimedTaskIds();
-    if (claimedIds.length > 0) {
-      const items = claimedIds
-        .map(
-          (id) =>
-            MOCK_TASKS[id] ||
-            MOCK_TASKS[
-              id === "task-1"
-                ? "t1"
-                : id === "task-2"
-                ? "t2"
-                : id === "task-3"
-                ? "t3"
-                : id
-            ]
-        )
-        .filter(Boolean)
-        .map(adaptTaskSummary);
-
-      if (items.length > 0) {
-        return { items };
-      }
-    }
-
-    if (env.useMocks) {
-      return { items: MOCK_TASK_SUMMARIES.map(adaptTaskSummary) };
-    }
-    return { items: [] };
+    const claimed = claimedIds
+      .map((id) => MOCK_TASKS[id] || MOCK_TASKS[LEGACY_MOCK_IDS[id] || id])
+      .filter(Boolean)
+      .map(adaptTaskSummary);
+    return { items: claimed.length > 0 ? claimed : MOCK_TASK_SUMMARIES.map(adaptTaskSummary) };
   },
 
   async getAvailableTasks(): Promise<TaskSummary[]> {
     try {
-      // Contract line 364 & 689: GET /api/v1/projects?status=OPEN
+      // GET /api/v1/projects?status=OPEN
       const res = await request<{ items?: any[]; data?: any[] }>("/api/v1/projects?status=OPEN");
-      const list = res.items || res.data || [];
-      if (Array.isArray(list) && list.length > 0) {
-        return list.map(adaptTaskSummary);
-      }
-    } catch {
-      // Fallback
+      const list = res?.items || res?.data || [];
+      return Array.isArray(list) ? list.map(adaptTaskSummary) : [];
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return MOCK_TASK_SUMMARIES.map(adaptTaskSummary);
     }
-    return MOCK_TASK_SUMMARIES.map(adaptTaskSummary);
   },
 
   async getTask(id: string): Promise<Task> {
     try {
-      // Contract line 372: GET /api/v1/tasks/{id}
+      // GET /api/v1/tasks/{id}
       const raw = await request<any>(`/api/v1/tasks/${id}`);
       return adaptTask(raw);
     } catch (err) {
-      if (env.useMocks) {
-        const fallback =
-          MOCK_TASKS[id] ||
-          MOCK_TASKS[
-            id === "task-1"
-              ? "t1"
-              : id === "task-2"
-              ? "t2"
-              : id === "task-3"
-              ? "t3"
-              : id
-          ] ||
-          MOCK_TASKS["t1"];
-        return adaptTask(fallback);
-      }
-      throw err;
+      if (!env.useMocks) throw err;
+      return adaptTask(MOCK_TASKS[id] || MOCK_TASKS[LEGACY_MOCK_IDS[id] || id] || MOCK_TASKS["t1"]);
     }
   },
 
@@ -115,7 +76,8 @@ export const workspaceApi = {
       // Contract line 427 & 698: GET /api/v1/workspaces/{task_id}
       const raw = await request<any>(`/api/v1/workspaces/${taskId}`);
       return adaptWorkspace(raw);
-    } catch {
+    } catch (err) {
+      if (!env.useMocks) throw err;
       return adaptWorkspace(getMockWorkspace(taskId));
     }
   },
@@ -123,10 +85,13 @@ export const workspaceApi = {
   async startWorkspace(taskId: string): Promise<void> {
     try {
       // Contract line 428 & 698: POST /api/v1/workspaces/{task_id}/start
+      // First start provisions the workspace from the repository snapshot, which can take a while.
       await request<void>(`/api/v1/workspaces/${taskId}/start`, {
         method: "POST",
+        timeoutMs: 90000,
       });
-    } catch {
+    } catch (err) {
+      if (!env.useMocks) throw err;
       startMockWorkspace(taskId);
     }
   },
@@ -137,7 +102,8 @@ export const workspaceApi = {
       await request<void>(`/api/v1/workspaces/${taskId}/stop`, {
         method: "POST",
       });
-    } catch {
+    } catch (err) {
+      if (!env.useMocks) throw err;
       stopMockWorkspace(taskId);
     }
   },
@@ -145,10 +111,13 @@ export const workspaceApi = {
   async resetWorkspace(taskId: string): Promise<void> {
     try {
       // Contract line 430 & 698: POST /api/v1/workspaces/{task_id}/reset
+      // First start provisions the workspace from the repository snapshot, which can take a while.
       await request<void>(`/api/v1/workspaces/${taskId}/reset`, {
         method: "POST",
+        timeoutMs: 90000,
       });
-    } catch {
+    } catch (err) {
+      if (!env.useMocks) throw err;
       resetMockWorkspace(taskId);
     }
   },
@@ -158,7 +127,8 @@ export const workspaceApi = {
       // Contract line 431 & 699: GET /api/v1/workspaces/{task_id}/files
       const raw = await request<any>(`/api/v1/workspaces/${taskId}/files`);
       return adaptFileTree(raw);
-    } catch {
+    } catch (err) {
+      if (!env.useMocks) throw err;
       const ws = getMockWorkspace(taskId);
       const mockFiles = getMockFiles(taskId);
       return adaptFileTree({
@@ -179,7 +149,8 @@ export const workspaceApi = {
         `/api/v1/workspaces/${taskId}/files/content?path=${encodeURIComponent(path)}`
       );
       return adaptFileContent(raw);
-    } catch {
+    } catch (err) {
+      if (!env.useMocks) throw err;
       const snap = getMockFileContent(taskId, path);
       return adaptFileContent(snap || { path, language: "plaintext", content: "" });
     }
@@ -197,7 +168,8 @@ export const workspaceApi = {
         body: JSON.stringify({ path, content }),
       });
       return adaptFileSave(raw);
-    } catch {
+    } catch (err) {
+      if (!env.useMocks) throw err;
       saveMockFileContent(taskId, path, content);
       return adaptFileSave({ savedAt: new Date().toISOString() });
     }

@@ -74,10 +74,25 @@ export const CodePane: React.FC<CodePaneProps> = ({ taskId, workspaceStatus }) =
       );
     }
 
+    if (apiErr?.code === "WORKSPACE_NOT_STARTED") {
+      return (
+        <div className="h-full flex items-center justify-center p-8 bg-canvas">
+          <div className="max-w-md w-full rounded-xl border border-line bg-surface p-6 text-center shadow-sm">
+            <FolderX className="h-10 w-10 text-muted mx-auto mb-3" aria-hidden="true" />
+            <h3 className="text-base font-semibold text-ink mb-1">Workspace not started</h3>
+            <p className="text-xs text-muted leading-relaxed">
+              Start the workspace from the Task tab to load the repository snapshot.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="h-full flex items-center justify-center p-8 bg-canvas">
         <div className="max-w-md w-full rounded-xl border border-line bg-surface p-6 text-center shadow-sm">
           <p className="text-sm text-ink mb-1">Failed to load repository files.</p>
+          {apiErr?.detail && <p className="text-xs text-muted mb-1">{apiErr.detail}</p>}
           <p className="text-xs text-muted mb-4 font-mono">Reference: {corrId}</p>
           <button
             type="button"

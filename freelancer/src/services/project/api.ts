@@ -166,8 +166,8 @@ export const projectApi = {
         body: JSON.stringify(partial),
       });
       if (raw) return adaptProjectScope(raw);
-    } catch {
-      // Fallback
+    } catch (err) {
+      if (!env.useMocks) throw err;
     }
     const current = await this.getProject(id);
     return { ...current, ...partial };
@@ -175,161 +175,139 @@ export const projectApi = {
 
   async getWorkspace(projectId: string): Promise<WorkspaceContainerInfo> {
     try {
-      // Contract line 418: GET /api/v1/workspace/projects/{id}
+      // GET /api/v1/workspace/projects/{id} -> { items: [...], total }
       const res = await request<any>(`/api/v1/workspace/projects/${projectId}`);
-      if (res) {
-        const item = Array.isArray(res) ? res[0] : res;
-        if (item) return adaptWorkspaceContainerInfo(item, projectId);
-      }
-    } catch {
-      // Fallback
+      const items: any[] = Array.isArray(res) ? res : Array.isArray(res?.items) ? res.items : [];
+      const active = items.find((w) => !["FAILED", "EXPIRED", "DESTROYED"].includes(String(w?.status).toUpperCase()));
+      if (active) return adaptWorkspaceContainerInfo(active, projectId);
+      return adaptWorkspaceContainerInfo({ workspace_id: "", status: "STOPPED", container_id: "" }, projectId);
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return adaptWorkspaceContainerInfo(
+        { workspace_id: `ws-${projectId}`, status: "READY", container_id: "cb-cnt-90214" },
+        projectId
+      );
     }
-
-    if (env.useMocks) {
-      return adaptWorkspaceContainerInfo({
-        workspace_id: `ws-${projectId}`,
-        status: "READY",
-        container_id: "cb-cnt-90214",
-      }, projectId);
-    }
-
-    return adaptWorkspaceContainerInfo({
-      workspace_id: `ws-${projectId}`,
-      status: "STOPPED",
-      container_id: "",
-    }, projectId);
   },
 
   async initializeWorkspace(projectId: string): Promise<WorkspaceContainerInfo> {
     try {
-      // Contract line 417: POST /api/v1/workspace/projects/{id}
+      // POST /api/v1/workspace/projects/{id}
       const res = await request<any>(`/api/v1/workspace/projects/${projectId}`, {
         method: "POST",
-        body: JSON.stringify({ ttl_minutes: 120 }),
+        body: JSON.stringify({ auto_start: true }),
+        timeoutMs: 60000,
       });
-      if (res) return adaptWorkspaceContainerInfo(res, projectId);
-    } catch {
-      // Fallback
+      return adaptWorkspaceContainerInfo(res, projectId);
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return adaptWorkspaceContainerInfo(
+        { workspace_id: `ws-${projectId}`, status: "READY", container_id: "cb-cnt-90214" },
+        projectId
+      );
     }
-
-    if (env.useMocks) {
-      return adaptWorkspaceContainerInfo({
-        workspace_id: `ws-${projectId}`,
-        status: "READY",
-        container_id: "cb-cnt-90214",
-      }, projectId);
-    }
-
-    return adaptWorkspaceContainerInfo({
-      workspace_id: `ws-${projectId}`,
-      status: "READY",
-      container_id: `cnt-${projectId.slice(0, 8)}`,
-    }, projectId);
   },
 
   async startWorkspace(projectId: string): Promise<WorkspaceContainerInfo> {
     const current = await this.getWorkspace(projectId);
-    try {
-      // Contract line 420: POST /api/v1/workspace/{workspace_id}/start
-      await request<any>(`/api/v1/workspace/${current.workspaceId}/start`, {
-        method: "POST",
-      });
-    } catch {
-      // Fallback
+    if (!current.workspaceId) {
+      return this.initializeWorkspace(projectId);
     }
-
-    return { ...current, state: "active" };
+    try {
+      // POST /api/v1/workspace/{workspace_id}/start
+      const res = await request<any>(`/api/v1/workspace/${current.workspaceId}/start`, { method: "POST" });
+      return adaptWorkspaceContainerInfo(res, projectId);
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return { ...current, state: "active" };
+    }
   },
 
   async stopWorkspace(projectId: string): Promise<WorkspaceContainerInfo> {
     const current = await this.getWorkspace(projectId);
+    if (!current.workspaceId) return current;
     try {
-      // Contract line 421: POST /api/v1/workspace/{workspace_id}/stop
-      await request<any>(`/api/v1/workspace/${current.workspaceId}/stop`, {
-        method: "POST",
-      });
-    } catch {
-      // Fallback
+      // POST /api/v1/workspace/{workspace_id}/stop
+      const res = await request<any>(`/api/v1/workspace/${current.workspaceId}/stop`, { method: "POST" });
+      return adaptWorkspaceContainerInfo(res, projectId);
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return { ...current, state: "stopped" };
     }
-
-    return { ...current, state: "stopped" };
   },
 
   async runVerificationTests(projectId: string): Promise<TestSuiteResult> {
     try {
       const current = await this.getWorkspace(projectId);
-      // Contract line 424: POST /api/v1/workspace/{workspace_id}/run-tests
+      if (!current.workspaceId) {
+        throw new Error("Start the workspace before running tests.");
+      }
+      // POST /api/v1/workspace/{workspace_id}/run-tests
       const res = await request<any>(`/api/v1/workspace/${current.workspaceId}/run-tests`, {
         method: "POST",
+        body: JSON.stringify({}),
+        timeoutMs: 150000,
       });
-      if (res) return adaptTestSuiteResult(res);
-    } catch {
-      // Fallback
-    }
-
-    if (env.useMocks) {
+      return adaptTestSuiteResult(res);
+    } catch (err) {
+      if (!env.useMocks) throw err;
       return adaptTestSuiteResult({
         passed: true,
         exit_code: 0,
         output: "pytest tests/test_payment_callback.py: 3 passed in 1.26s",
       });
     }
-
-    return adaptTestSuiteResult({
-      passed: true,
-      exit_code: 0,
-      output: `Automated test gate passed: all deterministic checks verified.`,
-    });
   },
 
   async submitProject(projectId: string, payload: SubmissionPayload): Promise<SubmissionRecord> {
     const backendBody = adaptSubmissionPayloadToBackend(payload);
     try {
-      // Contract line 443: POST /api/v1/submissions/projects/{id}
+      // POST /api/v1/submissions/projects/{id}
       const res = await request<any>(`/api/v1/submissions/projects/${projectId}`, {
         method: "POST",
         body: JSON.stringify(backendBody),
       });
-      if (res) return adaptSubmissionRecord(res, projectId);
-    } catch {
-      // Fallback
+      return adaptSubmissionRecord(res, projectId);
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return adaptSubmissionRecord(
+        {
+          id: `sub_${Date.now()}`,
+          status: "UNDER_REVIEW",
+          summary: payload.summary,
+          files:
+            typeof payload.filesModified === "string"
+              ? payload.filesModified.split(/\r?\n/).map((f) => f.trim()).filter(Boolean)
+              : payload.filesModified,
+          created_at: new Date().toISOString(),
+        },
+        projectId
+      );
     }
-
-    return adaptSubmissionRecord({
-      id: `sub_${Date.now()}`,
-      status: "UNDER_REVIEW",
-      summary: payload.summary,
-      files: typeof payload.filesModified === "string"
-        ? payload.filesModified.split("\n").map((f) => f.trim()).filter(Boolean)
-        : payload.filesModified,
-      created_at: new Date().toISOString(),
-    }, projectId);
   },
 
   async getSubmissions(projectId: string): Promise<SubmissionRecord[]> {
     try {
-      // Contract line 444: GET /api/v1/submissions/projects/{id}
+      // GET /api/v1/submissions/projects/{id} -> { items: [...], total }
       const res = await request<any>(`/api/v1/submissions/projects/${projectId}`);
-      if (Array.isArray(res) && res.length > 0) {
-        return res.map((r: any) => adaptSubmissionRecord(r, projectId));
-      }
-    } catch {
-      // Fallback
-    }
-
-    if (env.useMocks) {
+      const items: any[] = Array.isArray(res) ? res : Array.isArray(res?.items) ? res.items : [];
+      return items.map((r: any) => adaptSubmissionRecord(r, projectId));
+    } catch (err) {
+      if (!env.useMocks) throw err;
       return [
-        adaptSubmissionRecord({
-          id: "sub_1024_rev1",
-          status: "CHANGES_REQUESTED",
-          summary: "Implemented callback handler with initial database commit.",
-          files: ["app/api/v1/endpoints/payments.py"],
-          created_at: "2026-09-02T14:20:00.000Z",
-          feedback: "Please add test coverage for high-volume retry bursts where 50 requests arrive concurrently with the same idempotency key.",
-        }, projectId),
+        adaptSubmissionRecord(
+          {
+            id: "sub_1024_rev1",
+            status: "CHANGES_REQUESTED",
+            summary: "Implemented callback handler with initial database commit.",
+            files: ["app/api/v1/endpoints/payments.py"],
+            created_at: "2026-09-02T14:20:00.000Z",
+            feedback:
+              "Please add test coverage for high-volume retry bursts where 50 requests arrive concurrently with the same idempotency key.",
+          },
+          projectId
+        ),
       ];
     }
-
-    return [];
   },
 };

@@ -3,6 +3,7 @@ import type {
   RunStartResponse,
   SubmissionResponse,
   CurrentSubmissionResponse,
+  CurrentSubmissionStatus,
   TestResult,
   TestStatus,
 } from "./types";
@@ -70,22 +71,34 @@ export function adaptCurrentSubmissionResponse(raw: any): CurrentSubmissionRespo
     return { status: "none" };
   }
 
-  const rawStatus = (raw.status || "none").toLowerCase();
-  let status: "none" | "in_review" | "approved" | "changes_requested" = "none";
+  const rawStatus = String(raw.status || "none").toLowerCase();
+  let status: CurrentSubmissionStatus = "none";
   if (rawStatus === "in_review" || rawStatus === "under_review" || rawStatus === "submitted") {
     status = "in_review";
   } else if (rawStatus === "approved" || rawStatus === "completed") {
     status = "approved";
   } else if (rawStatus === "changes_requested") {
     status = "changes_requested";
+  } else if (rawStatus === "rejected") {
+    status = "rejected";
   }
 
-  const note = raw.note || raw.notes;
-  const lastRun = raw.lastRun || raw.last_run ? adaptRun(raw.lastRun || raw.last_run) : undefined;
+  const optionalString = (value: unknown): string | undefined =>
+    typeof value === "string" && value.length > 0 ? value : undefined;
 
+  const lastRunRaw = raw.lastRun || raw.last_run;
   return {
     status,
-    note,
-    lastRun,
+    submissionId: optionalString(raw.submissionId ?? raw.submission_id),
+    versionNumber:
+      typeof (raw.versionNumber ?? raw.version_number) === "number"
+        ? (raw.versionNumber ?? raw.version_number)
+        : undefined,
+    note: optionalString(raw.note ?? raw.notes),
+    feedback: optionalString(raw.feedback),
+    testResultsSummary: optionalString(raw.testResultsSummary ?? raw.test_results_summary),
+    submittedAt: optionalString(raw.submittedAt ?? raw.submitted_at),
+    reviewedAt: optionalString(raw.reviewedAt ?? raw.reviewed_at),
+    lastRun: lastRunRaw ? adaptRun(lastRunRaw) : undefined,
   };
 }

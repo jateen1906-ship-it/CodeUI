@@ -90,13 +90,19 @@ export const EscrowBar: React.FC<EscrowBarProps> = ({ taskId }) => {
     );
   }
 
-  const currentState = data?.state || "held";
+  const currentState: PaymentState = data?.state || "none";
   const amount = data?.amount || 0;
 
   const currentStepIndex = ESCROW_STEPS.findIndex((s) => s.key === currentState);
 
   const getEscrowLabel = (state: PaymentState) => {
     switch (state) {
+      case "none":
+        return "not funded yet: the owner has not authorized payment";
+      case "refunded":
+        return "refunded to the owner";
+      case "cancelled":
+        return "escrow cancelled";
       case "authorized":
         return "authorized for deposit";
       case "held":

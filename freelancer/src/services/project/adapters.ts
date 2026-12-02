@@ -199,10 +199,10 @@ export function adaptProjectScope(p: any): ProjectScope {
  * Adapts backend workspace response (POST /api/v1/workspace/projects/{id})
  */
 export function adaptWorkspaceContainerInfo(raw: any, projectId: string): WorkspaceContainerInfo {
-  const workspaceId = String(raw.workspace_id || raw.workspaceId || `ws-${projectId}`);
+  const workspaceId = String(raw?.workspace_id || raw?.workspaceId || raw?.id || "");
   const containerId = String(raw.container_id || raw.containerId || "");
   const state = adaptDockerWorkspaceState(raw.status || raw.state);
-  const image = String(raw.image || raw.image_tag || "codebridge/runner:latest");
+  const image = String(raw.image || raw.image_tag || raw.runtime_image || "");
 
   return {
     workspaceId,
@@ -210,7 +210,7 @@ export function adaptWorkspaceContainerInfo(raw: any, projectId: string): Worksp
     state,
     image,
     containerId,
-    isolationLevel: raw.isolation_level || raw.isolationLevel || "gVisor Hardened (Kata Containers)",
+    isolationLevel: raw.isolation_level || raw.isolationLevel || "Isolated container (no network, resource limits)",
     githubMount: raw.mount || `/workspace/${projectId} (read-only)`,
     connectCommand: raw.connect_command || `docker run -it --rm -v $(pwd):/workspace -e TASK_ID=${projectId} ${image}`,
     createdAt: String(raw.created_at || raw.createdAt || new Date().toISOString()),

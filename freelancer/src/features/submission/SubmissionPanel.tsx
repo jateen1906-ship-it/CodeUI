@@ -159,9 +159,13 @@ export const SubmissionPanel: React.FC<SubmissionPanelProps> = ({
   const isReadonly =
     submissionStatus === "in_review" ||
     submissionStatus === "approved" ||
+    submissionStatus === "rejected" ||
     isLocked;
 
-  const rewardFormatted = paymentData ? formatCurrencyINR(paymentData.amount) : "₹4,500";
+  const rewardFormatted =
+    paymentData && paymentData.amount > 0
+      ? formatCurrencyINR(paymentData.amount)
+      : "the escrowed amount";
 
   return (
     <section className="rounded-xl border border-line bg-surface p-4 shadow-sm space-y-4">
@@ -191,13 +195,15 @@ export const SubmissionPanel: React.FC<SubmissionPanelProps> = ({
       {/* Status Alerts */}
       {submissionStatus === "in_review" && (
         <Alert tone="info" title="Under Review">
-          The owner is reviewing your work. Escrow is moving to Tested.
+          The owner is reviewing your work. Escrow stays held until it is approved.
         </Alert>
       )}
 
       {submissionStatus === "changes_requested" && (
         <Alert tone="warning" title="Changes Requested by Reviewer">
-          <p className="font-medium text-ink mb-1">{subData?.note || "Please revise your implementation."}</p>
+          <p className="font-medium text-ink mb-1 whitespace-pre-wrap">
+            {subData?.feedback || "Please revise your implementation."}
+          </p>
           <p className="text-xs text-muted">Run the tests again after your fixes to update your submission.</p>
         </Alert>
       )}
@@ -207,6 +213,17 @@ export const SubmissionPanel: React.FC<SubmissionPanelProps> = ({
           <p className="text-ink">The client has accepted and verified the task requirements.</p>
           <p className="text-xs mt-1 text-money-text font-bold">
             Escrow release authorized: {rewardFormatted}
+          </p>
+        </Alert>
+      )}
+
+      {submissionStatus === "rejected" && (
+        <Alert tone="danger" title="Submission Rejected">
+          <p className="text-ink whitespace-pre-wrap">
+            {subData?.feedback || "The owner rejected this submission."}
+          </p>
+          <p className="text-xs text-muted mt-1">
+            Contact the project owner through CodeBridge if you need clarification.
           </p>
         </Alert>
       )}

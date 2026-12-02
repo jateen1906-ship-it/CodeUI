@@ -39,4 +39,16 @@ describe("payment adapters", () => {
     expect(adaptEscrowStatus("APPROVED")).toBe("approved");
     expect(adaptEscrowStatus("RELEASED")).toBe("released");
   });
+
+  it("never invents a held escrow when none exists", () => {
+    expect(adaptEscrowPayment({ status: "none", reward: null, amount: null })).toEqual({
+      state: "none",
+      amount: 0,
+      currency: "INR",
+    });
+    expect(adaptEscrowPayment(null).state).toBe("none");
+    expect(adaptEscrowStatus("REFUNDED")).toBe("refunded");
+    expect(adaptEscrowStatus("CANCELLED")).toBe("cancelled");
+    expect(adaptEscrowStatus("something-else")).toBe("none");
+  });
 });

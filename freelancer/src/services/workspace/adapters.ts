@@ -32,8 +32,13 @@ export function adaptTaskSummary(raw: any): TaskSummary {
   const title = String(raw?.title || "Task");
   const projectTitle = String(raw?.projectTitle || raw?.project_title || raw?.title || "Project");
   const status = adaptTaskStatus(raw?.status);
-  const reward = typeof raw?.reward === "number" ? raw.reward : typeof raw?.budget === "number" ? raw.budget : 4500;
-  const dueAt = String(raw?.dueAt || raw?.due_at || raw?.deadline || new Date(Date.now() + 86400000 * 3).toISOString());
+  const numeric = (value: unknown): number | null => {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    if (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value))) return Number(value);
+    return null;
+  };
+  const reward = numeric(raw?.reward) ?? numeric(raw?.budget) ?? numeric(raw?.budget_amount) ?? 0;
+  const dueAt = String(raw?.dueAt || raw?.due_at || raw?.deadline || "");
 
   return {
     id,
@@ -50,25 +55,25 @@ export function adaptTaskSummary(raw: any): TaskSummary {
  */
 export function adaptTask(raw: any): Task {
   const summary = adaptTaskSummary(raw);
-  const ownerName = String(raw?.ownerName || raw?.owner_name || "CodeBridge FinTech Team");
+  const ownerName = String(raw?.ownerName || raw?.owner_name || "Project owner");
   const stack = Array.isArray(raw?.stack)
     ? raw.stack.map(String)
     : Array.isArray(raw?.required_skills)
     ? raw.required_skills.map(String)
-    : ["Python", "FastAPI"];
+    : [];
 
   const repoRaw = raw?.repo || {};
   const repo = {
-    name: String(repoRaw.name || raw?.repo_name || "codebridge/payments-service"),
-    branch: String(repoRaw.branch || raw?.default_branch || "main"),
-    commit: String(repoRaw.commit || raw?.commit_hash || "c8f492b"),
+    name: String(repoRaw.name || raw?.repo_name || ""),
+    branch: String(repoRaw.branch || raw?.default_branch || ""),
+    commit: String(repoRaw.commit || raw?.commit_hash || ""),
   };
 
   const brief: string[] = Array.isArray(raw?.brief)
     ? raw.brief.map(String)
     : raw?.description
     ? [String(raw.description)]
-    : ["Investigate and fix payment webhook race condition."];
+    : [];
 
   const rawCriteria = Array.isArray(raw?.criteria)
     ? raw.criteria
@@ -131,12 +136,12 @@ export function adaptWorkspaceStatus(rawStatus?: string): WorkspaceStatus {
  */
 export function adaptWorkspace(raw: any): Workspace {
   const status = adaptWorkspaceStatus(raw?.status);
-  const image = String(raw?.image || raw?.image_tag || "codebridge/runner:python3.11");
-  const template = String(raw?.template || "python-fastapi");
-  const cpu = String(raw?.cpu || "2 vCPU");
-  const memory = String(raw?.memory || "4 GB");
+  const image = String(raw?.image || raw?.image_tag || "");
+  const template = String(raw?.template || "");
+  const cpu = String(raw?.cpu || "");
+  const memory = String(raw?.memory || "");
   const expiresAt = raw?.expiresAt || raw?.expires_at || null;
-  const commit = String(raw?.commit || raw?.commit_hash || "c8f492b");
+  const commit = String(raw?.commit || raw?.commit_hash || "");
 
   return {
     status,
@@ -154,7 +159,7 @@ export function adaptWorkspace(raw: any): Workspace {
  * Adapts file tree response (GET /api/v1/workspaces/{task_id}/files)
  */
 export function adaptFileTree(raw: any): FileTreeResponse {
-  const commit = String(raw?.commit || "c8f492b");
+  const commit = String(raw?.commit || "");
   const rawItems = Array.isArray(raw?.items) ? raw.items : [];
 
   const items: FileItem[] = rawItems.map((f: any) => ({
@@ -172,7 +177,7 @@ export function adaptFileTree(raw: any): FileTreeResponse {
 export function adaptFileContent(raw: any): FileContentResponse {
   return {
     path: String(raw?.path || ""),
-    language: String(raw?.language || "python"),
+    language: String(raw?.language || "plaintext"),
     content: String(raw?.content || ""),
   };
 }

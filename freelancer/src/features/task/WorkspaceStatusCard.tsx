@@ -26,6 +26,13 @@ interface WorkspaceStatusCardProps {
   taskId: string;
 }
 
+function describeError(error: unknown): string {
+  if (error instanceof ApiError) {
+    return error.detail || "The workspace request failed.";
+  }
+  return error instanceof Error && error.message ? error.message : "The workspace request failed.";
+}
+
 export const WorkspaceStatusCard: React.FC<WorkspaceStatusCardProps> = ({ taskId }) => {
   const queryClient = useQueryClient();
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
@@ -198,7 +205,7 @@ export const WorkspaceStatusCard: React.FC<WorkspaceStatusCardProps> = ({ taskId
           <span className="text-muted">Repository Access</span>
           <span className="flex items-center gap-1 text-ink font-mono">
             <ShieldCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            <span>read-only snapshot @ {ws?.commit || "a1b2c3d"}</span>
+            <span>read-only snapshot{ws?.commit ? ` @ ${ws.commit}` : ""}</span>
           </span>
         </div>
 
@@ -259,6 +266,12 @@ export const WorkspaceStatusCard: React.FC<WorkspaceStatusCardProps> = ({ taskId
           <span>Reset</span>
         </Button>
       </div>
+
+      {(startMutation.error || stopMutation.error || resetMutation.error) && (
+        <p role="alert" className="text-xs text-danger">
+          {describeError(startMutation.error || stopMutation.error || resetMutation.error)}
+        </p>
+      )}
 
       {/* Reset Confirmation Dialog */}
       <Dialog
