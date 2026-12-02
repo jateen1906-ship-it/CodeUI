@@ -20,7 +20,18 @@ export const talentApi = {
     try {
       const records = await http.get<any>(`/api/v1/verification/freelancers/${userId}`);
       const total = Number(records?.total);
-      return { ...profile, verifiedWorkCount: Number.isFinite(total) ? total : 0 };
+      const items: any[] = Array.isArray(records?.items) ? records.items : [];
+      return {
+        ...profile,
+        verifiedWorkCount: Number.isFinite(total) ? total : items.length,
+        verifiedWorks: items.map((r) => ({
+          id: String(r.public_verification_id ?? r.id ?? ''),
+          projectTitle: String(r.project_title ?? 'Project'),
+          submissionTitle: String(r.submission_title ?? ''),
+          repository: r.repository_full_name ?? null,
+          commitSha: r.commit_sha ?? null,
+        })),
+      };
     } catch {
       return profile;
     }

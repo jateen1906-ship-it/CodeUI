@@ -1,4 +1,12 @@
 import { http } from '../../lib/http';
+
+export interface ProjectApplication {
+  id: string;
+  freelancerId: string;
+  message: string | null;
+  status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'WITHDRAWN';
+  createdAt: string;
+}
 import {
   ProjectsResponse,
   ProjectDetail,
@@ -95,9 +103,31 @@ export const projectApi = {
   /** Assigns a verified freelancer (user id) to an OPEN project. */
   selectFreelancer: async (projectId: string, freelancerId: string): Promise<void> => {
     // Returns the created assignment; callers refetch the project for the new status.
-    await http.post<any>(`/api/v1/projects/${projectId}/select-freelancer`, {
+    // Hiring moves the project straight to IN_PROGRESS and notifies the freelancer.
+    await http.post<any>(`/api/v1/projects/${projectId}/hire`, {
       freelancer_id: freelancerId,
     });
+  },
+
+  /** Freelancer applications (hire requests) for one of the owner's projects. */
+  listApplications: async (projectId: string): Promise<ProjectApplication[]> => {
+    const raw = await http.get<any>(`/api/v1/projects/${projectId}/applications`);
+    const items: any[] = Array.isArray(raw?.items) ? raw.items : [];
+    return items.map((a) => ({
+      id: String(a.id),
+      freelancerId: String(a.freelancer_id),
+      message: a.message ?? null,
+      status: String(a.status || 'PENDING').toUpperCase() as ProjectApplication['status'],
+      createdAt: String(a.created_at || ''),
+    }));
+  },
+
+  acceptApplication: async (projectId: string, applicationId: string): Promise<void> => {
+    await http.post<any>(`/api/v1/projects/${projectId}/applications/${applicationId}/accept`, {});
+  },
+
+  rejectApplication: async (projectId: string, applicationId: string): Promise<void> => {
+    await http.post<any>(`/api/v1/projects/${projectId}/applications/${applicationId}/reject`, {});
   },
 
   /** Shortlists are kept in this browser only (Project Service has no shortlist resource). */

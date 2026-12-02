@@ -20,6 +20,12 @@ interface ProfileDrawerProps {
   onClose: () => void;
   isShortlisted?: boolean;
   onToggleShortlist?: (id: string) => void;
+  /** When opened from an application: accept / decline actions in the footer. */
+  decision?: {
+    busy: boolean;
+    onAccept: () => void;
+    onReject: () => void;
+  };
 }
 
 export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
@@ -28,6 +34,7 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
   onClose,
   isShortlisted,
   onToggleShortlist,
+  decision,
 }) => {
   const [profile, setProfile] = useState<FreelancerProfile | null>(null);
   const [loading, setLoading] = useState(false);
@@ -270,6 +277,31 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
                 </div>
               </div>
 
+              {/* Verified work */}
+              <div className="space-y-2">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+                  Verified Work
+                </h4>
+                {profile.verifiedWorks && profile.verifiedWorks.length > 0 ? (
+                  <ul className="space-y-2">
+                    {profile.verifiedWorks.map((w) => (
+                      <li key={w.id} className="p-3 rounded-lg border border-border bg-surface text-xs">
+                        <div className="font-semibold text-text text-sm">{w.projectTitle}</div>
+                        {w.submissionTitle && <div className="text-text-muted">{w.submissionTitle}</div>}
+                        {w.repository && (
+                          <div className="mt-1 font-mono text-text-muted">
+                            {w.repository}
+                            {w.commitSha ? ` @ ${w.commitSha.slice(0, 7)}` : ''}
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-xs text-text-muted">No verified work yet.</p>
+                )}
+              </div>
+
               {/* Supported Stacks */}
               <div className="space-y-2">
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
@@ -323,6 +355,17 @@ export const ProfileDrawer: React.FC<ProfileDrawerProps> = ({
             </>
           )}
         </div>
+
+        {decision && profile && (
+          <div className="flex items-center justify-end gap-2 border-t border-border px-6 py-4">
+            <Button variant="outline" onClick={decision.onReject} disabled={decision.busy}>
+              Decline
+            </Button>
+            <Button onClick={decision.onAccept} disabled={decision.busy}>
+              {decision.busy ? 'Hiring…' : 'Accept & hire'}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

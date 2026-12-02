@@ -250,6 +250,15 @@ export const OwnerDashboard: React.FC = () => {
       header: 'Actions',
       accessor: (p) => (
         <div className="flex items-center gap-2">
+          {p.status === 'open' && (
+            <Link
+              to={`/owner/projects/${p.id}#applications`}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-foreground hover:bg-secondary rounded-xl border border-border transition-colors"
+            >
+              Applications
+            </Link>
+          )}
           {p.status === 'in_review' && (
             <Link
               to={`/owner/projects/${p.id}/review`}
@@ -675,7 +684,7 @@ export const OwnerDashboard: React.FC = () => {
                   }}
                   className="w-full justify-between"
                 >
-                  <span>Open project & matches</span>
+                  <span>Applications & matches</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Button>
 

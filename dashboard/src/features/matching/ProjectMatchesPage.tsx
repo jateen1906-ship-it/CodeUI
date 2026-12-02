@@ -25,6 +25,8 @@ import { nextPollDelay, MAX_POLLS } from './polling';
 import { ProjectSummaryCard } from './components/ProjectSummaryCard';
 import { MatchCard } from './components/MatchCard';
 import { ProfileDrawer } from './components/ProfileDrawer';
+import { ApplicationsPanel } from './components/ApplicationsPanel';
+import { projectApi, type ProjectApplication } from '../../services/project/api';
 import { HowWeRankPopover } from './components/HowWeRankPopover';
 import { ProjectBriefCard } from '../ai-brief/components/ProjectBriefCard';
 import { ProjectWorkflowCard } from './components/ProjectWorkflowCard';
@@ -66,6 +68,11 @@ export const ProjectMatchesPage: React.FC = () => {
   });
 
   const [drawerId, setDrawerId] = useState<string | null>(null);
+  const [drawerApplication, setDrawerApplication] = useState<ProjectApplication | null>(null);
+  const [applications, setApplications] = useState<ProjectApplication[]>([]);
+  const [applicationsLoading, setApplicationsLoading] = useState(true);
+  const [applicationsError, setApplicationsError] = useState<string | null>(null);
+  const [decidingId, setDecidingId] = useState<string | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
 
   const pollCountRef = useRef(0);
@@ -154,6 +161,44 @@ export const ProjectMatchesPage: React.FC = () => {
     };
   }, [pollMatches, matchingEnabled]);
 
+  // 3a. Applications from freelancers
+  const loadApplications = useCallback(async () => {
+    if (!projectId) return;
+    try {
+      setApplications(await projectApi.listApplications(projectId));
+      setApplicationsError(null);
+    } catch (err: any) {
+      setApplicationsError(err?.detail || err?.message || 'Could not load applications.');
+    } finally {
+      setApplicationsLoading(false);
+    }
+  }, [projectId]);
+
+  useEffect(() => {
+    void loadApplications();
+  }, [loadApplications]);
+
+  const decide = async (application: ProjectApplication, action: 'accept' | 'reject') => {
+    if (!projectId) return;
+    setDecidingId(application.id);
+    setApplicationsError(null);
+    try {
+      if (action === 'accept') {
+        await projectApi.acceptApplication(projectId, application.id);
+        await fetchProjectData(true);
+      } else {
+        await projectApi.rejectApplication(projectId, application.id);
+      }
+      setDrawerId(null);
+      setDrawerApplication(null);
+      await loadApplications();
+    } catch (err: any) {
+      setApplicationsError(err?.detail || err?.message || 'Could not update this application.');
+    } finally {
+      setDecidingId(null);
+    }
+  };
+
   // 3b. Assign a developer (OPEN projects only)
   const handleAssign = async (freelancerId: string) => {
     if (!projectId) return;
@@ -162,6 +207,7 @@ export const ProjectMatchesPage: React.FC = () => {
     try {
       await selectFreelancer(projectId, freelancerId);
       await fetchProjectData(true);
+      await loadApplications();
     } catch (err: any) {
       setAssignError(err?.detail || err?.message || 'Could not assign this developer.');
     } finally {
@@ -305,6 +351,22 @@ export const ProjectMatchesPage: React.FC = () => {
           {FEATURES.AI_BRIEF && <ProjectBriefCard projectId={project.id} />}
         </>
       ) : null}
+
+      {project && (
+        <ApplicationsPanel
+          applications={applications}
+          isLoading={applicationsLoading}
+          error={applicationsError}
+          canDecide={(project.rawStatus || '').toUpperCase() === 'OPEN'}
+          busyId={decidingId}
+          onViewProfile={(a) => {
+            setDrawerApplication(a);
+            setDrawerId(a.freelancerId);
+          }}
+          onAccept={(a) => void decide(a, 'accept')}
+          onReject={(a) => void decide(a, 'reject')}
+        />
+      )}
 
       {/* Section 2: Matches Section (only while choosing a developer) */}
       {matchingEnabled && (
@@ -460,7 +522,10 @@ export const ProjectMatchesPage: React.FC = () => {
               <MatchCard
                 key={m.freelancer.id}
                 match={m}
-                onViewProfile={(id) => setDrawerId(id)}
+                onViewProfile={(id) => {
+                  setDrawerApplication(null);
+                  setDrawerId(id);
+                }}
                 onToggleShortlist={handleToggleShortlist}
                 canAssign={(project?.rawStatus || '').toUpperCase() === 'OPEN'}
                 assigning={assigningId === m.freelancer.id}
@@ -482,7 +547,21 @@ export const ProjectMatchesPage: React.FC = () => {
       <ProfileDrawer
         freelancerId={drawerId}
         isOpen={!!drawerId}
-        onClose={() => setDrawerId(null)}
+        onClose={() => {
+          setDrawerId(null);
+          setDrawerApplication(null);
+        }}
+        decision={
+          drawerApplication &&
+          drawerApplication.status === 'PENDING' &&
+          (project?.rawStatus || '').toUpperCase() === 'OPEN'
+            ? {
+                busy: decidingId === drawerApplication.id,
+                onAccept: () => void decide(drawerApplication, 'accept'),
+                onReject: () => void decide(drawerApplication, 'reject'),
+              }
+            : undefined
+        }
         isShortlisted={
           drawerId ? matches.find((m) => m.freelancer.id === drawerId)?.shortlisted : false
         }

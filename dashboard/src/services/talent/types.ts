@@ -22,6 +22,16 @@ export interface FreelancerProfile extends FreelancerSummary {
   githubUsername: string | null;
   portfolioUrl: string | null;
   memberSince: string;
+  /** Approved, signed work records from the Verification Service. */
+  verifiedWorks?: VerifiedWorkItem[];
+}
+
+export interface VerifiedWorkItem {
+  id: string;
+  projectTitle: string;
+  submissionTitle: string;
+  repository: string | null;
+  commitSha: string | null;
 }
 
 export interface BreakdownItem {
