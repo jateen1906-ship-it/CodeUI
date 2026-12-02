@@ -288,8 +288,10 @@ body::-webkit-scrollbar,
 }
 
 .cb-tint-1, .cb-tint-2, .cb-tint-3, .cb-tint-4, .cb-tint-5, .cb-tint-6 {
-  border-color: transparent !important;
+  border: 1px solid var(--border) !important;
   color: var(--text);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 5%, transparent),
+    0 14px 34px -22px color-mix(in srgb, var(--text) 35%, transparent);
 }
 .cb-tint-1 { background: var(--cb-tint-1) !important; }
 .cb-tint-2 { background: var(--cb-tint-2) !important; }

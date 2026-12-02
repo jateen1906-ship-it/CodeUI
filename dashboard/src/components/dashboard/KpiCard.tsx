@@ -48,7 +48,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-full ${
                 tint
-                  ? 'bg-card text-foreground'
+                  ? 'bg-secondary text-foreground'
                   : tone === 'money'
                     ? 'cb-sage-soft text-money'
                     : 'bg-secondary text-foreground'
