@@ -17,6 +17,7 @@ import {
   Eye,
   Lock,
 } from "lucide-react";
+import { env } from "../../lib/env";
 import { projectApi, type ApplicationStatus } from "../../services/project/api";
 import { githubReadOnlyApi, type ProjectRepoStatus } from "../../services/github/api";
 import { ReadOnlyRepoViewer } from "../code/ReadOnlyRepoViewer";
@@ -71,7 +72,7 @@ export const TaskRadarView: React.FC<TaskRadarViewProps> = ({
 }) => {
   const queryClient = useQueryClient();
   const [taskAcceptedMap, setTaskAcceptedMap] = useState<Record<string, boolean>>(() => {
-    const claimed = getClaimedTaskIds();
+    const claimed = env.useMocks ? getClaimedTaskIds() : [];
     return claimed.reduce<Record<string, boolean>>((acc, id) => {
       acc[id] = true;
       return acc;

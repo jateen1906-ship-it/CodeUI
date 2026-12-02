@@ -60,7 +60,7 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
     .join("")
     .slice(0, 2)
     .toUpperCase();
-  const quickProjects = projects.slice(0, 4);
+  const quickProjects = projects.filter((p) => !["open", "draft"].includes(p.projectState)).slice(0, 4);
 
   return (
     <>

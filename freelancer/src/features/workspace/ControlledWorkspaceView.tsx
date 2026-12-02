@@ -49,12 +49,15 @@ export const ControlledWorkspaceView: React.FC<ControlledWorkspaceViewProps> = (
     staleTime: 30_000,
   });
 
-  const availableProjects =
-    propProjects && propProjects.length > 0
-      ? propProjects
-      : remoteProjects || [];
+  // Only projects the owner has hired this freelancer for unlock a workspace.
+  const availableProjects = (
+    propProjects && propProjects.length > 0 ? propProjects : remoteProjects || []
+  ).filter((p) => !["open", "draft"].includes(p.projectState));
 
-  const activeProjectId = projectId || availableProjects[0]?.id || null;
+  const activeProjectId =
+    (projectId && availableProjects.some((p) => p.id === projectId) ? projectId : null) ||
+    availableProjects[0]?.id ||
+    null;
 
   const { data: projectDetails, isLoading: projectLoading } = useQuery<ProjectScope | null>({
     queryKey: ["project", activeProjectId],
@@ -133,9 +136,9 @@ export const ControlledWorkspaceView: React.FC<ControlledWorkspaceViewProps> = (
             <Server className="h-6 w-6" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <h2 className="text-lg font-bold text-foreground">No active task in workspace</h2>
+            <h2 className="text-lg font-bold text-foreground">No approved project yet</h2>
             <p className="text-xs sm:text-sm text-muted leading-relaxed">
-              Accept a task from Tasks radar to load project specifications and launch your workspace.
+              Apply to a task in Tasks radar. The workspace unlocks once the project owner approves your application.
             </p>
           </div>
           <Button

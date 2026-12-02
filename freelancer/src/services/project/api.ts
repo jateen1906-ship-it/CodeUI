@@ -88,7 +88,9 @@ export const INITIAL_OPEN_PROJECTS: ProjectScope[] = [
 ];
 
 const applyLocalClaim = (p: ProjectScope): ProjectScope => {
+  // Local claims only simulate hiring in mock mode; real access comes from the owner's approval.
   if (
+    env.useMocks &&
     hasClaimedTask(p.id) &&
     (p.projectState === "open" || p.projectState === "assigned" || p.projectState === "draft")
   ) {
