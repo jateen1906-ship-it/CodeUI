@@ -1,9 +1,9 @@
 :root {
   --primary-hover: color-mix(in srgb, var(--primary) 88%, black);
   --primary-active: color-mix(in srgb, var(--primary) 80%, black);
-  --control-border: #8D9E80;
-  --input-bg: #D3DDC8;
-  --money-text: #1E4A2C;
+  --control-border: #C3CEB8;
+  --input-bg: #FFFFFF;
+  --money-text: #2F6B3F;
   --success-bg: color-mix(in srgb, var(--success) 12%, var(--surface));
   --warning-bg: color-mix(in srgb, var(--warning) 12%, var(--surface));
   --danger-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
@@ -30,7 +30,7 @@
   --accent-foreground: var(--text);
   --destructive: var(--danger);
   --destructive-foreground: var(--on-danger);
-  --ring: var(--accent);
+  --ring: var(--primary);
   --sidebar-background: var(--surface);
   --sidebar-foreground: var(--text);
   --sidebar-primary: var(--primary);
@@ -38,7 +38,7 @@
   --sidebar-accent: var(--surface-raised);
   --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--accent);
+  --sidebar-ring: var(--primary);
   --shadow-sm: 0 1px 2px 0 rgba(16, 18, 14, 0.06);
   --shadow-md: 0 6px 16px -4px rgba(16, 18, 14, 0.1);
   --brand-gradient: none;
@@ -95,7 +95,10 @@
 :root {
   --cb-ink: #10120e;
   --cb-paper: #eef2e8;
-  --cb-panel: #2a3426;
+  --cb-panel: #1f3a26;
+  --cb-sage: #b9c7ac;
+  --cb-sage-soft: #dce6d1;
+  --cb-nav: rgba(255, 255, 255, 0.82);
   --cb-panel-card: #dde6d3;
   --cb-panel-muted: #9fae94;
   --cb-selection: rgba(16, 18, 14, 0.16);
@@ -105,6 +108,9 @@
 :root[data-theme='dark'],
 .dark {
   --cb-panel: #1c2318;
+  --cb-sage: #2a3426;
+  --cb-sage-soft: #20261c;
+  --cb-nav: rgba(24, 28, 21, 0.82);
   --cb-panel-card: #e3e9da;
   --cb-selection: rgba(201, 214, 188, 0.25);
 }

@@ -9,9 +9,8 @@ import { DeveloperDashboardView } from "../features/dashboard/DeveloperDashboard
 import { TaskRadarView } from "../features/radar/TaskRadarView";
 import { ControlledWorkspaceView } from "../features/workspace/ControlledWorkspaceView";
 import { VerifiedPortfolioView } from "../features/portfolio/VerifiedPortfolioView";
-import { SidebarInset, SidebarProvider } from "../components/ui/sidebar";
-import { FreelancerSidebar, NavKey } from "../components/layout/FreelancerSidebar";
-import { SiteHeader } from "../components/layout/SiteHeader";
+import type { NavKey } from "../components/layout/FreelancerSidebar";
+import { FreelancerTopNav } from "../components/layout/FreelancerTopNav";
 import { Dialog } from "../components/ui/Dialog";
 import { Button } from "../components/ui/Button";
 import { Toaster } from "../components/ui/sonner";
@@ -30,13 +29,6 @@ interface ShellProps {
   hasTasks: boolean;
 }
 
-const VIEW_LABELS: Record<ActiveView, string> = {
-  dashboard: "Overview",
-  radar: "Tasks radar",
-  workspace: "Workspace",
-  portfolio: "Verified profile",
-  settings: "Settings",
-};
 
 export const Shell: React.FC<ShellProps> = ({
   user,
@@ -127,7 +119,7 @@ export const Shell: React.FC<ShellProps> = ({
   };
 
   return (
-    <SidebarProvider>
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Skip to Content */}
       <a
         href="#main-content"
@@ -136,7 +128,7 @@ export const Shell: React.FC<ShellProps> = ({
         Skip to main content
       </a>
 
-      <FreelancerSidebar
+      <FreelancerTopNav
         user={user}
         activeNavKey={activeNavKey}
         projects={projects || []}
@@ -147,15 +139,8 @@ export const Shell: React.FC<ShellProps> = ({
         onLogout={() => sessionStore.logout()}
       />
 
-      <SidebarInset className="min-h-screen bg-background text-foreground">
-        <SiteHeader
-          sectionLabel={VIEW_LABELS[activeView]}
-          activeProjectId={activeView === "workspace" ? selectedProjectId : null}
-          onNavigateHome={() => navigateTo("dashboard", "overview")}
-          onOpenShortcuts={() => setShortcutsOpen(true)}
-        />
 
-        <main id="main-content" className="flex-1 flex flex-col min-h-0 overflow-y-auto">
+        <main id="main-content" className="mx-auto flex w-full max-w-7xl flex-1 flex-col min-h-0 pt-4">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeView}
@@ -219,7 +204,6 @@ export const Shell: React.FC<ShellProps> = ({
             </motion.div>
           </AnimatePresence>
         </main>
-      </SidebarInset>
 
       {/* Keyboard Shortcuts Dialog */}
       <Dialog
@@ -229,12 +213,6 @@ export const Shell: React.FC<ShellProps> = ({
         description="Global workspace keyboard combinations for navigation and checks."
       >
         <div className="space-y-2.5 text-xs my-4">
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-raised border border-border">
-            <span className="text-muted">Toggle sidebar</span>
-            <kbd className="px-2 py-0.5 rounded-md bg-card border border-border font-mono font-semibold text-foreground">
-              Ctrl + B
-            </kbd>
-          </div>
           <div className="flex items-center justify-between p-2.5 rounded-xl bg-raised border border-border">
             <span className="text-muted">Run project checks</span>
             <kbd className="px-2 py-0.5 rounded-md bg-card border border-border font-mono font-semibold text-foreground">
@@ -267,6 +245,6 @@ export const Shell: React.FC<ShellProps> = ({
       )}
 
       <Toaster position="bottom-right" />
-    </SidebarProvider>
+    </div>
   );
 };

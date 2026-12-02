@@ -47,7 +47,7 @@ export const PanelCard: React.FC<PanelCardProps> = ({
   return (
     <div
       style={{ height: `${height}px` }}
-      className="relative rounded-2xl border border-line bg-surface overflow-hidden shadow-sm flex flex-col transition-all hover:border-line-strong"
+      className="cb-reveal cb-soft-shadow relative rounded-3xl border border-line bg-surface overflow-hidden p-1.5 flex flex-col transition-all hover:border-line-strong"
     >
       {/* Loading Skeleton Overlay */}
       {!isLoaded && (

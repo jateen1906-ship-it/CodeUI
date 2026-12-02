@@ -37,7 +37,8 @@ const SELECT_RANGE_OPTIONS: SelectOption[] = [
 
 function getDocTheme(): AppTheme {
   if (typeof document === 'undefined') return 'dark';
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const root = document.documentElement;
+  return root.getAttribute('data-theme') === 'dark' || root.classList.contains('dark') ? 'dark' : 'light';
 }
 
 export interface AnalyticsSectionProps {
@@ -74,7 +75,7 @@ export const AnalyticsSection: React.FC<AnalyticsSectionProps> = ({
     });
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme'],
+      attributeFilter: ['data-theme', 'class'],
     });
     return () => observer.disconnect();
   }, []);
@@ -165,7 +166,7 @@ export const AnalyticsSection: React.FC<AnalyticsSectionProps> = ({
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-line pb-3">
         <div className="flex items-baseline gap-2">
-          <h2 id="analytics-heading" className="text-xl font-bold tracking-tight text-ink">
+          <h2 id="analytics-heading" className="cb-display text-4xl text-ink">
             Analytics
           </h2>
         </div>
