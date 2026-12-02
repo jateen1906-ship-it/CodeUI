@@ -86,40 +86,47 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
   return (
     <div className="flex-1 overflow-y-auto bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-7xl mx-auto space-y-8">
-        {/* Clean Page Header (no filler welcome banner) */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border">
-          <div className="space-y-1">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Overview
-            </h1>
-            <p className="text-sm text-muted max-w-2xl leading-relaxed">
-              Escrow payouts, verified milestone deliverables, test-gate pass rates, and active scopes for{" "}
-              <span className="font-medium text-foreground">{user.displayName}</span>.
-            </p>
-          </div>
+        {/* Hero header */}
+        <div className="cb-hero cb-enter px-6 py-7 sm:px-8 sm:py-9">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full cb-hero-ring cb-float" />
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full cb-hero-chip px-3 py-1 text-[11px] font-medium uppercase tracking-wider cb-hero-muted">
+                <span className="h-1.5 w-1.5 rounded-full cb-lime-dot cb-live-dot" aria-hidden="true" />
+                Developer workspace
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight cb-on-brand">
+                Overview
+              </h1>
+              <p className="text-sm cb-hero-muted max-w-2xl leading-relaxed">
+                Escrow payouts, verified milestone deliverables, test-gate pass rates, and active scopes for{" "}
+                <span className="font-medium cb-on-brand">{user.displayName}</span>.
+              </p>
+            </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-            <Button
-              variant="outline"
-              onClick={onNavigateToProfile}
-              className="rounded-xl text-xs font-medium justify-center border-border bg-card hover:bg-raised"
-            >
-              <span>View profile</span>
-              <ChevronRight className="h-4 w-4 ml-1" aria-hidden="true" />
-            </Button>
-            <Button
-              variant="primary"
-              onClick={onNavigateToRadar}
-              className="rounded-xl text-xs font-semibold justify-center"
-            >
-              <Radio className="h-4 w-4 mr-1.5" aria-hidden="true" />
-              <span>Browse tasks</span>
-            </Button>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+              <Button
+                variant="outline"
+                onClick={onNavigateToProfile}
+                className="rounded-xl text-xs font-medium justify-center cb-hero-ghost-btn"
+              >
+                <span>View profile</span>
+                <ChevronRight className="h-4 w-4 ml-1" aria-hidden="true" />
+              </Button>
+              <button
+                type="button"
+                onClick={onNavigateToRadar}
+                className="cb-shine inline-flex h-9 items-center justify-center rounded-xl cb-lime-btn px-4 text-xs font-semibold"
+              >
+                <Radio className="h-4 w-4 mr-1.5" aria-hidden="true" />
+                <span>Browse tasks</span>
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Performance & Escrow Metrics Section */}
-        <section id="performance-metrics" className="space-y-4">
+        <section id="performance-metrics" className="cb-reveal space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
               <CreditCard className="h-4 w-4 text-primary dark:text-accent" aria-hidden="true" />
@@ -128,7 +135,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             <span className="text-xs text-muted">Live platform data</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 cb-stagger">
             {/* Card 1: Released Escrow Payouts (Clickable) */}
             <Card
               role="button"

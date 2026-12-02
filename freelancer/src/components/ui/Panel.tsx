@@ -18,7 +18,7 @@ export const Panel: React.FC<PanelProps> = ({
   bodyClassName = "",
 }) => {
   return (
-    <section className={`rounded-xl border border-line bg-surface shadow-sm flex flex-col ${className}`}>
+    <section className={`rounded-2xl border border-line bg-surface cb-card flex flex-col ${className}`}>
       {(title || actions) && (
         <header className="flex items-center justify-between border-b border-line px-4 py-3 shrink-0">
           <div>

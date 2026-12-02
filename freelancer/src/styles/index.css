@@ -1,6 +1,7 @@
 @import "./tokens.css";
 @import "./derived.css";
 @import "./code.css";
+@import "./premium.css";
 
 @tailwind base;
 @tailwind components;

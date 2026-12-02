@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground shadow hover:bg-primary-hover active:bg-primary-active",
         primary:
-          "bg-primary text-on-primary shadow hover:bg-primary-hover active:bg-primary-active disabled:bg-raised disabled:text-muted",
+          "cb-brand-bg cb-shine cb-on-brand cb-shadow-brand hover:brightness-110 disabled:bg-none disabled:bg-raised disabled:text-muted disabled:shadow-none",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:opacity-90",
         danger:

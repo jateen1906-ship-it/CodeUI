@@ -107,7 +107,7 @@ export const FreelancerSidebar: React.FC<FreelancerSidebarProps> = ({
               tooltip="CodeBridge Freelancer portal"
               className="rounded-xl hover:bg-sidebar-accent"
             >
-              <div className="flex aspect-square size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground shrink-0">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-xl cb-brand-bg cb-on-brand cb-shadow-brand shrink-0">
                 <Code2 className="size-4" aria-hidden="true" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -145,7 +145,7 @@ export const FreelancerSidebar: React.FC<FreelancerSidebarProps> = ({
                         <motion.span
                           layoutId="freelancer-sidebar-pill"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-xl bg-primary shadow-sm -z-0"
+                          className="absolute inset-0 rounded-xl cb-brand-bg cb-shadow-brand -z-0"
                         />
                       )}
                       <Icon

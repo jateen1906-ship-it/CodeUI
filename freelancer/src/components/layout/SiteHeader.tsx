@@ -33,7 +33,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   onOpenShortcuts,
 }) => {
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-4 sm:px-6 transition-[width,height] ease-linear">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border cb-glass px-4 sm:px-6 transition-[width,height] ease-linear">
       <div className="flex items-center gap-2 min-w-0">
         <SidebarTrigger className="-ml-1 rounded-xl" />
         <Separator orientation="vertical" className="mr-2 h-4" />
