@@ -158,7 +158,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Paid out after the owner approves your work.
                 </p>
               </CardContent>
-              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-line flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5 text-success">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Escrow-backed</span>
@@ -190,7 +190,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Projects approved and recorded as verified work.
                 </p>
               </CardContent>
-              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-line flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5">
                   <FileCheck className="h-3.5 w-3.5 text-primary dark:text-accent" aria-hidden="true" />
                   <span>Verification records</span>
@@ -221,7 +221,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Share of submitted test runs that passed.
                 </p>
               </CardContent>
-              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-line flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5 text-success">
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>From submissions</span>
@@ -250,7 +250,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Skills listed on your profile.
                 </p>
               </CardContent>
-              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-line flex items-center justify-between text-xs text-muted">
                 <span className="truncate">{userSkills.slice(0, 3).join(", ") || "No skills listed"}</span>
                 
               </CardFooter>
@@ -285,7 +285,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   )}
                 </p>
               </CardContent>
-              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-line flex items-center justify-between text-xs text-muted">
                 <span>{inProgressProjects.length > 0 ? "Ready to launch" : "Available"}</span>
                 {inProgressProjects[0] && (
                   <button
@@ -320,7 +320,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   Open projects with funded escrow.
                 </p>
               </CardContent>
-              <CardFooter className="px-5 py-2.5 border-t border-border/40 flex items-center justify-between text-xs text-muted">
+              <CardFooter className="px-5 py-2.5 border-t border-line flex items-center justify-between text-xs text-muted">
                 <span>Escrow funded</span>
                 <button
                   type="button"
