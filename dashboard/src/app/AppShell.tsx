@@ -1,8 +1,6 @@
 import React from "react"
 import { useLocation } from "react-router-dom"
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-import { SiteHeader } from "@/components/site-header"
+import { TopNav } from "@/components/top-nav"
 
 interface AppShellProps {
   children: React.ReactNode
@@ -11,29 +9,26 @@ interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const { pathname } = useLocation()
   return (
-    <SidebarProvider>
+    <div className="min-h-screen bg-background text-foreground">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:font-semibold focus:rounded-xl focus:outline-none"
       >
         Skip to main content
       </a>
 
-      <AppSidebar variant="inset" />
+      <TopNav />
 
-      <SidebarInset className="bg-background text-foreground min-w-0 overflow-x-hidden">
-        <SiteHeader />
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6 focus:outline-none"
-        >
-          <div key={pathname} className="cb-enter flex flex-col gap-6">
-            {children}
-          </div>
-        </main>
-      </SidebarInset>
-    </SidebarProvider>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-8 px-4 pb-16 pt-8 sm:px-6 lg:pt-10 focus:outline-none"
+      >
+        <div key={pathname} className="cb-enter flex flex-col gap-8">
+          {children}
+        </div>
+      </main>
+    </div>
   )
 }
 

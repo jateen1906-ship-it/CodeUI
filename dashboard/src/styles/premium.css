@@ -189,3 +189,64 @@ html {
     animation: none !important;
   }
 }
+
+/* ---------- floating navigation & colour bands ---------- */
+
+.cb-floating-nav {
+  background: var(--cb-nav);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+  box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+.cb-sage {
+  background: var(--cb-sage) !important;
+  color: var(--text);
+}
+
+.cb-sage-soft {
+  background: var(--cb-sage-soft);
+}
+
+.cb-forest {
+  background: var(--cb-panel);
+  color: var(--cb-paper);
+}
+
+.cb-forest .cb-muted-on-dark {
+  color: color-mix(in srgb, var(--cb-paper) 70%, transparent);
+}
+
+.cb-pill-paper {
+  background: var(--cb-paper);
+  color: var(--cb-panel);
+}
+
+.cb-pill-paper:hover {
+  opacity: 0.9;
+}
+
+.cb-pill-ghost-dark {
+  border: 1px solid color-mix(in srgb, var(--cb-paper) 40%, transparent);
+  color: var(--cb-paper);
+}
+
+.cb-pill-ghost-dark:hover {
+  background: color-mix(in srgb, var(--cb-paper) 12%, transparent);
+}
+
+.cb-soft-shadow {
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent),
+    0 12px 32px -20px color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+.cb-forest .cb-pill-solid {
+  background: var(--cb-paper);
+  color: var(--cb-panel);
+}
+
+.cb-arch-sage {
+  color: var(--cb-sage);
+}

@@ -18,6 +18,8 @@ export interface KpiCardProps {
   isLoading?: boolean;
   error?: Error | null;
   onRetry?: () => void;
+  /** Sage-filled highlight card. */
+  accent?: boolean;
   className?: string;
 }
 
@@ -30,23 +32,26 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   isLoading = false,
   error = null,
   onRetry,
+  accent = false,
   className = '',
 }) => {
   return (
     <Card
-      className={`relative rounded-3xl border-border bg-card flex flex-col justify-between ${className}`}
+      className={`relative rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5 ${accent ? 'cb-sage border-transparent' : 'border-border bg-card cb-soft-shadow'} ${className}`}
     >
       <CardHeader className="relative p-5 pb-2">
         <div className="flex items-center justify-between gap-2">
-          <CardDescription className="text-xs font-medium text-muted-foreground">
+          <CardDescription className={`text-sm font-medium ${accent ? 'text-foreground' : 'text-muted-foreground'}`}>
             {label}
           </CardDescription>
           {icon && (
             <div
-              className={`p-2 rounded-full border ${
-                tone === 'money'
-                  ? 'bg-transparent text-money border-border'
-                  : 'bg-transparent text-foreground border-border'
+              className={`flex h-9 w-9 items-center justify-center rounded-full ${
+                accent
+                  ? 'bg-card text-foreground'
+                  : tone === 'money'
+                    ? 'cb-sage-soft text-money'
+                    : 'bg-secondary text-foreground'
               }`}
             >
               {icon}
@@ -81,7 +86,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
         ) : (
           <CardTitle
             className={`pt-2 cb-display text-5xl tabular-nums ${
-              tone === 'money' ? 'text-money' : 'text-foreground'
+              tone === 'money' && !accent ? 'text-money' : 'text-foreground'
             }`}
           >
             {value}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { ExternalLink, AlertTriangle, RefreshCw } from 'lucide-react';
 import { env } from '../../lib/env';
+import { useSession } from '../session/session';
 import { Button } from '../../components/ui/button';
 import { Select, type SelectOption } from '../../components/ui/Select/index';
 import { Skeleton } from '../../components/ui/skeleton';
@@ -34,8 +35,9 @@ const SELECT_RANGE_OPTIONS: SelectOption[] = [
 ];
 
 function getDocTheme(): AppTheme {
-  if (typeof document === 'undefined') return 'dark';
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  if (typeof document === 'undefined') return 'light';
+  const root = document.documentElement;
+  return root.getAttribute('data-theme') === 'dark' || root.classList.contains('dark') ? 'dark' : 'light';
 }
 
 export const AnalyticsSection: React.FC = () => {
@@ -49,7 +51,7 @@ export const AnalyticsSection: React.FC = () => {
     });
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme'],
+      attributeFilter: ['data-theme', 'class'],
     });
     return () => observer.disconnect();
   }, []);
@@ -90,12 +92,15 @@ export const AnalyticsSection: React.FC = () => {
   }, [runProbe]);
 
   // 5. Template Variables
+  // Owners see their own projects; admins see the whole platform.
+  const { user } = useSession();
+  const ownerScope = user?.role === 'owner' && user.id ? user.id : null;
   const templateVars = useMemo(() => {
     if (ANALYTICS_VARIABLE) {
-      return { [ANALYTICS_VARIABLE.name]: ANALYTICS_VARIABLE.allValue };
+      return { [ANALYTICS_VARIABLE.name]: ownerScope ?? ANALYTICS_VARIABLE.allValue };
     }
     return {};
-  }, []);
+  }, [ownerScope]);
 
   // 6. External Open URL
   const openUrl = useMemo(() => {
@@ -137,9 +142,9 @@ export const AnalyticsSection: React.FC = () => {
   return (
     <section id="analytics" aria-labelledby="analytics-heading" className="flex flex-col gap-4">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div className="flex items-baseline gap-2">
-          <h2 id="analytics-heading" className="text-xl font-bold tracking-tight text-text">
+          <h2 id="analytics-heading" className="cb-display text-4xl text-text">
             Analytics
           </h2>
         </div>

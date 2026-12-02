@@ -342,6 +342,12 @@ export const OwnerDashboard: React.FC = () => {
           </>
         }
         actions={
+          <>
+          {activeTab !== 'projects' && (
+            <a href="#projects" className="cb-pill cb-pill-ghost-dark">
+              View projects
+            </a>
+          )}
           <button
             type="button"
             onClick={() => navigate('/owner/projects/new')}
@@ -350,6 +356,7 @@ export const OwnerDashboard: React.FC = () => {
             <Plus className="w-4 h-4" />
             Post a Project
           </button>
+          </>
         }
       />
 
@@ -371,6 +378,7 @@ export const OwnerDashboard: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 cb-stagger">
                 <KpiCard
                   label="Active projects"
+                  accent
                   value={activeProjectsCount}
                   hint="Open, in progress or in review"
                   icon={<FolderGit2 className="w-4 h-4" />}

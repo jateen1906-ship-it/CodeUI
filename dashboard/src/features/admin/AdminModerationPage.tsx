@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ShieldAlert, ShieldCheck, Flag, CheckCircle2, XCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Panel } from '../../components/dashboard/Panel';
@@ -666,7 +666,6 @@ function tabFromHash(hash: string): Tab {
 
 export const AdminModerationPage: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate();
   const [tab, setTabState] = useState<Tab>(() => tabFromHash(location.hash));
 
   // The sidebar links to #users, #reports, ... so keep the selected tab in sync with the hash.
@@ -680,32 +679,13 @@ export const AdminModerationPage: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const setTab = (next: Tab) => {
-    setTabState(next);
-    navigate({ hash: `#${next}` }, { replace: true });
-  };
-
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <DashboardHero
         eyebrow="Platform admin"
         title="Admin moderation"
         description="Suspend or restore accounts, handle reports and inspect platform activity. Every action is recorded in the audit log."
       />
-      <div role="tablist" aria-label="Admin sections" className="flex flex-wrap gap-2 rounded-2xl border border-border bg-card/70 p-1.5 cb-glass w-fit">
-        {TABS.map((item) => (
-          <Button
-            key={item.id}
-            role="tab"
-            aria-selected={tab === item.id}
-            size="sm"
-            variant={tab === item.id ? 'primary' : 'outline'}
-            onClick={() => setTab(item.id)}
-          >
-            {item.label}
-          </Button>
-        ))}
-      </div>
       {tab === 'users' && <UsersTab />}
       {tab === 'reports' && <ReportsTab />}
       {tab === 'projects' && <ProjectsTab />}

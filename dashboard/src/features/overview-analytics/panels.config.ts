@@ -33,7 +33,7 @@ export const ANALYTICS_PANELS: PanelSpec[] = [
   { id: 10, title: 'Recent Projects', kind: 'table', span: 12, height: 360 },
 ];
 
-export const ANALYTICS_VARIABLE: { name: string; allValue: '$__all' } | null = {
+export const ANALYTICS_VARIABLE: { name: string; allValue: string } | null = {
   name: 'owner_id',
-  allValue: '$__all',
+  allValue: 'All',
 };
