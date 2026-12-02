@@ -31,6 +31,7 @@ import { AutomatedRunSection } from './components/AutomatedRunSection';
 import { AiVerificationSection } from './components/AiVerificationSection';
 import { DecisionBar } from './components/DecisionBar';
 import { ApproveDialog } from './components/ApproveDialog';
+import { CodeDeliveryPanel } from './components/CodeDeliveryPanel';
 import { ChangesDialog } from './components/ChangesDialog';
 
 export const ReviewPage: React.FC = () => {
@@ -377,6 +378,15 @@ export const ReviewPage: React.FC = () => {
         <div className="space-y-8">
           {/* Section 1: Submission */}
           <SubmissionSection submission={submission} run={run || null} />
+
+          {/* Uploaded code, AI review and GitHub PR */}
+          {projectId && (
+            <CodeDeliveryPanel
+              projectId={projectId}
+              submissionId={submission.submissionId}
+              title={project?.title ? `CodeBridge: ${project.title}` : 'CodeBridge delivery'}
+            />
+          )}
 
           {/* Section 2: Automated check results */}
           <AutomatedRunSection
