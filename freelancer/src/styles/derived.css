@@ -1,9 +1,9 @@
 :root {
   --primary-hover: color-mix(in srgb, var(--primary) 88%, black);
   --primary-active: color-mix(in srgb, var(--primary) 80%, black);
-  --control-border: #D9D6EC;
-  --input-bg: #FFFFFF;
-  --money-text: #0E8A5F;
+  --control-border: #8D9E80;
+  --input-bg: #D3DDC8;
+  --money-text: #1E4A2C;
   --success-bg: color-mix(in srgb, var(--success) 12%, var(--surface));
   --warning-bg: color-mix(in srgb, var(--warning) 12%, var(--surface));
   --danger-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
@@ -39,8 +39,8 @@
   --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--accent);
-  --shadow-sm: 0 1px 2px 0 rgba(24, 20, 64, 0.06);
-  --shadow-md: 0 6px 16px -4px rgba(24, 20, 64, 0.1);
+  --shadow-sm: 0 1px 2px 0 rgba(16, 18, 14, 0.06);
+  --shadow-md: 0 6px 16px -4px rgba(16, 18, 14, 0.1);
   --brand-gradient: none;
 }
 
@@ -48,9 +48,9 @@
 :root[data-theme="dark"] {
   --primary-hover: color-mix(in srgb, var(--primary) 88%, white);
   --primary-active: color-mix(in srgb, var(--primary) 88%, black);
-  --control-border: #33334A;
-  --input-bg: #13131F;
-  --money-text: #B8F35A;
+  --control-border: #3A4434;
+  --input-bg: #1C2119;
+  --money-text: #A9C79A;
   --success-bg: color-mix(in srgb, var(--success) 14%, var(--surface));
   --warning-bg: color-mix(in srgb, var(--warning) 14%, var(--surface));
   --danger-bg: color-mix(in srgb, var(--danger) 14%, var(--surface));
@@ -91,53 +91,20 @@
   --brand-gradient: none;
 }
 
-/* ---- CodeBridge premium palette (literal values live only here) ---- */
+/* ---- CodeBridge editorial palette (literal values live only here) ---- */
 :root {
-  --cb-violet: #5b4cf0;
-  --cb-violet-2: #8b5cf6;
-  --cb-violet-3: #c084fc;
-  --cb-lime: #b8f35a;
-  --cb-lime-soft: #d9f99d;
-  --cb-lilac: #c4b5fd;
-  --cb-ink: #0b0b14;
-  --cb-white: #ffffff;
-  --cb-hero-1: #1b1446;
-  --cb-hero-2: #3b2fc9;
-  --cb-emerald: #10b981;
-  --cb-brand-gradient: linear-gradient(135deg, #5b4cf0 0%, #8b5cf6 55%, #c084fc 100%);
-  --cb-money-gradient: linear-gradient(90deg, #10b981, #b8f35a);
-  --cb-pipeline-gradient: linear-gradient(90deg, #7c6cff, #b8f35a);
-  --cb-headline-gradient: linear-gradient(90deg, #b8f35a, #d9f99d, #c4b5fd);
-  --cb-hero-bg:
-    radial-gradient(30rem 18rem at 95% 0%, rgba(184, 243, 90, 0.38), transparent 60%),
-    radial-gradient(26rem 18rem at 0% 100%, rgba(192, 132, 252, 0.45), transparent 60%),
-    linear-gradient(135deg, #1b1446 0%, #3b2fc9 55%, #5b4cf0 100%);
-  --cb-grid-line: rgba(255, 255, 255, 0.06);
-  --cb-sheen: rgba(255, 255, 255, 0.35);
-  --cb-on-hero: #ffffff;
-  --cb-on-hero-muted: rgba(255, 255, 255, 0.7);
-  --cb-on-hero-faint: rgba(255, 255, 255, 0.5);
-  --cb-hero-chip-bg: rgba(255, 255, 255, 0.1);
-  --cb-hero-chip-border: rgba(255, 255, 255, 0.2);
-  --cb-hero-ring: rgba(255, 255, 255, 0.1);
-  --cb-brand-shadow: 0 8px 24px -8px rgba(91, 76, 240, 0.45);
-  --cb-brand-shadow-hover: 0 12px 30px -8px rgba(91, 76, 240, 0.6);
-  --cb-lime-shadow: 0 8px 24px -8px rgba(184, 243, 90, 0.45);
-  --cb-glow: 0 10px 40px -12px rgba(91, 76, 240, 0.45);
-  --cb-card-shadow: 0 1px 2px rgba(24, 20, 64, 0.04), 0 8px 24px -12px rgba(24, 20, 64, 0.12);
-  --cb-card-shadow-hover: 0 2px 4px rgba(24, 20, 64, 0.05), 0 18px 40px -16px rgba(91, 76, 240, 0.28);
-  --cb-mesh-1: rgba(91, 76, 240, 0.14);
-  --cb-mesh-2: rgba(184, 243, 90, 0.12);
-  --cb-mesh-3: rgba(139, 92, 246, 0.06);
-  --cb-selection: rgba(91, 76, 240, 0.28);
-  --cb-pulse: rgba(184, 243, 90, 0.6);
+  --cb-ink: #10120e;
+  --cb-paper: #eef2e8;
+  --cb-panel: #2a3426;
+  --cb-panel-card: #dde6d3;
+  --cb-panel-muted: #9fae94;
+  --cb-selection: rgba(16, 18, 14, 0.16);
 }
 
 :root.dark,
 :root[data-theme='dark'],
 .dark {
-  --cb-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -14px rgba(0, 0, 0, 0.7);
-  --cb-card-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 20px 46px -18px rgba(124, 108, 255, 0.45);
-  --cb-mesh-1: rgba(91, 76, 240, 0.2);
-  --cb-mesh-2: rgba(184, 243, 90, 0.07);
+  --cb-panel: #1c2318;
+  --cb-panel-card: #e3e9da;
+  --cb-selection: rgba(201, 214, 188, 0.25);
 }

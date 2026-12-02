@@ -1,199 +1,152 @@
 /*
- * CodeBridge premium layer: ambient gradients, glass surfaces, motion.
- * Presentational only. Colour values come from the --cb-* variables defined with the theme
- * tokens, so this file contains no colour literals.
+ * CodeBridge editorial layer: serif display type, solid surfaces, hairline borders,
+ * pill buttons and restrained motion. Presentational only; colours come from theme tokens.
  */
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Ambient mesh behind every page (fixed so it does not scroll with content). */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60rem 40rem at 100% -10%, var(--cb-mesh-1), transparent 60%),
-    radial-gradient(50rem 36rem at -10% 110%, var(--cb-mesh-2), transparent 60%),
-    radial-gradient(40rem 30rem at 40% 50%, var(--cb-mesh-3), transparent 70%);
-}
-
 ::selection {
   background: var(--cb-selection);
 }
 
-/* ---------- utilities ---------- */
+/* ---------- type ---------- */
 
-.cb-gradient-text {
-  background: var(--cb-brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.cb-display {
+  font-family: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
 }
 
-.cb-headline-gradient {
-  background: var(--cb-headline-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.cb-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.cb-brand-bg {
-  background: var(--cb-brand-gradient);
-}
-
-.cb-money-bar {
-  background: var(--cb-money-gradient);
-}
-
-.cb-pipeline-bar {
-  background: var(--cb-pipeline-gradient);
-}
-
-.cb-on-brand {
-  color: var(--cb-white);
-}
-
-.cb-shadow-brand {
-  box-shadow: var(--cb-brand-shadow);
-}
-
-.cb-shadow-brand:hover {
-  box-shadow: var(--cb-brand-shadow-hover);
-}
+/* ---------- surfaces ---------- */
 
 .cb-glass {
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: var(--bg);
 }
 
 .cb-card {
-  box-shadow: var(--cb-card-shadow);
-  transition:
-    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 260ms ease;
+  box-shadow: none;
+  transition: border-color 200ms ease;
 }
 
 .cb-card:hover {
-  box-shadow: var(--cb-card-shadow-hover);
-  border-color: color-mix(in srgb, var(--cb-violet) 30%, var(--border));
+  border-color: color-mix(in srgb, var(--text) 35%, var(--border));
 }
 
 .cb-lift:hover {
-  transform: translateY(-3px);
+  transform: none;
+}
+
+/* Solid ink fill (logo marks, active nav, icon chips). */
+.cb-brand-bg {
+  background: var(--primary);
+}
+
+.cb-on-brand {
+  color: var(--on-primary);
+}
+
+.cb-shadow-brand,
+.cb-shadow-brand:hover {
+  box-shadow: none;
 }
 
 .cb-dark-panel {
-  background: var(--cb-ink);
-  color: var(--cb-white);
+  background: var(--cb-panel);
+  color: var(--cb-paper);
 }
 
-/* Lime call-to-action used on dark/brand surfaces. */
+/* Pill buttons. */
+.cb-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0 1.4rem;
+  height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.cb-pill-solid,
 .cb-lime-btn {
-  background: var(--cb-lime);
-  color: var(--cb-ink);
-  box-shadow: var(--cb-lime-shadow);
-  transition: filter 160ms ease, transform 160ms ease;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 9999px;
 }
 
+.cb-pill-solid:hover,
 .cb-lime-btn:hover {
-  filter: brightness(1.05);
+  opacity: 0.88;
 }
 
-.cb-lime-btn:active {
-  transform: scale(0.98);
+.cb-pill-outline {
+  border: 1px solid var(--text);
+  color: var(--text);
+  background: transparent;
+}
+
+.cb-pill-outline:hover {
+  background: var(--text);
+  color: var(--bg);
 }
 
 .cb-lime-dot {
-  background: var(--cb-lime);
-}
-
-/* Hero banner used at the top of dashboards. */
-.cb-hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.5rem;
-  color: var(--cb-on-hero);
-  background: var(--cb-hero-bg);
-  box-shadow: var(--cb-glow);
-}
-
-.cb-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(var(--cb-grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--cb-grid-line) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(120deg, transparent 10%, black 60%, transparent 95%);
-}
-
-.cb-hero-title {
-  color: var(--cb-on-hero);
-}
-
-.cb-hero-muted {
-  color: var(--cb-on-hero-muted);
-}
-
-.cb-hero-chip {
-  color: var(--cb-on-hero-muted);
-  background: var(--cb-hero-chip-bg);
-  border: 1px solid var(--cb-hero-chip-border);
-  backdrop-filter: blur(8px);
-}
-
-.cb-hero-chip strong {
-  color: var(--cb-on-hero);
-}
-
-.cb-hero-ring {
-  border: 1px solid var(--cb-hero-ring);
-}
-
-.cb-hero-ghost-btn {
-  color: var(--cb-on-hero);
-  background: var(--cb-hero-chip-bg);
-  border: 1px solid var(--cb-hero-chip-border);
-  transition: background-color 160ms ease;
-}
-
-.cb-hero-ghost-btn:hover {
-  background: var(--cb-hero-chip-border);
-  color: var(--cb-on-hero);
+  background: var(--money);
 }
 
 .cb-lime-icon {
-  color: var(--cb-lime);
+  color: currentColor;
 }
 
-/* Shimmering sheen for call-to-action buttons. */
-.cb-shine {
+/* Retired decorative helpers kept as quiet equivalents so older markup stays clean. */
+.cb-gradient-text,
+.cb-headline-gradient {
+  color: inherit;
+}
+
+.cb-money-bar,
+.cb-pipeline-bar {
+  background: var(--text);
+}
+
+.cb-hero {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
+  color: var(--text);
 }
 
-.cb-shine::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, var(--cb-sheen) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 700ms ease;
-  pointer-events: none;
+.cb-hero-title {
+  color: var(--text);
 }
 
-.cb-shine:hover::after {
-  transform: translateX(120%);
+.cb-hero-muted {
+  color: var(--text-muted);
+}
+
+.cb-hero-chip {
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.cb-hero-ring {
+  display: none;
+}
+
+.cb-hero-ghost-btn {
+  border: 1px solid var(--text);
+  color: var(--text);
 }
 
 /* ---------- motion ---------- */
@@ -201,7 +154,7 @@ body::before {
 @keyframes cb-fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -209,71 +162,30 @@ body::before {
   }
 }
 
-@keyframes cb-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes cb-pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 var(--cb-pulse);
-  }
-  100% {
-    box-shadow: 0 0 0 10px transparent;
-  }
-}
-
 .cb-enter {
-  animation: cb-fade-up 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: cb-fade-up 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.cb-float {
-  animation: cb-float 6s ease-in-out infinite;
-}
-
-.cb-float-delayed {
-  animation: cb-float 7s ease-in-out 1.5s infinite;
-}
-
-.cb-live-dot {
-  animation: cb-pulse-ring 1.8s ease-out infinite;
-}
-
-/* Staggered entrance for direct children of a container. */
 .cb-stagger > * {
-  animation: cb-fade-up 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: cb-fade-up 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.cb-stagger > *:nth-child(2) { animation-delay: 60ms; }
-.cb-stagger > *:nth-child(3) { animation-delay: 120ms; }
-.cb-stagger > *:nth-child(4) { animation-delay: 180ms; }
-.cb-stagger > *:nth-child(5) { animation-delay: 240ms; }
-.cb-stagger > *:nth-child(6) { animation-delay: 300ms; }
-.cb-stagger > *:nth-child(n + 7) { animation-delay: 340ms; }
+.cb-stagger > *:nth-child(2) { animation-delay: 50ms; }
+.cb-stagger > *:nth-child(3) { animation-delay: 100ms; }
+.cb-stagger > *:nth-child(4) { animation-delay: 150ms; }
+.cb-stagger > *:nth-child(n + 5) { animation-delay: 200ms; }
 
-/* Scroll-driven reveal where supported (Chromium); content stays visible elsewhere. */
 @supports (animation-timeline: view()) {
   .cb-reveal {
     animation: cb-fade-up linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 40%;
+    animation-range: entry 0% entry 35%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cb-reveal,
   .cb-enter,
-  .cb-float,
-  .cb-float-delayed,
-  .cb-stagger > *,
-  .cb-live-dot {
+  .cb-stagger > * {
     animation: none !important;
-  }
-  .cb-lift:hover {
-    transform: none;
   }
 }

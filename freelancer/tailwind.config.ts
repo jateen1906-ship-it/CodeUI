@@ -88,7 +88,7 @@ export default {
 			},
 			fontFamily: {
 				sans: [
-					"Plus Jakarta Sans",
+					"Inter",
 					"Inter",
 					"-apple-system",
 					"BlinkMacSystemFont",

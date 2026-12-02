@@ -69,7 +69,10 @@ export function adaptPortfolioSummary(raw: any): PortfolioSummary {
   return {
     verifiedProjectsCount: records.length,
     escrowEarningsReleased: totalReleased,
-    testPassRate: 100,
+    testPassRate:
+      raw && !Array.isArray(raw) && Number.isFinite(Number(raw.test_pass_rate ?? raw.testPassRate))
+        ? Number(raw.test_pass_rate ?? raw.testPassRate)
+        : null,
     skillsProvenCount: uniqueSkills.size,
     records,
   };

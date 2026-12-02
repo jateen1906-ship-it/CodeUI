@@ -16,7 +16,8 @@ export interface VerifiedWorkRecord {
 export interface PortfolioSummary {
   verifiedProjectsCount: number;
   escrowEarningsReleased: number;
-  testPassRate: number;
+  /** Null when the backend reports no test-run data. */
+  testPassRate: number | null;
   skillsProvenCount: number;
   records: VerifiedWorkRecord[];
 }

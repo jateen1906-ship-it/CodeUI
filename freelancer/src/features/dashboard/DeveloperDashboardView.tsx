@@ -73,8 +73,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
   const verifiedProjectsCount = portfolio?.verifiedProjectsCount ?? 0;
   const releasedEarnings = portfolio?.escrowEarningsReleased ?? 0;
   const releasedRecords = portfolio?.records ?? [];
-  const testPassRate = portfolio?.testPassRate ?? 100;
-  const skillsProvenCount = portfolio?.skillsProvenCount ?? Math.max(userSkills.length, 6);
+  const testPassRate: number | null = portfolio?.testPassRate ?? null;
+  const skillsProvenCount = portfolio?.skillsProvenCount ?? userSkills.length;
 
   const inProgressProjects = projects.filter((p) => p.projectState === "in_progress");
   const openProjects = projects.filter(
@@ -86,42 +86,26 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
   return (
     <div className="flex-1 overflow-y-auto bg-background p-4 sm:p-6 lg:p-8 text-foreground">
       <div className="max-w-7xl mx-auto space-y-8">
-        {/* Hero header */}
-        <div className="cb-hero cb-enter px-6 py-7 sm:px-8 sm:py-9">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full cb-hero-ring cb-float" />
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full cb-hero-chip px-3 py-1 text-[11px] font-medium uppercase tracking-wider cb-hero-muted">
-                <span className="h-1.5 w-1.5 rounded-full cb-lime-dot cb-live-dot" aria-hidden="true" />
-                Developer workspace
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight cb-on-brand">
-                Overview
-              </h1>
-              <p className="text-sm cb-hero-muted max-w-2xl leading-relaxed">
-                Escrow payouts, verified milestone deliverables, test-gate pass rates, and active scopes for{" "}
-                <span className="font-medium cb-on-brand">{user.displayName}</span>.
-              </p>
-            </div>
+        {/* Page header */}
+        <div className="cb-enter flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-border pb-8 pt-2">
+          <div>
+            <p className="cb-eyebrow">Developer</p>
+            <h1 className="cb-display mt-3 text-5xl sm:text-6xl text-foreground">Overview</h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              Payouts, deliveries and open work for{" "}
+              <span className="text-foreground">{user.displayName}</span>.
+            </p>
+          </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-              <Button
-                variant="outline"
-                onClick={onNavigateToProfile}
-                className="rounded-xl text-xs font-medium justify-center cb-hero-ghost-btn"
-              >
-                <span>View profile</span>
-                <ChevronRight className="h-4 w-4 ml-1" aria-hidden="true" />
-              </Button>
-              <button
-                type="button"
-                onClick={onNavigateToRadar}
-                className="cb-shine inline-flex h-9 items-center justify-center rounded-xl cb-lime-btn px-4 text-xs font-semibold"
-              >
-                <Radio className="h-4 w-4 mr-1.5" aria-hidden="true" />
-                <span>Browse tasks</span>
-              </button>
-            </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <button type="button" onClick={onNavigateToProfile} className="cb-pill cb-pill-outline">
+              <span>View profile</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button type="button" onClick={onNavigateToRadar} className="cb-pill cb-pill-solid">
+              <Radio className="h-4 w-4" aria-hidden="true" />
+              <span>Browse tasks</span>
+            </button>
           </div>
         </div>
 
@@ -130,9 +114,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
               <CreditCard className="h-4 w-4 text-primary dark:text-accent" aria-hidden="true" />
-              <span>Performance and escrow metrics</span>
+              <span>Summary</span>
             </h2>
-            <span className="text-xs text-muted">Live platform data</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 cb-stagger">
@@ -160,17 +143,17 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 </span>
               </CardHeader>
               <CardContent className="space-y-1.5 pb-4">
-                <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-success">
+                <div className="cb-display text-5xl tabular-nums text-success">
                   {formatCurrencyINR(releasedEarnings)}
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  Direct escrow payouts released to your linked bank account.
+                  Paid out after the owner approves your work.
                 </p>
               </CardContent>
               <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5 text-success">
                   <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Escrow protected</span>
+                  <span>Escrow-backed</span>
                 </span>
                 <span className="text-primary dark:text-accent font-semibold inline-flex items-center gap-1 group-hover:underline">
                   <span>View payments</span>
@@ -191,20 +174,20 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 </span>
               </CardHeader>
               <CardContent className="space-y-1.5 pb-4">
-                <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-foreground flex items-center gap-2">
+                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{verifiedProjectsCount}</span>
                   <CheckCircle2 className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  Client scopes solved and verified with automated test gates.
+                  Projects approved and recorded as verified work.
                 </p>
               </CardContent>
               <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5">
                   <FileCheck className="h-3.5 w-3.5 text-primary dark:text-accent" aria-hidden="true" />
-                  <span>Signed verification</span>
+                  <span>Verification records</span>
                 </span>
-                <span>Production tested</span>
+                
               </CardFooter>
             </Card>
 
@@ -214,26 +197,28 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 <span className="text-xs font-medium text-muted">
                   Test-gate pass rate
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium bg-success-bg text-success border border-success-border">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-                  <span>Passing</span>
-                </span>
+                {testPassRate !== null && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium bg-success-bg text-success border border-success-border">
+                    <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+                    <span>Reported</span>
+                  </span>
+                )}
               </CardHeader>
               <CardContent className="space-y-1.5 pb-4">
-                <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-foreground flex items-center gap-2">
-                  <span>{testPassRate}%</span>
+                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
+                  <span>{testPassRate === null ? "—" : `${testPassRate}%`}</span>
                   <Award className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  Deterministic regression and idempotency pass rate across submissions.
+                  Share of submitted test runs that passed.
                 </p>
               </CardContent>
               <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
                 <span className="flex items-center gap-1.5 text-success">
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Zero regressions</span>
+                  <span>From submissions</span>
                 </span>
-                <span>Automated checks</span>
+                
               </CardFooter>
             </Card>
 
@@ -245,21 +230,21 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium bg-warning-bg text-warning border border-warning-border">
                   <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
-                  <span>Verified stack</span>
+                  <span>Profile</span>
                 </span>
               </CardHeader>
               <CardContent className="space-y-1.5 pb-4">
-                <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-foreground flex items-center gap-2">
+                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{skillsProvenCount}</span>
                   <Layers className="h-5 w-5 text-warning" aria-hidden="true" />
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  Frameworks and languages proven inside delivered repositories.
+                  Skills listed on your profile.
                 </p>
               </CardContent>
               <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
-                <span>Python, FastAPI, React</span>
-                <span>Verified in code</span>
+                <span className="truncate">{userSkills.slice(0, 3).join(", ") || "No skills listed"}</span>
+                
               </CardFooter>
             </Card>
 
@@ -275,7 +260,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 </span>
               </CardHeader>
               <CardContent className="space-y-1.5 pb-4">
-                <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-foreground flex items-center gap-2">
+                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{inProgressProjects.length}</span>
                   <Server className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
@@ -319,12 +304,12 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                 </span>
               </CardHeader>
               <CardContent className="space-y-1.5 pb-4">
-                <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-foreground flex items-center gap-2">
+                <div className="cb-display text-5xl tabular-nums text-foreground flex items-center gap-2">
                   <span>{openProjects.length}</span>
                   <Radio className="h-5 w-5 text-primary dark:text-accent" aria-hidden="true" />
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  Open client scopes with funds held in escrow ready to accept.
+                  Open projects with funded escrow.
                 </p>
               </CardContent>
               <CardFooter className="pt-3 border-t border-border/70 flex items-center justify-between text-xs text-muted">
@@ -357,7 +342,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
           <SheetHeader className="space-y-1 pb-4 border-b border-border pr-8">
             <SheetTitle className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
               <CreditCard className="h-4 w-4 text-primary dark:text-accent" aria-hidden="true" />
-              <span>Payments &amp; escrow ledger</span>
+              <span>Payments</span>
             </SheetTitle>
             <SheetDescription className="text-xs text-muted">
               Complete escrow payouts, active holds, and settlement status for {user.displayName}.
@@ -411,7 +396,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
 
             {releasedRecords.length === 0 ? (
               <div className="p-5 rounded-2xl border border-border bg-background text-xs text-muted leading-relaxed">
-                No payouts released yet. Once you complete an active scope and pass test verification, escrow funds are released here automatically.
+                No payouts yet. Payments appear here after an owner approves your work.
               </div>
             ) : (
               <div className="space-y-2.5">
@@ -467,7 +452,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             {inProgressProjects.length === 0 ? (
               <div className="p-5 rounded-2xl border border-border bg-background flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-muted">
-                  No active escrow holds right now. Accept an open scope to lock funds for your workspace.
+                  No funds held right now.
                 </p>
                 <Button
                   variant="secondary"
@@ -529,15 +514,15 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
           <section className="p-4 rounded-2xl border border-border bg-background space-y-2.5 text-xs">
             <div className="font-semibold text-foreground flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />
-              <span>Escrow &amp; payout rail</span>
+              <span>How payouts work</span>
             </div>
             <div className="flex items-center justify-between text-muted">
               <span>Settlement rail</span>
-              <span className="font-medium text-foreground">Razorpay Route (Linked account)</span>
+              <span className="font-medium text-foreground">Escrow (simulated)</span>
             </div>
             <div className="flex items-center justify-between text-muted">
               <span>Release trigger</span>
-              <span className="font-medium text-foreground">Test-gate pass + owner approval</span>
+              <span className="font-medium text-foreground">Owner approval</span>
             </div>
             <div className="flex items-center justify-between text-muted">
               <span>Settlement currency</span>

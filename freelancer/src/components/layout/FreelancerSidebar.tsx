@@ -1,7 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  Code2,
   LayoutDashboard,
   Compass,
   TerminalSquare,
@@ -107,9 +106,7 @@ export const FreelancerSidebar: React.FC<FreelancerSidebarProps> = ({
               tooltip="CodeBridge Freelancer portal"
               className="rounded-xl hover:bg-sidebar-accent"
             >
-              <div className="flex aspect-square size-8 items-center justify-center rounded-xl cb-brand-bg cb-on-brand cb-shadow-brand shrink-0">
-                <Code2 className="size-4" aria-hidden="true" />
-              </div>
+              <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-foreground" aria-hidden="true"><path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" /></svg>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold tracking-tight text-foreground">
                   CodeBridge
@@ -139,13 +136,13 @@ export const FreelancerSidebar: React.FC<FreelancerSidebarProps> = ({
                       isActive={isActive}
                       tooltip={item.label}
                       onClick={() => handleNavClick(item.key)}
-                      className="relative rounded-xl h-9 transition-colors data-[active=true]:bg-transparent data-[active=true]:text-primary-foreground"
+                      className="relative rounded-full h-9 transition-colors data-[active=true]:bg-transparent data-[active=true]:text-primary-foreground"
                     >
                       {isActive && (
                         <motion.span
                           layoutId="freelancer-sidebar-pill"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-xl cb-brand-bg cb-shadow-brand -z-0"
+                          className="absolute inset-0 rounded-full bg-primary -z-0"
                         />
                       )}
                       <Icon

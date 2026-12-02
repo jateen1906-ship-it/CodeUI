@@ -49,6 +49,6 @@ describe("profile adapters", () => {
     expect(summary.verifiedProjectsCount).toBe(2);
     expect(summary.escrowEarningsReleased).toBe(8000);
     expect(summary.skillsProvenCount).toBe(3); // Python, Docker, TypeScript
-    expect(summary.testPassRate).toBe(100);
+    expect(summary.testPassRate).toBeNull(); // no test-run data is ever invented
   });
 });

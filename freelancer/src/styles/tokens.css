@@ -1,44 +1,44 @@
 :root {
   /* Eye-Friendly Warm Cream Light Mode */
-  --bg: #F5F4FB;
-  --surface: #FFFFFF;
-  --surface-raised: #EFEEF8;
-  --border: #E3E1F0;
-  --text: #12111F;
-  --text-muted: #5F5C7A;
-  --primary: #5B4CF0;
-  --on-primary: #FFFFFF;
-  --money: #0E8A5F;
-  --on-money: #FFFFFF;
-  --cream: #F5F4FB;
-  --success: #0E8A5F;
-  --warning: #B45309;
-  --danger: #DC2626;
-  --accent: #6D28D9;
-  --on-accent: #FFFFFF;
-  --ok: #0E8A5F;
+  --bg: #B9C7AC;
+  --surface: #C9D5BD;
+  --surface-raised: #C1CEB4;
+  --border: #9DAD90;
+  --text: #10120E;
+  --text-muted: #3D4836;
+  --primary: #10120E;
+  --on-primary: #EEF2E8;
+  --money: #1E4A2C;
+  --on-money: #EEF2E8;
+  --cream: #B9C7AC;
+  --success: #1E5A34;
+  --warning: #7A4A0C;
+  --danger: #8F1D1D;
+  --accent: #1F3A26;
+  --on-accent: #EEF2E8;
+  --ok: #1E5A34;
   --radius: 0.75rem;
 }
 
 :root.dark,
 :root[data-theme="dark"] {
   /* Luxury Oxblood & Antique Gold Dark Mode */
-  --bg: #0B0B14;
-  --surface: #13131F;
-  --surface-raised: #1C1C2C;
-  --border: #2A2A3E;
-  --text: #EEEDF7;
-  --text-muted: #9B99B8;
-  --primary: #7C6CFF;
-  --on-primary: #FFFFFF;
-  --money: #B8F35A;
-  --on-money: #0B0B14;
-  --cream: #EEEDF7;
-  --success: #34D399;
-  --warning: #FBBF24;
-  --danger: #F87171;
-  --accent: #B8F35A;
-  --on-accent: #0B0B14;
-  --ok: #34D399;
+  --bg: #11140F;
+  --surface: #181C15;
+  --surface-raised: #20261C;
+  --border: #2E3629;
+  --text: #E3E9DA;
+  --text-muted: #9AA590;
+  --primary: #C9D6BC;
+  --on-primary: #10120E;
+  --money: #A9C79A;
+  --on-money: #10120E;
+  --cream: #E3E9DA;
+  --success: #8FC79A;
+  --warning: #D9B26A;
+  --danger: #E08A8A;
+  --accent: #C9D6BC;
+  --on-accent: #10120E;
+  --ok: #8FC79A;
   --radius: 0.75rem;
 }
