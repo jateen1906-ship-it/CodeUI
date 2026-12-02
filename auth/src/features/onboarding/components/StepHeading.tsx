@@ -14,11 +14,11 @@ export function StepHeading({ stepKey, title, subtitle }: StepHeadingProps) {
   }, [stepKey]);
 
   return (
-    <div className="space-y-1 mb-6">
+    <div className="space-y-2 mb-8">
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="text-xl font-semibold tracking-tight text-text outline-none"
+        className="cb-display text-4xl text-text outline-none"
       >
         {title}
       </h1>

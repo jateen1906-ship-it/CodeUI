@@ -5,12 +5,12 @@ import { Slot } from "radix-ui";
 import { Spinner } from "./Spinner";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-fast outline-none select-none cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all duration-fast outline-none select-none cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        primary: "cb-brand-bg cb-shine cb-on-brand disabled:bg-none disabled:bg-secondary disabled:text-muted-foreground disabled:shadow-none border-transparent cb-shadow-brand hover:brightness-110",
+        primary: "bg-primary text-primary-foreground border-transparent hover:opacity-90 font-medium disabled:opacity-40",
         outline:
           "border-border bg-card text-card-foreground hover:bg-secondary",
         secondary:
@@ -23,13 +23,13 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-10 px-4 py-2 text-sm font-semibold",
-        xs: "h-7 gap-1 rounded-lg px-2.5 text-xs",
-        sm: "h-8 gap-1.5 rounded-xl px-3 text-xs",
-        lg: "h-11 gap-2 rounded-xl px-5 text-sm font-semibold",
-        icon: "size-9 rounded-xl",
-        "icon-xs": "size-7 rounded-lg",
-        "icon-sm": "size-8 rounded-xl",
-        "icon-lg": "size-10 rounded-xl",
+        xs: "h-7 gap-1 rounded-full px-2.5 text-xs",
+        sm: "h-8 gap-1.5 rounded-full px-3 text-xs",
+        lg: "h-11 gap-2 rounded-full px-5 text-sm font-semibold",
+        icon: "size-9 rounded-full",
+        "icon-xs": "size-7 rounded-full",
+        "icon-sm": "size-8 rounded-full",
+        "icon-lg": "size-10 rounded-full",
       },
     },
     defaultVariants: {

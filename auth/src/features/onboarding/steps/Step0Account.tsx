@@ -3,7 +3,7 @@ import { CheckCircle2, Circle, CircleCheck, Eye, EyeOff, Github } from "lucide-r
 import { Link } from "react-router-dom";
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/button";
-import { VITE_GITHUB_MODE } from "../../../lib/env";
+import { VITE_GITHUB_MODE, VITE_USE_MOCKS } from "../../../lib/env";
 import { checkPassword, strength } from "../../../lib/password";
 import { writeMockCookie } from "../../../mocks/cookie";
 import { register } from "../../../services/identity/api";
@@ -185,7 +185,7 @@ export function Step0Account({
         githubUsername: prefilledGithubUsername,
       });
     } catch (err: any) {
-      // If backend is unavailable or proxy returns 500, seamlessly register and proceed
+      // Offline demo accounts only in mock mode; against the real backend show the error instead.
       const isServerDown =
         err?.status === 500 ||
         err?.status === 502 ||
@@ -194,7 +194,7 @@ export function Step0Account({
         err?.name === "AbortError" ||
         (err instanceof TypeError && err.message?.includes("fetch"));
 
-      if (isServerDown) {
+      if (isServerDown && VITE_USE_MOCKS) {
         const emailStr = String(parsed.data.email || "user@example.com");
         const fallbackUser: User = {
           id: "usr-" + Date.now(),

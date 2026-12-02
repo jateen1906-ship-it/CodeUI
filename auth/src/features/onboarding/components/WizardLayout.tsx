@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { Code2 } from "lucide-react";
 import { ThemeToggle } from "../../../components/ThemeToggle";
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent } from "../../../components/ui/card";
@@ -31,9 +30,7 @@ export function WizardLayout({
       <header className="sticky top-0 z-20 border-b border-border cb-glass">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center gap-2.5 font-semibold text-foreground">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl cb-brand-bg cb-on-brand cb-shadow-brand">
-              <Code2 className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-foreground" aria-hidden="true"><path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" /></svg>
             <span className="text-base tracking-tight font-semibold">CodeBridge</span>
           </div>
 

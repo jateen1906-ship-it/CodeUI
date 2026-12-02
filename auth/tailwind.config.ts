@@ -68,9 +68,9 @@ const config: Config = {
         ring: "var(--ring)",
       },
       fontFamily: {
-        sans: ["Plus Jakarta Sans", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        sans: ["Inter", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
-        heading: ["Plus Jakarta Sans", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        heading: ["Inter", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
       },
       borderRadius: {
         sm: "8px",
