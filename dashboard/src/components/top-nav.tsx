@@ -7,7 +7,6 @@ import {
   FolderKanban,
   History,
   LayoutDashboard,
-  LineChart,
   LogOut,
   ScrollText,
   Settings,
@@ -38,7 +37,6 @@ const OWNER_NAV: NavItem[] = [
   { title: "Overview", href: "#overview", icon: LayoutDashboard },
   { title: "Projects", href: "#projects", icon: FolderKanban },
   { title: "Payments", href: "#payments", icon: CreditCard },
-  { title: "Analytics", href: "#analytics", icon: LineChart },
   { title: "Settings", href: "#settings", icon: Settings },
 ]
 
