@@ -8,7 +8,6 @@ import {
   LogOut,
   Settings,
   TerminalSquare,
-  User as UserIcon,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -139,9 +138,9 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
             )}
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem className="cursor-pointer rounded-xl" onClick={() => onSelectNav("portfolio")}>
-                <UserIcon className="mr-2 size-4" aria-hidden="true" />
-                <span>Verified profile</span>
+              <DropdownMenuItem className="cursor-pointer rounded-xl" onClick={() => onSelectNav("payments")}>
+                <CreditCard className="mr-2 size-4" aria-hidden="true" />
+                <span>Payments</span>
               </DropdownMenuItem>
               <DropdownMenuItem className="cursor-pointer rounded-xl" onClick={onOpenShortcuts}>
                 <Keyboard className="mr-2 size-4" aria-hidden="true" />

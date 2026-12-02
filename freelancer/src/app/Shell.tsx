@@ -160,6 +160,7 @@ export const Shell: React.FC<ShellProps> = ({
                     onNavigateToRadar={() => navigateTo("radar", "projects")}
                     onNavigateToWorkspace={(id) => handleOpenWorkspace(id)}
                     onNavigateToProfile={() => navigateTo("portfolio", "portfolio")}
+                    onNavigateToPayments={() => navigateTo("payments", "payments")}
                   />
                 </ErrorBoundary>
               )}

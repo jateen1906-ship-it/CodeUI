@@ -43,6 +43,7 @@ interface DeveloperDashboardViewProps {
   onNavigateToRadar: () => void;
   onNavigateToWorkspace: (projectId: string) => void;
   onNavigateToProfile: () => void;
+  onNavigateToPayments: () => void;
 }
 
 export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
@@ -50,6 +51,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
   onNavigateToRadar,
   onNavigateToWorkspace,
   onNavigateToProfile,
+  onNavigateToPayments,
 }) => {
   const [paymentsOpen, setPaymentsOpen] = useState(false);
 
@@ -100,8 +102,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
               <Radio className="h-4 w-4" aria-hidden="true" />
               <span>Browse tasks</span>
             </button>
-            <button type="button" onClick={onNavigateToProfile} className="cb-pill cb-pill-outline">
-              <span>View profile</span>
+            <button type="button" onClick={onNavigateToPayments} className="cb-pill cb-pill-outline">
+              <span>View payments</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
