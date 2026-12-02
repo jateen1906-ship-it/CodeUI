@@ -47,7 +47,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
       <div className="cb-fill-1 rounded-3xl px-5 py-4">
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <h3 className="cb-display text-3xl text-foreground">Your work</h3>
+            <h3 className="cb-display text-2xl text-foreground">Your work</h3>
             <p className="text-xs text-muted">Tasks in progress first, then open tasks</p>
           </div>
           <button
@@ -109,7 +109,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
 
       <div className="cb-fill-2 flex flex-col rounded-3xl px-5 py-4">
         <div className="flex items-center justify-between">
-          <h3 className="cb-display text-3xl text-foreground">Getting started</h3>
+          <h3 className="cb-display text-2xl text-foreground">Getting started</h3>
           <span className="text-xs tabular-nums text-muted">
             {doneCount}/{steps.length}
           </span>

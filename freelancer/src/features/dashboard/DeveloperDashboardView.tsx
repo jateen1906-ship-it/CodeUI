@@ -90,7 +90,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
         {/* Page header */}
         <section className="cb-enter flex flex-col gap-5 pt-2 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <h1 className="cb-display text-4xl text-foreground sm:text-5xl">
+            <h1 className="cb-display text-3xl text-foreground sm:text-4xl">
               Hello, {(user.displayName || "there").split(" ")[0]}
             </h1>
             <p className="mt-3 text-base text-muted sm:text-lg">Payouts, deliveries and open work in one place.</p>
@@ -322,7 +322,7 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
           </div>
         </section>
 
-        <section className="grid grid-cols-1 gap-4 xl:grid-cols-2" aria-label="Work and analytics">
+        <section className="grid grid-cols-1 gap-3 xl:grid-cols-2 xl:items-start" aria-label="Work and analytics">
         <DeveloperWorkPanels
           projects={projects}
           skillsCount={userSkills.length}
