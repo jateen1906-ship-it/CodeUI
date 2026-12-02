@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Check, GitBranch, Lock } from "lucide-react";
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+import { GitBranch, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -21,33 +21,14 @@ export function BrandMark({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-const STATES = [
-  { initials: "AK", name: "Aarav K.", title: "Payment released", meta: "Checkout bug fix", amount: "₹ 4,500" },
-  { initials: "MS", name: "Meera S.", title: "Changes approved", meta: "Dashboard filters", amount: "₹ 7,000" },
-  { initials: "RD", name: "Rohan D.", title: "Work verified", meta: "API rate limiting", amount: "₹ 3,200" },
-];
-
-function useCycle(length: number, intervalMs = 4200) {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % length), intervalMs);
-    return () => window.clearInterval(id);
-  }, [length, intervalMs]);
-  return index;
-}
-
 function ShowcasePanel() {
-  const index = useCycle(STATES.length);
-  const state = STATES[index] ?? STATES[0]!;
-
   return (
     <div className="relative hidden lg:block">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, ease: EASE }}
-        className="cb-dark-panel absolute inset-0 overflow-hidden rounded-l-[2rem]"
+        className="cb-dark-panel absolute inset-y-4 right-4 left-0 overflow-hidden rounded-[2rem]"
       >
         <div className="flex h-full flex-col justify-between p-14">
           <p className="max-w-xs text-sm leading-relaxed opacity-70">
@@ -73,32 +54,6 @@ function ShowcasePanel() {
         </div>
       </motion.div>
 
-      {/* Floating status card overlapping the panel edge */}
-      <div className="absolute left-0 top-1/2 z-10 w-72 -translate-x-1/2 -translate-y-1/2">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={state.title}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.45, ease: EASE }}
-            className="rounded-3xl border border-border bg-popover p-5 text-foreground"
-          >
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-                {state.initials}
-              </span>
-              <span className="text-sm font-medium">{state.name}</span>
-              <Check className="ml-auto h-4 w-4" aria-hidden="true" />
-            </div>
-            <p className="cb-display mt-5 text-3xl">{state.title}</p>
-            <div className="mt-5 flex items-end justify-between border-t border-border pt-4 text-sm">
-              <span className="text-muted-foreground">{state.meta}</span>
-              <span className="font-medium tabular-nums">{state.amount}</span>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
     </div>
   );
 }
@@ -120,7 +75,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
           </div>
         </header>
 
-        <main className="flex flex-1 items-center px-6 pb-16 sm:px-12 lg:pr-28">
+        <main className="flex flex-1 items-center px-6 pb-16 sm:px-12 lg:pr-16">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
