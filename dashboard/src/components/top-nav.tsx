@@ -96,7 +96,7 @@ export function TopNav() {
 
   return (
     <>
-      <header className="flex items-center justify-between gap-4 px-4 pt-5 sm:px-8 lg:px-10">
+      <header className="flex items-center justify-between gap-4 px-4 pt-4 sm:px-8 lg:px-10">
         <a
           href={fallback}
           onClick={(e) => go(e, fallback)}
@@ -173,14 +173,14 @@ export function TopNav() {
                   aria-current={isActive ? "page" : undefined}
                   onClick={(e) => go(e, item.href)}
                   className={`relative flex h-11 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition-colors sm:px-4 ${
-                    isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                    "cb-nav-item"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="top-nav-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-full bg-primary"
+                      className="cb-nav-active absolute inset-0 rounded-full"
                     />
                   )}
                   <Icon className="relative z-10 h-4 w-4" aria-hidden="true" />

@@ -378,7 +378,7 @@ export const OwnerDashboard: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 cb-stagger">
                 <KpiCard
                   label="Active projects"
-                  accent
+                  tint={1}
                   value={activeProjectsCount}
                   hint="Open, in progress or in review"
                   icon={<FolderGit2 className="w-4 h-4" />}
@@ -388,6 +388,7 @@ export const OwnerDashboard: React.FC = () => {
                 />
                 <KpiCard
                   label="Escrow held"
+                  tint={3}
                   value={formatMoney(escrowHeldAmount)}
                   hint="Held until approval"
                   icon={<Lock className="w-4 h-4" />}
@@ -398,6 +399,7 @@ export const OwnerDashboard: React.FC = () => {
                 />
                 <KpiCard
                   label="Awaiting review"
+                  tint={4}
                   value={awaitingReviewCount}
                   hint="Waiting for your decision"
                   icon={<Eye className="w-4 h-4" />}
@@ -407,6 +409,7 @@ export const OwnerDashboard: React.FC = () => {
                 />
                 <KpiCard
                   label="Released this month"
+                  tint={2}
                   value={formatMoney(releasedThisMonth)}
                   hint="Paid to developers"
                   icon={<BadgeCheck className="w-4 h-4" />}

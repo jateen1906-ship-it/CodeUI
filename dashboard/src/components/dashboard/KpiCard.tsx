@@ -18,8 +18,8 @@ export interface KpiCardProps {
   isLoading?: boolean;
   error?: Error | null;
   onRetry?: () => void;
-  /** Sage-filled highlight card. */
-  accent?: boolean;
+  /** Soft colour fill (1-6). */
+  tint?: 1 | 2 | 3 | 4 | 5 | 6;
   className?: string;
 }
 
@@ -32,22 +32,22 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   isLoading = false,
   error = null,
   onRetry,
-  accent = false,
+  tint,
   className = '',
 }) => {
   return (
     <Card
-      className={`relative rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5 ${accent ? 'cb-sage border-transparent' : 'border-border bg-card cb-soft-shadow'} ${className}`}
+      className={`relative rounded-3xl flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5 ${tint ? `cb-tint-${tint}` : 'border-border bg-card cb-soft-shadow'} ${className}`}
     >
-      <CardHeader className="relative p-5 pb-2">
+      <CardHeader className="relative p-4 pb-1">
         <div className="flex items-center justify-between gap-2">
-          <CardDescription className={`text-sm font-medium ${accent ? 'text-foreground' : 'text-muted-foreground'}`}>
+          <CardDescription className={`text-sm font-medium ${tint ? 'text-foreground' : 'text-muted-foreground'}`}>
             {label}
           </CardDescription>
           {icon && (
             <div
               className={`flex h-9 w-9 items-center justify-center rounded-full ${
-                accent
+                tint
                   ? 'bg-card text-foreground'
                   : tone === 'money'
                     ? 'cb-sage-soft text-money'
@@ -85,8 +85,8 @@ export const KpiCard: React.FC<KpiCardProps> = ({
           </div>
         ) : (
           <CardTitle
-            className={`pt-2 cb-display text-5xl tabular-nums ${
-              tone === 'money' && !accent ? 'text-money' : 'text-foreground'
+            className={`pt-1 cb-display text-4xl tabular-nums ${
+              tone === 'money' ? 'text-money' : 'text-foreground'
             }`}
           >
             {value}
@@ -95,7 +95,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       </CardHeader>
 
       {hint && !error && (
-        <CardFooter className="p-5 pt-1 text-xs text-muted-foreground">
+        <CardFooter className="px-4 pb-4 pt-0 text-xs text-muted-foreground">
           {isLoading ? (
             <Skeleton height={14} width="45%" className="rounded-md" />
           ) : (
