@@ -1,4 +1,6 @@
 import { request } from "../../lib/http";
+
+export type ApplicationStatus = "PENDING" | "ACCEPTED" | "REJECTED" | "WITHDRAWN";
 import { env } from "../../lib/env";
 import { claimTaskId, hasClaimedTask } from "../../lib/claimedTasks";
 import type {
@@ -140,6 +142,44 @@ export const projectApi = {
       );
     }
     throw new Error(`Project ${id} not found`);
+  },
+
+  /** Ask the owner to hire you for an OPEN project. */
+  async applyToProject(id: string, message?: string): Promise<ApplicationStatus> {
+    try {
+      const raw = await request<any>(`/api/v1/projects/${id}/applications`, {
+        method: "POST",
+        body: JSON.stringify(message ? { message } : {}),
+      });
+      return String(raw?.status || "PENDING").toUpperCase() as ApplicationStatus;
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return "PENDING";
+    }
+  },
+
+  /** Withdraw a pending application. */
+  async withdrawApplication(id: string): Promise<void> {
+    try {
+      await request<any>(`/api/v1/projects/${id}/applications/mine`, { method: "DELETE" });
+    } catch (err) {
+      if (!env.useMocks) throw err;
+    }
+  },
+
+  /** Map of projectId -> my application status. */
+  async getMyApplications(): Promise<Record<string, ApplicationStatus>> {
+    try {
+      const raw = await request<any>(`/api/v1/applications/mine`);
+      const items: any[] = Array.isArray(raw?.items) ? raw.items : [];
+      return items.reduce<Record<string, ApplicationStatus>>((acc, a) => {
+        acc[String(a.project_id)] = String(a.status || "PENDING").toUpperCase() as ApplicationStatus;
+        return acc;
+      }, {});
+    } catch (err) {
+      if (!env.useMocks) throw err;
+      return {};
+    }
   },
 
   async acceptProject(id: string): Promise<ProjectScope> {

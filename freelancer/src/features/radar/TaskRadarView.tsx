@@ -17,14 +17,14 @@ import {
   Eye,
   Lock,
 } from "lucide-react";
-import { projectApi } from "../../services/project/api";
+import { projectApi, type ApplicationStatus } from "../../services/project/api";
 import { githubReadOnlyApi, type ProjectRepoStatus } from "../../services/github/api";
 import { ReadOnlyRepoViewer } from "../code/ReadOnlyRepoViewer";
 import { workspaceApi } from "../../services/workspace/api";
 import { paymentApi } from "../../services/payment/api";
 import { profileApi } from "../../services/profile/api";
 import type { ProjectScope } from "../../services/project/types";
-import { claimTaskId, getClaimedTaskIds, unclaimTaskId } from "../../lib/claimedTasks";
+import { getClaimedTaskIds, unclaimTaskId } from "../../lib/claimedTasks";
 import { formatCurrencyINR } from "../../lib/format";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -83,6 +83,14 @@ export const TaskRadarView: React.FC<TaskRadarViewProps> = ({
     useState<ProjectScope | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState<RadarFilter>("all");
+
+  const { data: myApplications = {} } = useQuery<Record<string, ApplicationStatus>>({
+    queryKey: ["applications", "mine"],
+    queryFn: () => projectApi.getMyApplications(),
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+  });
+  const [applyingId, setApplyingId] = useState<string | null>(null);
 
   const { data: userSkills = [] } = useQuery<string[]>({
     queryKey: ["freelancer", "skills"],
@@ -217,25 +225,31 @@ export const TaskRadarView: React.FC<TaskRadarViewProps> = ({
     setTimeout(() => setLiveAnnouncement(""), 3000);
   };
 
-  const handleAccept = async (projectId: string) => {
-    claimTaskId(projectId);
-    setTaskAcceptedMap((prev) => ({ ...prev, [projectId]: true }));
-    setTaskDeclinedMap((prev) => ({ ...prev, [projectId]: false }));
-    queryClient.setQueryData<ProjectScope[]>(["projects", "realtime-list"], (old) =>
-      old?.map((p) => (p.id === projectId ? { ...p, projectState: "in_progress" } : p))
-    );
+  const handleApply = async (projectId: string) => {
+    setApplyingId(projectId);
     try {
-      await projectApi.acceptProject(projectId);
-      await queryClient.invalidateQueries({ queryKey: ["projects"] });
-      await queryClient.invalidateQueries({ queryKey: ["tasks"] });
-      announce("Task accepted. Workspace is ready to launch.");
-      toast.success("Task accepted. Ready to open workspace.");
+      const status = await projectApi.applyToProject(projectId);
+      queryClient.setQueryData<Record<string, ApplicationStatus>>(["applications", "mine"], (old) => ({
+        ...(old || {}),
+        [projectId]: status,
+      }));
+      await queryClient.invalidateQueries({ queryKey: ["applications"] });
+      announce("Application sent to the project owner.");
+      toast.success("Application sent. You'll be notified when the owner decides.");
     } catch (err) {
-      unclaimTaskId(projectId);
-      setTaskAcceptedMap((prev) => ({ ...prev, [projectId]: false }));
-      await queryClient.invalidateQueries({ queryKey: ["projects"] });
-      const msg = err instanceof Error ? err.message : "Failed to accept task.";
-      toast.error(msg);
+      toast.error(err instanceof Error ? err.message : "Could not send your application.");
+    } finally {
+      setApplyingId(null);
+    }
+  };
+
+  const handleWithdraw = async (projectId: string) => {
+    try {
+      await projectApi.withdrawApplication(projectId);
+      await queryClient.invalidateQueries({ queryKey: ["applications"] });
+      toast.success("Application withdrawn.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not withdraw.");
     }
   };
 
@@ -441,6 +455,7 @@ export const TaskRadarView: React.FC<TaskRadarViewProps> = ({
     taskAcceptedMap[modalTaskId] ||
     selectedProjectForModal?.projectState === "in_progress";
   const isModalTaskDeclined = taskDeclinedMap[modalTaskId] || false;
+  const modalApplication = myApplications[modalTaskId];
 
   const modalMatch = selectedProjectForModal
     ? computeSkillMatch(selectedProjectForModal, userSkills)
@@ -619,7 +634,13 @@ export const TaskRadarView: React.FC<TaskRadarViewProps> = ({
                         aria-label={`Project Description for ${project.title}`}
                       >
                         <FileText className="h-4 w-4" aria-hidden="true" />
-                        <span>{isAccepted ? "View workspace scope" : "Project Description"}</span>
+                        <span>
+                          {isAccepted
+                            ? "View workspace scope"
+                            : myApplications[project.id] === "PENDING"
+                              ? "Applied · View details"
+                              : "Project Description"}
+                        </span>
                       </Button>
                     </CardFooter>
                   </Card>
@@ -831,14 +852,33 @@ export const TaskRadarView: React.FC<TaskRadarViewProps> = ({
                     <span>Open workspace</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
+                ) : modalApplication === "PENDING" ? (
+                  <div className="space-y-2 text-center">
+                    <div className="w-full rounded-xl border border-border bg-secondary px-3 py-2.5 text-sm font-medium text-foreground">
+                      Application pending
+                    </div>
+                    <p className="text-xs text-muted">
+                      The owner is reviewing your profile. You'll get a notification when they decide.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => handleWithdraw(modalTaskId)}
+                      className="text-xs text-muted hover:text-foreground transition-colors"
+                    >
+                      Withdraw application
+                    </button>
+                  </div>
+                ) : modalApplication === "REJECTED" ? (
+                  <p className="text-center text-xs text-muted">The owner chose another freelancer for this task.</p>
                 ) : (
                   <div className="space-y-2.5">
                     <Button
                       variant="primary"
-                      onClick={() => handleAccept(modalTaskId)}
+                      onClick={() => handleApply(modalTaskId)}
+                      disabled={applyingId === modalTaskId}
                       className="w-full rounded-xl justify-center"
                     >
-                      Accept task
+                      {applyingId === modalTaskId ? "Sending…" : "Apply for this task"}
                     </Button>
                     <div className="flex items-center justify-between pt-1">
                       <button
