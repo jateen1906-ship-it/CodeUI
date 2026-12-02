@@ -45,6 +45,46 @@ const NAV_ITEMS: { key: NavKey; label: string; icon: React.ComponentType<{ class
   { key: "settings", label: "Settings", icon: Settings },
 ];
 
+/** Collapses the floating nav into a circle after the pointer has been away for `delay` ms. */
+function useAutoCollapse(delay = 2000) {
+  const [collapsed, setCollapsed] = React.useState(false);
+  const timer = React.useRef<number | undefined>(undefined);
+  const hovering = React.useRef(false);
+  const schedule = React.useCallback(() => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCollapsed(true), delay);
+  }, [delay]);
+  React.useEffect(() => {
+    schedule();
+    return () => window.clearTimeout(timer.current);
+  }, [schedule]);
+  const expand = () => {
+    window.clearTimeout(timer.current);
+    setCollapsed(false);
+  }
+  return {
+    collapsed,
+    expand: () => {
+      expand();
+      if (!hovering.current) schedule();
+    },
+    handlers: {
+      onMouseEnter: () => {
+        hovering.current = true
+        expand();
+      },
+      onMouseLeave: () => {
+        hovering.current = false;
+        schedule();
+      },
+      onFocus: expand,
+      onBlur: (e: React.FocusEvent) => {
+        if (!hovering.current && !e.currentTarget.contains(e.relatedTarget as Node | null)) schedule();
+      },
+    },
+  }
+}
+
 /** Floating top navigation for the freelancer portal. */
 export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
   user,
@@ -63,6 +103,9 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
     .slice(0, 2)
     .toUpperCase();
   const quickProjects = projects.slice(0, 4);
+
+  const nav = useAutoCollapse();
+  const ActiveIcon = (NAV_ITEMS.find((item) => item.key === activeNavKey) ?? NAV_ITEMS[0]!).icon;
 
   return (
     <>
@@ -145,11 +188,30 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
         </div>
       </header>
 
-      <nav
-        aria-label="Main"
-        className="cb-floating-nav fixed bottom-5 left-1/2 z-40 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-x-auto p-1.5"
-      >
-        <ul className="flex items-center gap-1">
+      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-3">
+        <motion.nav
+          layout
+          aria-label="Main"
+          {...nav.handlers}
+          transition={{ type: "spring", stiffness: 380, damping: 34 }}
+          style={{ borderRadius: 9999 }}
+          className="cb-floating-nav pointer-events-auto max-w-full overflow-hidden p-1.5"
+        >
+          {nav.collapsed ? (
+            <motion.button
+              key="nav-dot"
+              type="button"
+              aria-label="Show navigation"
+              onClick={nav.expand}
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25 }}
+              className="cb-lime-chip flex h-11 w-11 items-center justify-center rounded-full"
+            >
+              <ActiveIcon className="h-4 w-4" aria-hidden="true" />
+            </motion.button>
+          ) : (
+        <motion.ul key="nav-list" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2, delay: 0.08 }} className="flex items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNavKey === item.key;
             const Icon = item.icon;
@@ -177,9 +239,10 @@ export const FreelancerTopNav: React.FC<FreelancerTopNavProps> = ({
               </li>
             );
           })}
-        </ul>
-
-      </nav>
+        </motion.ul>
+          )}
+        </motion.nav>
+      </div>
     </>
   );
 };
