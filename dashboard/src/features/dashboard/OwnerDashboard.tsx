@@ -24,6 +24,7 @@ import { useToast } from '../../components/ui/Toast';
 import { deleteProject } from '../../services/project/api';
 import { DashboardHero } from '../../components/dashboard/DashboardHero';
 import { KpiCard } from '../../components/dashboard/KpiCard';
+import { OwnerWorkPanels } from '../../components/dashboard/OwnerWorkPanels';
 import { Panel } from '../../components/dashboard/Panel';
 import { DataTable, Column } from '../../components/dashboard/DataTable';
 import { PipelineBar } from '../../components/dashboard/PipelineBar';
@@ -420,6 +421,12 @@ export const OwnerDashboard: React.FC = () => {
                 />
               </div>
             </section>
+
+            <OwnerWorkPanels
+              projects={projects}
+              isLoading={projectsQuery.isLoading}
+              onPostProject={() => navigate('/owner/projects/new')}
+            />
 
             <AnalyticsSection />
           </>

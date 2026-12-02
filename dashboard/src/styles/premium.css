@@ -304,3 +304,18 @@ body::-webkit-scrollbar,
   background: var(--cb-nav-active);
   color: var(--cb-nav-active-text);
 }
+
+/* ---------- pipeline bars & banner texture ---------- */
+
+.cb-bar-1 { background: var(--cb-sage); }
+.cb-bar-2 { background: color-mix(in srgb, var(--cb-panel) 45%, var(--cb-sage)); }
+.cb-bar-3 { background: var(--cb-panel); }
+.cb-bar-4 { background: var(--cb-nav-active); }
+.cb-bar-5 { background: var(--money); }
+
+.cb-forest {
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--cb-paper) 9%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-color: var(--cb-panel);
+}
