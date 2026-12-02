@@ -57,7 +57,7 @@ export const OwnerWorkPanels: React.FC<OwnerWorkPanelsProps> = ({ projects, isLo
             <p className="text-sm text-muted-foreground">No active projects yet.</p>
             <button type="button" onClick={onPostProject} className="cb-pill cb-pill-solid">
               <Plus className="h-4 w-4" aria-hidden="true" />
-              Post a Project
+              Create your first project
             </button>
           </div>
         ) : (
