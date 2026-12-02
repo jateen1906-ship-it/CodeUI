@@ -36,6 +36,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { AnalyticsSection } from "../analytics/AnalyticsSection";
+import { DeveloperWorkPanels } from "./DeveloperWorkPanels";
 
 interface DeveloperDashboardViewProps {
   user: User;
@@ -247,11 +248,11 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
                   <Layers className="h-5 w-5 text-warning" aria-hidden="true" />
                 </div>
                 <p className="text-xs text-muted leading-relaxed">
-                  Skills listed on your profile.
+                  Skills shown in verified work.
                 </p>
               </CardContent>
               <CardFooter className="px-5 py-2.5 border-t border-line flex items-center justify-between text-xs text-muted">
-                <span className="truncate">{userSkills.slice(0, 3).join(", ") || "No skills listed"}</span>
+                <span className="truncate">{userSkills.length ? `Profile: ${userSkills.slice(0, 3).join(", ")}` : "No skills on your profile yet"}</span>
                 
               </CardFooter>
             </Card>
@@ -334,6 +335,15 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
             </Card>
           </div>
         </section>
+
+        <DeveloperWorkPanels
+          projects={projects}
+          skillsCount={userSkills.length}
+          verifiedCount={verifiedProjectsCount}
+          onOpenWorkspace={onNavigateToWorkspace}
+          onOpenRadar={onNavigateToRadar}
+          onOpenProfile={onNavigateToProfile}
+        />
 
         {/* Live Grafana Telemetry & Personal Analytics */}
         <div className="pt-2">
