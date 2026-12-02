@@ -97,7 +97,7 @@ export function TopNav() {
     <>
       <aside
         aria-label="Main"
-        className="cb-sidebar fixed inset-y-0 left-0 z-40 flex w-[68px] flex-col items-center py-3 sm:w-[76px]"
+        className="cb-sidebar fixed inset-y-0 left-0 z-40 flex w-[80px] flex-col items-center py-3 sm:w-[88px]"
       >
         <a href={fallback} onClick={(e) => go(e, fallback)} aria-label="CodeBridge home" className="flex flex-col items-center gap-1.5">
           <svg viewBox="0 0 24 24" className="h-7 w-7 text-[var(--cb-paper)]" aria-hidden="true">
