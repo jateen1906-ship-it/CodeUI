@@ -320,7 +320,7 @@ export const OwnerDashboard: React.FC = () => {
     <div className="flex flex-col gap-6 pb-12">
       {/* Section Header & Primary Action */}
       <DashboardHero
-        eyebrow="Project owner"
+        eyebrow="Owner"
         title={
           <>
             {activeTab === 'overview' && 'Project Overview'}
@@ -332,20 +332,20 @@ export const OwnerDashboard: React.FC = () => {
         description={
           <>
             {activeTab === 'overview' &&
-              'Monitor active work streams, escrow allocations, and milestone deliverables'}
+              'Your projects, escrow and reviews.'}
             {activeTab === 'projects' &&
-              'Track client repositories, deliverables, and assigned developers'}
+              'Repositories, deliverables and assigned developers.'}
             {activeTab === 'payments' &&
-              'Monitor milestone escrow balances and transaction pipeline'}
+              'Escrow balances and payment history.'}
             {activeTab === 'settings' &&
-              'Escrow release policies and webhook delivery configuration'}
+              'Release policies and notifications.'}
           </>
         }
         actions={
           <button
             type="button"
             onClick={() => navigate('/owner/projects/new')}
-            className="cb-shine inline-flex h-10 items-center gap-2 rounded-xl cb-lime-btn px-5 text-sm font-semibold"
+            className="cb-pill cb-pill-solid"
           >
             <Plus className="w-4 h-4" />
             Post a Project
@@ -381,7 +381,7 @@ export const OwnerDashboard: React.FC = () => {
                 <KpiCard
                   label="Escrow held"
                   value={formatMoney(escrowHeldAmount)}
-                  hint="Funds secured in escrow"
+                  hint="Held until approval"
                   icon={<Lock className="w-4 h-4" />}
                   tone="money"
                   isLoading={paymentsQuery.isLoading}
@@ -391,7 +391,7 @@ export const OwnerDashboard: React.FC = () => {
                 <KpiCard
                   label="Awaiting review"
                   value={awaitingReviewCount}
-                  hint="Requires code inspection"
+                  hint="Waiting for your decision"
                   icon={<Eye className="w-4 h-4" />}
                   isLoading={projectsQuery.isLoading}
                   error={projectsQuery.error as Error}
@@ -400,7 +400,7 @@ export const OwnerDashboard: React.FC = () => {
                 <KpiCard
                   label="Released this month"
                   value={formatMoney(releasedThisMonth)}
-                  hint="Disbursed to talent"
+                  hint="Paid to developers"
                   icon={<BadgeCheck className="w-4 h-4" />}
                   tone="money"
                   isLoading={paymentsQuery.isLoading}

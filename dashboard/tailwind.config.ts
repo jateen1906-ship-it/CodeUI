@@ -72,7 +72,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: [
-          'Plus Jakarta Sans',
+          'Inter',
           'Inter',
           'system-ui',
           '-apple-system',

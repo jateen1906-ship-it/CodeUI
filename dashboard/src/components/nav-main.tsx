@@ -41,7 +41,7 @@ export function NavMain({
                 type="button"
                 tooltip={quickCreateLabel}
                 onClick={onQuickCreate}
-                className="rounded-xl cb-brand-bg cb-shine cb-on-brand  hover:brightness-110 active:scale-[0.98] transition-all font-medium h-9 cb-shadow-brand"
+                className="rounded-full bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground hover:opacity-90 transition-opacity font-medium h-9"
               >
                 <PlusCircle className="h-4 w-4 shrink-0" />
                 <span>{quickCreateLabel}</span>
@@ -63,7 +63,7 @@ export function NavMain({
                   <motion.span
                     layoutId="sidebar-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/15 via-primary/5 to-transparent pointer-events-none before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:rounded-full before:bg-primary"
+                    className="absolute inset-0 rounded-full bg-primary pointer-events-none"
                     aria-hidden="true"
                   />
                 )}
@@ -71,10 +71,10 @@ export function NavMain({
                   asChild
                   tooltip={item.title}
                   isActive={isActive}
-                  className={`relative z-10 rounded-xl transition-colors h-9 ${
+                  className={`relative z-10 rounded-full transition-colors h-9 ${
                     isActive
-                      ? "bg-transparent hover:bg-transparent text-foreground font-semibold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
+                      ? "bg-transparent hover:bg-transparent data-[active=true]:bg-transparent text-primary-foreground hover:text-primary-foreground data-[active=true]:text-primary-foreground font-medium"
+                      : "text-muted-foreground hover:text-foreground hover:bg-transparent hover:underline underline-offset-4"
                   }`}
                 >
                   <a

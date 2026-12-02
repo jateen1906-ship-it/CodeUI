@@ -1,7 +1,6 @@
 import * as React from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import {
-  Code2,
   CreditCard,
   Flag,
   FolderKanban,
@@ -91,9 +90,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 href="#overview"
                 onClick={(e) => handleNavClick(e, "#overview")}
               >
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl cb-brand-bg cb-on-brand cb-shadow-brand shrink-0">
-                  <Code2 className="h-4 w-4" />
-                </div>
+                <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-foreground" aria-hidden="true"><path d="M2 19v-5a10 10 0 0 1 20 0v5h-5v-5a5 5 0 0 0-10 0v5z" fill="currentColor" /></svg>
                 <div className="flex flex-col leading-tight">
                   <span className="text-sm font-bold tracking-tight text-foreground">
                     CodeBridge
@@ -111,7 +108,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <NavMain
           items={navItems}
-          activeHref={currentHash}
+          activeHref={isAdmin && !ADMIN_NAV_ITEMS.some((item) => item.href === currentHash) ? "#users" : currentHash}
           onSelectItem={handleNavClick}
         />
       </SidebarContent>
