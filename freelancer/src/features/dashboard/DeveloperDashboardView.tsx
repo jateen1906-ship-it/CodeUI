@@ -84,8 +84,8 @@ export const DeveloperDashboardView: React.FC<DeveloperDashboardViewProps> = ({
   const totalOpenEscrow = openProjects.reduce((sum, p) => sum + (p.budget || 0), 0);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-background p-4 sm:p-6 lg:p-8 text-foreground">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="flex-1 bg-background px-4 py-6 sm:px-8 lg:px-10 text-foreground">
+      <div className="w-full space-y-8">
         {/* Page banner */}
         <section className="cb-forest cb-enter relative overflow-hidden rounded-[2rem] px-7 py-9 sm:px-10 sm:py-11">
           <svg

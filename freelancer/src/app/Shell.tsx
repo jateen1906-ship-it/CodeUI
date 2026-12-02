@@ -140,7 +140,7 @@ export const Shell: React.FC<ShellProps> = ({
       />
 
 
-        <main id="main-content" className="mx-auto flex w-full max-w-7xl flex-1 flex-col min-h-0 pt-4">
+        <main id="main-content" className="flex w-full flex-1 flex-col min-h-0 pb-28">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeView}
