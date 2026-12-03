@@ -71,7 +71,7 @@ export const OwnerWorkPanels: React.FC<OwnerWorkPanelsProps> = ({ projects, isLo
           )}
         </div>
 
-        <div className="cb-fill-2 flex flex-1 flex-col rounded-3xl px-5 py-4">
+        <div className="flex flex-1 flex-col rounded-3xl border border-border bg-white px-5 py-4 text-[#1f1f1f] shadow-sm">
           <h3 className="cb-display text-2xl">Pipeline</h3>
           <p className="mt-1 text-sm">
             {total} project{total === 1 ? '' : 's'} · {formatMoney(committed)} committed
@@ -83,7 +83,7 @@ export const OwnerWorkPanels: React.FC<OwnerWorkPanelsProps> = ({ projects, isLo
                   <span>{step.label}</span>
                   <span className="tabular-nums">{step.count}</span>
                 </div>
-                <div className="cb-track h-2 overflow-hidden rounded-full">
+                <div className="h-2 overflow-hidden rounded-full bg-black/10">
                   <div
                     className="h-full rounded-full bg-[var(--cb-panel)] transition-[width] duration-700"
                     style={{ width: total ? `${Math.max((step.count / total) * 100, step.count ? 8 : 0)}%` : '0%' }}
