@@ -43,7 +43,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
   const doneCount = steps.filter((s) => s.done).length;
 
   return (
-    <section className="flex flex-col gap-4" aria-label="Your work">
+    <section className="flex h-full flex-col gap-3" aria-label="Your work">
       <div className="cb-fill-1 rounded-3xl px-5 py-4">
         <div className="mb-3 flex items-center justify-between">
           <div>
@@ -107,7 +107,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
         )}
       </div>
 
-      <div className="cb-fill-2 flex flex-col rounded-3xl px-5 py-4">
+      <div className="cb-fill-2 flex flex-1 flex-col rounded-3xl px-5 py-4">
         <div className="flex items-center justify-between">
           <h3 className="cb-display text-2xl text-foreground">Getting started</h3>
           <span className="text-xs tabular-nums text-muted">
@@ -120,7 +120,7 @@ export const DeveloperWorkPanels: React.FC<DeveloperWorkPanelsProps> = ({
             style={{ width: `${(doneCount / steps.length) * 100}%` }}
           />
         </div>
-        <ul className="mt-4 flex flex-1 flex-col gap-2">
+        <ul className="mt-4 flex flex-1 flex-col justify-around gap-2">
           {steps.map((step) => (
             <li key={step.label}>
               <button
