@@ -69,6 +69,21 @@ export function SignInPage({ bootstrap }: SignInPageProps) {
     }
   };
 
+  // Demo only: the identity service auto-provisions this seeded admin account.
+  const [isDemoAdmin, setIsDemoAdmin] = useState(false);
+  const demoAdminLogin = async () => {
+    setServerError(null);
+    setIsDemoAdmin(true);
+    try {
+      const { user, accessToken, refreshToken } = await login("admin@codebridge.dev", "DemoAdmin#2026");
+      setSession({ user, accessToken, refreshToken });
+      routeAuthenticatedUser(user, { accessToken, refreshToken });
+    } catch {
+      toast.error("Demo admin sign-in failed. The server may be waking up; try again in 30 seconds.");
+      setIsDemoAdmin(false);
+    }
+  };
+
   const submitLogin = async () => {
     setServerError(null);
     let hasError = false;
@@ -313,6 +328,17 @@ export function SignInPage({ bootstrap }: SignInPageProps) {
               disabled={isRateLimited || isSubmitting}
             >
               Sign in
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              fullWidth
+              loading={isDemoAdmin}
+              disabled={isSubmitting || isDemoAdmin}
+              onClick={demoAdminLogin}
+              className="mt-2"
+            >
+              Demo admin access
             </Button>
             <FieldDescription className="pt-2 text-center">
               Don&apos;t have an account?{" "}
