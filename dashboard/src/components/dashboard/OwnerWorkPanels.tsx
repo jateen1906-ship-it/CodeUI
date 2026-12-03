@@ -32,9 +32,9 @@ export const OwnerWorkPanels: React.FC<OwnerWorkPanelsProps> = ({ projects, isLo
   const committed = projects.reduce((sum, p) => sum + (p.budget || 0), 0);
   const counts = STATUS.map((s) => ({ ...s, count: projects.filter((p) => p.status === s.status).length }));
   return (
-    <section className="grid grid-cols-1 gap-3 xl:grid-cols-2 xl:items-start" aria-label="Project activity">
+    <section className="grid grid-cols-1 gap-3 xl:grid-cols-2 xl:items-stretch" aria-label="Project activity">
       {/* Left column */}
-      <div className="flex flex-col gap-3">
+      <div className="flex h-full flex-col gap-3">
         <div className="cb-fill-1 rounded-3xl px-5 py-4">
           <div className="flex items-center justify-between">
             <h3 className="cb-display text-2xl">Active Work</h3>
@@ -71,12 +71,12 @@ export const OwnerWorkPanels: React.FC<OwnerWorkPanelsProps> = ({ projects, isLo
           )}
         </div>
 
-        <div className="cb-fill-2 rounded-3xl px-5 py-4">
+        <div className="cb-fill-2 flex flex-1 flex-col rounded-3xl px-5 py-4">
           <h3 className="cb-display text-2xl">Pipeline</h3>
           <p className="mt-1 text-sm">
             {total} project{total === 1 ? '' : 's'} · {formatMoney(committed)} committed
           </p>
-          <ul className="mt-4 grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2">
+          <ul className="mt-4 grid flex-1 grid-cols-1 content-around gap-x-10 gap-y-3 sm:grid-cols-2">
             {counts.map((step) => (
               <li key={step.status}>
                 <div className="mb-1 flex items-center justify-between text-sm">
