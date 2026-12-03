@@ -80,7 +80,7 @@ export const CodeDeliveryPanel: React.FC<CodeDeliveryPanelProps> = ({ projectId,
       http.post<{ pull_request: PullRequest }>(`/api/v1/projects/${projectId}/github/pull-requests`, {
         submission_id: submissionId,
         title: title.slice(0, 250) || 'CodeBridge delivery',
-      }),
+      }, { timeoutMs: 180_000 }),
     onMutate: () => setError(null),
     onSuccess: (res) => queryClient.setQueryData(prKey, res.pull_request),
     onError: onErr,
@@ -88,7 +88,7 @@ export const CodeDeliveryPanel: React.FC<CodeDeliveryPanelProps> = ({ projectId,
 
   const mergePr = useMutation({
     mutationFn: (n: number) =>
-      http.post<{ pull_request: PullRequest }>(`/api/v1/projects/${projectId}/github/pull-requests/${n}/merge`, {}),
+      http.post<{ pull_request: PullRequest }>(`/api/v1/projects/${projectId}/github/pull-requests/${n}/merge`, {}, { timeoutMs: 120_000 }),
     onMutate: () => setError(null),
     onSuccess: (res) => queryClient.setQueryData(prKey, res.pull_request),
     onError: onErr,

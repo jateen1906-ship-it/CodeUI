@@ -14,7 +14,7 @@ export async function httpRequest<T = unknown>(
   options: RequestOptions = {}
 ): Promise<T> {
   const {
-    timeoutMs = 3500,
+    timeoutMs = 30000,
     skipAuth = false,
     _isRetry = false,
     headers: customHeaders = {},
